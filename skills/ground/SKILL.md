@@ -6,8 +6,8 @@ description: >-
   from inferences and unverified assumptions, and cite exact provenance. USE
   WHEN: checking CLI flags, library behavior, RFC or protocol rules, version
   compatibility, or any claim where guessing from memory could mislead. NOT
-  FOR: designing automated test suites (pramana), auditing logical fallacies
-  (elenchus), or mapping a full repository (archaeology).
+  FOR: designing automated test suites (prove), auditing logical fallacies
+  (stress-test), or mapping a full repository (archaeology).
 ---
 
 # Ground

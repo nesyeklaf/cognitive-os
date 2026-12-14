@@ -1,16 +1,16 @@
 ---
-name: wu-wei
+name: subtract
 description: >-
   Cut along natural stack seams, subtract premature abstractions, wrappers,
   shadow caches, and contract drift, and protect deliberate empty space (Ma).
   USE WHEN: scaffolding or pruning services, CLIs, interfaces, wrappers, or
   adapting upstream API contracts/schemas to a minimal native shape. NOT FOR:
-  system feedback loops (holon), mapping an unknown legacy repo before cutting
-  (archaeology), live verification (pramana), or governance/doc pruning
-  (eudaimonia).
+  system feedback loops (systems), mapping an unknown legacy repo before cutting
+  (archaeology), live verification (prove), or governance/doc pruning
+  (earn-your-tokens).
 ---
 
-# Wu Wei — Natural Seams, Subtraction & Beginner's Eyes
+# Subtract (Wu Wei) — Natural Seams, Subtraction & Beginner's Eyes
 
 Cut along the natural joints of the language, runtime, upstream contract, and
 domain instead of fighting them. Before adding any layer, wrapper, or rewrite,

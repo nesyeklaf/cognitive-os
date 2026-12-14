@@ -8,7 +8,7 @@ description: >-
   framing feels boxed in, a problem has multiple fundamentally different paths,
   or you want real options before shrinking scope. NOT FOR: shrinking scope or
   executing (convergence), hunting one high-risk breakthrough leap (move-37),
-  or auditing an existing claim (elenchus).
+  or auditing an existing claim (stress-test).
 ---
 
 # Divergence

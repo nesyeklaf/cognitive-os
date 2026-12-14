@@ -104,7 +104,7 @@ Ask one question: **could the target model already know this, or do this, on its
 
 ## Step 4: Scan for anti-pattern groups
 
-Read [`references/patterns.md`](references/patterns.md) and [`references/keep-list.md`](references/keep-list.md) in full before judging any component. Both are binding: the keep list overrides pattern matches.
+Read [`harness-patterns.md`](harness-patterns.md) and [`harness-keep-list.md`](harness-keep-list.md) in full before judging any component. Both are binding: the keep list overrides pattern matches.
 
 Work systematically through:
 - **Group H1** — Guards the target model no longer needs
@@ -113,7 +113,7 @@ Work systematically through:
 - **Group H4** — Model-independent harness bugs
 - **Worth adding** — Broken-task/environment report tool (unattended harnesses) and date / elapsed-time signals
 
-Use the greppable **Signals** in `references/patterns.md` as starting points, then read the surrounding code in full so you do not miss keep-list exceptions.
+Use the greppable **Signals** in `harness-patterns.md` as starting points, then read the surrounding code in full so you do not miss keep-list exceptions.
 
 **Done when:** every group and both "Worth adding" checks have been evaluated against the inventory and filtered through the keep list.
 

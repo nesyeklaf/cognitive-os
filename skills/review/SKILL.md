@@ -8,7 +8,7 @@ description: >-
   candidate change directly or acting as the fresh reviewer invoked by
   elephant. NOT FOR: fixing code directly, adversarial security threat modeling
   (threat-model), root-cause debugging (debug), approving plans before editing
-  (elephant's goldfish), or debating open claims (elenchus).
+  (elephant's goldfish), or debating open claims (stress-test).
 ---
 
 # Review

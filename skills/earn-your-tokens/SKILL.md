@@ -1,14 +1,30 @@
 ---
 name: earn-your-tokens
-description: Audit agent-facing prose in a repo, replace enforceable rules with code, lints, and tests, and run a blinded ablation eval to prune whatever fails to earn its context window.
-disable-model-invocation: true
+description: >-
+  Prevent prose bureaucracy and prove what agent-facing text earns its context
+  window. Supports both fast 3-block Eudaimonia governance/runbook audits
+  (Four-Sides diagnosis, Proof Lights, DELETE/PUSH-DOWN/DEMOTE/KEEP verdicts)
+  and full code/lint enforcement with 9-replicate blinded ablation evals. USE
+  WHEN: auditing repo governance, AGENTS.md, runbooks, review gates, or
+  running blinded ablations to prune agent prose. NOT FOR: code abstraction
+  cutting (subtract), test oracles (prove), read-only static prompt pattern
+  audits (unhobble), or logic debates (stress-test).
 ---
 
-# Earn Your Tokens
+# Earn Your Tokens (with Eudaimonia Governance Audit)
 
-Replace unstructured agent-facing text with executable code, types, lints, and tests, then prove empirically which remaining prose earns its context window.
+Hold the **Golden Mean** between *slop* (under-verification) and *bureaucracy* (prose pretending to be deterministic): push verifiable proof down into code, types, lints, and tests, keep irreducible human prose thin, and prove empirically what earns its context window.
 
-Work on a dedicated branch or worktree so every cut and eval condition stays reproducible.
+- Governance principles & Proof Lights (`●`/`◐`/`◌`/`◇`): [references/eudaimonia-principles.md](references/eudaimonia-principles.md)
+- Fast 3-block audit protocol: [references/eudaimonia-audit-protocol.md](references/eudaimonia-audit-protocol.md)
+- Blinded ablation protocol: [references/ablation-protocol.md](references/ablation-protocol.md)
+
+## Choose the right mode
+
+- **Mode A — Fast Governance & Gate Audit (Eudaimonia, <= 350 words):** Use when auditing repo governance, runbooks, review gates, duplicated docs, or evaluating a proposed new rule/template without running a full repo ablation. Follow [references/eudaimonia-audit-protocol.md](references/eudaimonia-audit-protocol.md) and emit only three compact blocks: (1) **Four-Sides Diagnosis** (`It`/`We`/`I`/`They`: deficiency vs. Golden Mean vs. bureaucracy excess), (2) **Artifact & Gate Verdicts** (`DELETE` / `PUSH-DOWN` / `DEMOTE` / `KEEP` applying the Seven Heuristics: Four-Sides, Duplication Razor, One-Screen Cap, Scar-Tissue Test, Subtraction-First Budget, Poison-Text Audit, Two-Way Fast Path), and (3) **Net Complexity Check** (Removed/Simplified, Hardened on `It`/`They`, Human-Only Remainder with owner/expiry). Do not force a 9-replicate ablation in Mode A.
+- **Mode B — Deep Enforce & Blinded Ablation (Steps 1 to 4 below):** Use when actively pruning agent-facing repo files and proving empirically which irreducible prose beats a smaller baseline.
+
+Work on a dedicated branch or worktree for Mode B so every cut and eval condition stays reproducible.
 
 ## 1. Inventory
 

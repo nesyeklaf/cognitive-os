@@ -1,16 +1,16 @@
 ---
-name: elenchus
+name: stress-test
 description: >-
   Stress-test technical claims, RFDs, metrics, and deadlocked debates via
   Socratic premise testing, formal logic, Popperian falsification, and Nyaya
   Vada. USE WHEN: auditing arguments, exposing hidden premises, breaking
   deadlocked debates, testing falsifiability, or catching Goodhart metrics and
   sycophancy. NOT FOR: primary-source version or API verification (ground),
-  system feedback loops (holon), roadmap compression (kairos), or
-  governance/doc pruning (eudaimonia).
+  system feedback loops (systems), roadmap compression (be-superintelligent), or
+  governance/doc pruning (earn-your-tokens).
 ---
 
-# Elenchus — Logic, Premise Testing & Honest Inquiry
+# Stress-Test (Elenchus) — Logic, Premise Testing & Honest Inquiry
 
 Never flatter weak arguments. Expose hidden premises and fallacies, steelman the
 counter-case, and demand a falsifiable criterion.

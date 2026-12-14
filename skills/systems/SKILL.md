@@ -1,16 +1,16 @@
 ---
-name: holon
+name: systems
 description: >-
   Trace whole-part boundaries, reinforcing feedback loops, Meadows leverage
   points, and four-quadrant spillover before changing a socio-technical system.
   USE WHEN: decomposing architecture, tracing feedback loops, finding leverage
   points, checking second-order effects, or boundary spillover across I/It/We/They.
   NOT FOR: mapping an unfamiliar codebase before editing (archaeology),
-  timeline compression (kairos), logical fallacy audits (elenchus), or
-  governance/doc pruning (eudaimonia).
+  timeline compression (be-superintelligent), logical fallacy audits (stress-test), or
+  governance/doc pruning (earn-your-tokens).
 ---
 
-# Holon — Systems Thinking, Holarchy & Leverage Points
+# Systems (Holon) — Systems Thinking, Holarchy & Leverage Points
 
 Every component is a **whole** nested in a parent system. Local fixes ignoring
 parent boundaries or spillover manufacture worse failures one hop away.

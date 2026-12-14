@@ -1,6 +1,6 @@
 # Harness Audit — What Not to Flag (Keep List)
 
-These rules are as binding as [`patterns.md`](patterns.md). If a component matches a pattern row and is protected below, do **not** propose removing it.
+These rules are as binding as [`patterns.md`](harness-patterns.md). If a component matches a pattern row and is protected below, do **not** propose removing it.
 
 1. **Facts and capabilities the model cannot supply itself stay (Class 4).**
    What the user can see, how output renders, that compaction is active, dates/elapsed time the task needs, permission boundaries, completion paths for long-running work, and staleness checks (rejecting edits when a file changed since it was last read).

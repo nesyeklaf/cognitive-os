@@ -1,6 +1,6 @@
 # Prompt Audit — Anti-Pattern Catalog
 
-Reference for Step 4 of [`SKILL.md`](../SKILL.md). Check every candidate match against [`keep-list.md`](keep-list.md) before recording a finding. Run **Signals** case-insensitively except all-caps signals (`MUST|NEVER|ALWAYS|CRITICAL|IMPORTANT`, `STEP [0-9]`, `OCR`).
+Reference for Step 4 of [`SKILL.md`](../SKILL.md). Check every candidate match against [`keep-list.md`](prompt-keep-list.md) before recording a finding. Run **Signals** case-insensitively except all-caps signals (`MUST|NEVER|ALWAYS|CRITICAL|IMPORTANT`, `STEP [0-9]`, `OCR`).
 
 ---
 

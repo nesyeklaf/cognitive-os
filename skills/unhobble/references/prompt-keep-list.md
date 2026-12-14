@@ -1,6 +1,6 @@
 # Prompt Audit — What Not to Flag (Keep List)
 
-These rules are as binding as [`patterns.md`](patterns.md). If a line matches a pattern row and is protected below, do **not** propose removing it.
+These rules are as binding as [`patterns.md`](prompt-patterns.md). If a line matches a pattern row and is protected below, do **not** propose removing it.
 
 1. **Context is never cruft.**
    Audience, product, environment facts, quality bar, constraints, and the *reasons* behind them — what only the author knows. Too-short prompts produce generic output because the model fills gaps with safe defaults.

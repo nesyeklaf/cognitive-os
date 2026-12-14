@@ -1,5 +1,5 @@
 ---
-name: stoa
+name: resilience
 description: >-
   Separate internal control from external failure, convert One-Way Doors into
   reversible phases, run pre-mortems, and enforce calm incident containment.
@@ -7,10 +7,10 @@ description: >-
   integrations, triaging P1 production incidents, or setting numeric rollback
   triggers. NOT FOR: post-incident root-cause reviews (postmortem), active bug
   isolation (debug), adversarial security reviews (threat-model), or test
-  oracles (pramana).
+  oracles (prove).
 ---
 
-# Stoa — Control Boundaries, Pre-Mortems & Incident Composure
+# Resilience (Stoa) — Control Boundaries, Pre-Mortems & Incident Composure
 
 Separate what you control from what you do not. Assume external systems stall,
 duplicate, or fail; make One-Way Doors reversible; contain live incidents

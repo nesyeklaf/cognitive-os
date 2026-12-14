@@ -5,7 +5,7 @@ description: >-
   the failing scope, test one falsifiable hypothesis at a time, and close with
   a root-cause fix plus regression test. USE WHEN: investigating a failing
   test, runtime error, regression, flaky check, or broken build. NOT FOR: live
-  incident containment (stoa), designing test suites or wire rigs (pramana),
+  incident containment (resilience), designing test suites or wire rigs (prove),
   mapping an unfamiliar repo before feature work (archaeology), or read-only
   diff verification (review).
 ---

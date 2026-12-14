@@ -24,7 +24,7 @@ A repo can hold one or both. If Step 1 discovers agent-loop code and `harness-au
 
 ## Prime directive and deliverables
 
-**Distinguish cruft from load-bearing content.** "Every token earns its place" is the frame — "make it short" is not. Never justify a deletion by character count alone. Every finding must tie to a named pattern in `references/patterns.md` with a reason grounded in the target model's behavior or contradicted by the repository itself. When in doubt, `flag` at Low confidence and leave it out of the diff.
+**Distinguish cruft from load-bearing content.** "Every token earns its place" is the frame — "make it short" is not. Never justify a deletion by character count alone. Every finding must tie to a named pattern in `prompt-patterns.md` with a reason grounded in the target model's behavior or contradicted by the repository itself. When in doubt, `flag` at Low confidence and leave it out of the diff.
 
 **A clean surface is a valid outcome.** An audit that finds nothing should change nothing; an empty diff beats a manufactured one.
 
@@ -93,7 +93,7 @@ For each instruction, ask one question: **could the target model already know th
 
 ## Step 4: Scan for anti-pattern groups
 
-Read [`references/patterns.md`](references/patterns.md) and [`references/keep-list.md`](references/keep-list.md) in full before judging any surface. Both are binding: the keep list overrides pattern matches.
+Read [`prompt-patterns.md`](prompt-patterns.md) and [`prompt-keep-list.md`](prompt-keep-list.md) in full before judging any surface. Both are binding: the keep list overrides pattern matches.
 
 Work systematically through all four groups:
 - **Group 1 — Dated prompt text** (`1a` Pressure language/boosters, `1b` Scaffolds replaced by API/model features, `1c` Over-specification, `1d` Fossils, `1e` Prohibition clusters, `1f` Output-shaping choreography, `1g` Code-ownership framing)
@@ -101,7 +101,7 @@ Work systematically through all four groups:
 - **Group 3 — Tool descriptions** (under-description, over-steering boosters, misplaced examples/protocols, scolding cross-references, duplicated tool lists in system prompts, overlapping/always-loaded catalogs)
 - **Group 4 — Request config & architecture** (mark `not applicable` in one line if Step 1 found no request-building code, except sub-agent roster checks)
 
-Run the greppable **Signals** in `references/patterns.md` over the inventory, then read every matched file in full so surrounding context and keep-list rules are respected.
+Run the greppable **Signals** in `prompt-patterns.md` over the inventory, then read every matched file in full so surrounding context and keep-list rules are respected.
 
 **Done when:** all four groups have been scanned and filtered against the keep list.
 

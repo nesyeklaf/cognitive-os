@@ -7,8 +7,8 @@ description: >-
   pass. USE WHEN: onboarding onto an unknown codebase, inspecting legacy code
   before refactoring, or checking why strange code exists before deleting it.
   NOT FOR: explaining a single diff, review, or error (unpack), tracing system
-  feedback loops of a proposed change (holon), or cutting known abstractions
-  (wu-wei).
+  feedback loops of a proposed change (systems), or cutting known abstractions
+  (subtract).
 ---
 
 # Archaeology

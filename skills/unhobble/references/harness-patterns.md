@@ -1,6 +1,6 @@
 # Harness Audit — Anti-Pattern Catalog
 
-Reference for Step 4 of [`SKILL.md`](../SKILL.md). Check every candidate match against [`keep-list.md`](keep-list.md) before recording a finding. Signals are greppable starting points, not findings on their own.
+Reference for Step 4 of [`SKILL.md`](../SKILL.md). Check every candidate match against [`keep-list.md`](harness-keep-list.md) before recording a finding. Signals are greppable starting points, not findings on their own.
 
 ---
 

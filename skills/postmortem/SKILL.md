@@ -6,8 +6,8 @@ description: >-
   system conditions without personal blame, and reject vague "be more careful"
   follow-ups. USE WHEN: writing a post-incident review, analyzing a failed
   migration or deploy, or extracting durable lessons after a painful session.
-  NOT FOR: live P1 containment or pre-launch pre-mortems (stoa), isolating an
-  active bug (debug), or auditing ongoing governance rules (eudaimonia).
+  NOT FOR: live P1 containment or pre-launch pre-mortems (resilience), isolating an
+  active bug (debug), or auditing ongoing governance rules (earn-your-tokens).
 ---
 
 # Postmortem

@@ -5,8 +5,8 @@ description: >-
   frontmatter, optional design and rollback sections for one-way-door changes,
   and a two-MR lifecycle from draft to frozen implemented record. USE WHEN:
   explicitly asked to draft, update, or validate an RFD (/rfd or $rfd). NOT
-  FOR: clarity critiques (phronesis), logic audits (elenchus), or doc pruning
-  (eudaimonia).
+  FOR: clarity critiques (unpack), logic audits (stress-test), or doc pruning
+  (earn-your-tokens).
 ---
 
 # Request for discussion (RFD)

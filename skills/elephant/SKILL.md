@@ -50,4 +50,4 @@ When review is needed, require an explicit pass from one fresh judge for that ex
 - **Tracked work:** the issue owns intent, priority, decisions and status (use `work-item` for drafting/splitting). Keep private evidence private.
 - **Untracked work:** the session conversation is the record; no extra status files or checklists.
 - **Recovery:** reconcile actual tasks, checkout, base, staged/unstaged/untracked edits and verdicts before continuing. Stop if history, round count, ownership or authority is uncertain. Max **2 failed retries** (or sooner under Challenge/repo limits); preserve evidence and report impact, recommendation and resume condition.
-- Use Cognitive OS skills (`holon`, `wu-wei`, `pramana`, `stoa`, `elenchus`, `phronesis`, `eudaimonia`, `kairos`) when they clarify a hard problem; skip them for routine work.
+- Use Cognitive OS skills (`systems`, `subtract`, `prove`, `resilience`, `stress-test`, `unpack`, `earn-your-tokens`, `be-superintelligent`) when they clarify a hard problem; skip them for routine work.

@@ -1,13 +1,15 @@
 ---
 name: be-superintelligent
 description: >
-  Break dual conservatism on any project, task, roadmap, or backlog by modeling
-  your agent as a superintelligence with a 4-layer anti-slop harness. Runs Addy
-  Osmani's ÷30 constraint triage, picks a 10x–100x play with kill criteria,
-  emits an unscripted prompt, and logs/reruns ceilings in IMPOSSIBLE.md. USE
-  WHEN: /be-superintelligent, "divide by 30", "move the machines", "why not
-  tomorrow", "log/rerun IMPOSSIBLE.md". NOT FOR: tiny edits, craft depth
-  (/be-ambitious), or reframing (/move-37).
+  Break dual conservatism on any project, task, roadmap, or backlog via Addy
+  Osmani's ÷30 constraint triage, 10x-100x plays with kill criteria, and a
+  4-layer anti-slop harness. Supports both compact Kairos triage cards (<=350
+  words) and full unscripted prompt upgrades with IMPOSSIBLE.md logging/reruns.
+  USE WHEN: /be-superintelligent, "divide by 30", "move the machines", "why not
+  tomorrow", challenging slow roadmaps or debates without prototypes, or
+  log/rerun IMPOSSIBLE.md. NOT FOR: tiny edits, system feedback loops
+  (systems), logic audits (stress-test), craft depth (be-ambitious), or
+  reframing (move-37).
 ---
 
 # Be superintelligent
@@ -35,8 +37,9 @@ verification-first engineering, upfront kill criteria, and an empirical
 
 ## Modes & input
 
-Inspect the user's input to choose the right mode:
+Inspect the user's input to choose the right mode (see also [Kairos heuristics & anti-patterns](references/kairos-heuristics.md) for the `10x` to `1,000,000x` scale ladder and named failure modes):
 
+0. **Fast Triage Mode (Kairos, <= 350 words)** — Use when asked for a quick roadmap/debate triage card, when challenging a slow timeline inline without wanting a prompt rewrite, or when combined with other skills. Emit only four compact blocks: (1) **Frame Break** (rejected human-speed anchor + ÷30 target — anchor Step-0 to that ÷30 target instead of padding it back to 10+ days), (2) **Triage Table** (`Pile | Blockers | Action` for `Real`, `Inherited -> Cut`, `Verification -> Build First`), (3) **Scale Play & Step-0** (highest verifiable rung across `10x` / `100x` / `1,000x` / `100kx-1Mx` + automated proof/profiling/prototype built inside Step-0), and (4) **Kill Switch** (metric, numeric abort threshold, and an explicit calendar kill date `YYYY-MM-DD`). When building directly, ship the Step-0 proof or throwaway prototype first with the kill switch.
 1. **Upgrade Mode (default)** — Triggered by `/be-superintelligent <task, plan, roadmap, backlog, or estimate>` (or, if nothing follows, the user's most recent plan/task in this conversation). If there is none, ask for the task or plan in one line and stop.
 2. **`IMPOSSIBLE.md` Log Mode** — Triggered by `/be-superintelligent log ...`, "hit a wall", "add to IMPOSSIBLE.md", or when an ambitious run fails a verification check. Actively creates or updates `IMPOSSIBLE.md` in the repo root.
 3. **`IMPOSSIBLE.md` Re-run Mode** — Triggered by `/be-superintelligent rerun [item]` or "re-test the impossible list". Reads `IMPOSSIBLE.md`, sharpens the input and check for an open entry, and prepares a fresh run to see if the ceiling moved.

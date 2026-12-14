@@ -7,7 +7,7 @@ description: >-
   mechanical controls. USE WHEN: reviewing authn/authz, multi-tenant
   isolation, untrusted inputs, webhooks, secret handling, or agent tool
   permissions. NOT FOR: general diff correctness (review), reliability or
-  rollback planning (stoa), or logical argument audits (elenchus).
+  rollback planning (resilience), or logical argument audits (stress-test).
 ---
 
 # Threat model

@@ -1,14 +1,13 @@
 # Third-party licenses
 
-The following skills under `skills/` are imported verbatim from [DannyMac180/skills](https://github.com/DannyMac180/skills) (Attention Heads, commit `d31bdc9679ff2e51677981c2d6781cf53669a4f0`) under the MIT License:
+The following skills under `skills/` are imported verbatim or adapted from [DannyMac180/skills](https://github.com/DannyMac180/skills) (Attention Heads, commit `d31bdc9679ff2e51677981c2d6781cf53669a4f0`) under the MIT License:
 
-- `skills/move-37/`
-- `skills/be-ambitious/`
-- `skills/be-delusional/`
-- `skills/be-superintelligent/`
-- `skills/earn-your-tokens/`
-- `skills/harness-audit/`
-- `skills/prompt-audit/`
+- `skills/move-37/` (verbatim)
+- `skills/be-ambitious/` (verbatim)
+- `skills/be-delusional/` (verbatim)
+- `skills/be-superintelligent/` (adapted: added Mode 0 Kairos fast-triage card and `references/kairos-heuristics.md`)
+- `skills/earn-your-tokens/` (adapted: added Mode A Eudaimonia fast governance audit and `references/eudaimonia-*.md`)
+- `skills/unhobble/` (adapted: unified wrapper combining verbatim `harness-audit` and `prompt-audit` procedures, pattern catalogs, and keep lists under `references/`)
 
 ```text
 MIT License

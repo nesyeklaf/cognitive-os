@@ -1,16 +1,16 @@
 ---
-name: pramana
+name: prove
 description: >-
   Demand empirical proof on the It-side via behavioral laws, reference-model
   oracles, live wire-protocol rigs, and mutation probes. USE WHEN: authoring
   test plans, designing fuzzing or property tests, verifying compiled binaries
   against real wire protocols, or coupling OpenAPI contracts to live CI.
   NOT FOR: isolating a single active bug (debug), primary-source version or
-  spec lookups (ground), governance audits (eudaimonia), or incident
-  containment (stoa).
+  spec lookups (ground), governance audits (earn-your-tokens), or incident
+  containment (resilience).
 ---
 
-# Pramana — Empirical Proof, Behavioral Oracles & Live Verification
+# Prove (Pramana) — Empirical Proof, Behavioral Oracles & Live Verification
 
 Direct execution against real boundaries beats mocks, coverage metrics, and
 disconnected lints. Prove behavior across randomized inputs, real wire protocols,

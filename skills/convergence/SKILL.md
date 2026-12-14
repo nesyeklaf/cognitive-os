@@ -5,8 +5,8 @@ description: >-
   already exists before building anything new, converge on the least-work
   solution, and hold that boundary during execution. USE WHEN: scoping any
   code, doc, ops, or planning task, taming a divergent idea, or stopping
-  overbuilding. NOT FOR: refactoring existing abstractions (wu-wei), 10x speed
-  leaps (kairos), or prose cleanup (unslop).
+  overbuilding. NOT FOR: refactoring existing abstractions (subtract), 10x speed
+  leaps (be-superintelligent), or prose cleanup (unslop).
 ---
 
 # Convergence
