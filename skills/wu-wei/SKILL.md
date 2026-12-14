@@ -5,8 +5,9 @@ description: >-
   shadow caches, and contract drift, and protect deliberate empty space (Ma).
   USE WHEN: scaffolding or pruning services, CLIs, interfaces, wrappers, or
   adapting upstream API contracts/schemas to a minimal native shape. NOT FOR:
-  system feedback loops (holon), roadmap compression (kairos), live
-  verification (pramana), or governance/doc pruning (eudaimonia).
+  system feedback loops (holon), mapping an unknown legacy repo before cutting
+  (archaeology), live verification (pramana), or governance/doc pruning
+  (eudaimonia).
 ---
 
 # Wu Wei — Natural Seams, Subtraction & Beginner's Eyes

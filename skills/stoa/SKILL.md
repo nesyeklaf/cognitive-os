@@ -5,8 +5,9 @@ description: >-
   reversible phases, run pre-mortems, and enforce calm incident containment.
   USE WHEN: planning risky database migrations, designing webhook or external
   integrations, triaging P1 production incidents, or setting numeric rollback
-  triggers. NOT FOR: test oracles (pramana), abstraction cutting (wu-wei), or
-  RFD clarity rewrites (phronesis).
+  triggers. NOT FOR: post-incident root-cause reviews (postmortem), active bug
+  isolation (debug), adversarial security reviews (threat-model), or test
+  oracles (pramana).
 ---
 
 # Stoa — Control Boundaries, Pre-Mortems & Incident Composure

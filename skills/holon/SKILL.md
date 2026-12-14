@@ -5,8 +5,9 @@ description: >-
   points, and four-quadrant spillover before changing a socio-technical system.
   USE WHEN: decomposing architecture, tracing feedback loops, finding leverage
   points, checking second-order effects, or boundary spillover across I/It/We/They.
-  NOT FOR: timeline compression (kairos), logical fallacy audits
-  (elenchus), or governance/doc pruning (eudaimonia).
+  NOT FOR: mapping an unfamiliar codebase before editing (archaeology),
+  timeline compression (kairos), logical fallacy audits (elenchus), or
+  governance/doc pruning (eudaimonia).
 ---
 
 # Holon — Systems Thinking, Holarchy & Leverage Points

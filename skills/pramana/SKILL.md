@@ -5,8 +5,9 @@ description: >-
   oracles, live wire-protocol rigs, and mutation probes. USE WHEN: authoring
   test plans, designing fuzzing or property tests, verifying compiled binaries
   against real wire protocols, or coupling OpenAPI contracts to live CI.
-  NOT FOR: governance audits (eudaimonia), logic debates (elenchus), or
-  operational runbooks (stoa).
+  NOT FOR: isolating a single active bug (debug), primary-source version or
+  spec lookups (ground), governance audits (eudaimonia), or incident
+  containment (stoa).
 ---
 
 # Pramana — Empirical Proof, Behavioral Oracles & Live Verification

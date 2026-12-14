@@ -1,12 +1,13 @@
 ---
 name: phronesis
 description: >-
-  Rectify overloaded terminology (Zhengming), draft decision-first RFDs
-  (never ADRs), calibrate multi-audience technical communications, and cure
-  AI-induced cognitive debt. USE WHEN: drafting or cleaning RFDs, unifying
-  conflicting domain terms, writing exec/customer/eng updates, or onboarding
-  humans onto uncomprehended agent-written code. NOT FOR: logic audits
-  (elenchus), doc/rule pruning (eudaimonia), or incident containment (stoa).
+  Rectify overloaded terminology (Zhengming), frame decision-first technical
+  writing, calibrate multi-audience communications, and clarify uncomprehended
+  code. USE WHEN: unifying conflicting domain terms, tightening a muddy
+  decision framing, or writing exec/customer/eng updates. NOT FOR: numbered RFD
+  files and validation (rfd), zero-context diff/error walkthroughs (unpack),
+  AI-slop prose cleanup (unslop), logic audits (elenchus), or doc/rule pruning
+  (eudaimonia).
 ---
 
 # Phronesis: Language Precision, RFDs & Comprehension

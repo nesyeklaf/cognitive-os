@@ -3,7 +3,9 @@ name: elephant
 description: >-
   USE WHEN: planning, prioritising, implementing, coordinating subagents,
   verifying or resuming authorised work in one agent session.
-  NOT FOR: issue templates (use work-item), drafting RFDs (use rfd) or granting permissions.
+  NOT FOR: pausing or transferring unfinished work (handoff), standalone diff
+  review (review), issue templates (work-item), drafting RFDs (rfd), or
+  granting permissions.
 ---
 
 # Elephant — One Session, From Plan to Result

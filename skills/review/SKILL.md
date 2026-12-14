@@ -6,7 +6,8 @@ description: >-
   risks with a plausible counterexample, explain findings clearly for a
   zero-context engineer, and return an explicit verdict. USE WHEN: reviewing a
   candidate change directly or acting as the fresh reviewer invoked by
-  elephant. NOT FOR: fixing code directly, approving plans before editing
+  elephant. NOT FOR: fixing code directly, adversarial security threat modeling
+  (threat-model), root-cause debugging (debug), approving plans before editing
   (elephant's goldfish), or debating open claims (elenchus).
 ---
 

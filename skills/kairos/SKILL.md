@@ -6,7 +6,8 @@ description: >-
   USE WHEN: challenging slow roadmaps, running divide-by-30 constraint triage,
   replacing long debates with parallel prototypes, or escaping conservative
   rewrites. NOT FOR: system feedback loops (holon), logical fallacy audits
-  (elenchus), or routine small code edits.
+  (elenchus), full prompt escalation with IMPOSSIBLE.md logging
+  (be-superintelligent), or routine small code edits.
 ---
 
 # Kairos — First-Principles Ambition & Constraint Triage

@@ -4,8 +4,10 @@ description: >-
   Prevent slop and bureaucracy (over-process, prose-on-prose LLM gates,
   duplicated docs) across agent workflows, repos, AGENTS.md, runbooks, and
   gates. USE WHEN: auditing repo governance or doc drift, pruning prose-on-prose
-  gates, or evaluating new rules/templates. NOT FOR: code abstractions (wu-wei),
-  test oracles (pramana), logic debates (elenchus), or RFD rewrites (phronesis).
+  gates, or evaluating new rules/templates. NOT FOR: code abstractions
+  (wu-wei), test oracles (pramana), static prompt pattern audits
+  (prompt-audit), blinded ablation evals (earn-your-tokens), or logic debates
+  (elenchus).
 ---
 
 # Eudaimonia — Proportionate Proof & Anti-Bureaucracy

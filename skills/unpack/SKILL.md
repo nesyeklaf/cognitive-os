@@ -3,9 +3,11 @@ name: unpack
 description: >-
   Explain a technical review, diff, architecture, error, or dense message to a
   capable engineer who has zero prior context on that repo or topic. USE WHEN:
-  an answer is too terse or cryptic, you jump into an unfamiliar MR or codebase,
+  an answer is too terse or cryptic, you jump into an unfamiliar MR or error,
   or you want a clear technical walkthrough without baby talk or quizzes.
-  NOT FOR: spaced-repetition study (explain-this) or prose cleanup (unslop).
+  NOT FOR: mapping an unfamiliar repository before editing (archaeology),
+  transferring unfinished work (handoff), spaced-repetition study
+  (explain-this), or prose cleanup (unslop).
 ---
 
 # Unpack

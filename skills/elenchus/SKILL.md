@@ -5,8 +5,9 @@ description: >-
   Socratic premise testing, formal logic, Popperian falsification, and Nyaya
   Vada. USE WHEN: auditing arguments, exposing hidden premises, breaking
   deadlocked debates, testing falsifiability, or catching Goodhart metrics and
-  sycophancy. NOT FOR: system feedback loops (holon), roadmap compression
-  (kairos), or governance/doc pruning (eudaimonia).
+  sycophancy. NOT FOR: primary-source version or API verification (ground),
+  system feedback loops (holon), roadmap compression (kairos), or
+  governance/doc pruning (eudaimonia).
 ---
 
 # Elenchus — Logic, Premise Testing & Honest Inquiry
