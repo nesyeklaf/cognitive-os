@@ -1,12 +1,12 @@
 # cognitive-os
 
-This repository contains 29 Markdown skills for Pi, Claude Code, Codex, and Antigravity. On neutral prompts, coding models default to overbuilding, speculative wrappers, shotgun debugging, mock-only tests, verbose process docs, cryptic review notes, and cautious patches. Invoking a skill loads one explicit rule set into the context.
+This repository contains 30 Markdown skills for Pi, Claude Code, Codex, and Antigravity. On neutral prompts, coding models default to overbuilding, speculative wrappers, shotgun debugging, mock-only tests, verbose process docs, cryptic review notes, and cautious patches. Invoking a skill loads one explicit rule set into the context.
 
 There is no daemon or automatic router. Copy or symlink the Markdown files into your agent's skill directory and call them by name.
 
 ## How to use them together
 
-Use skills selectively and skip all of them for a one-line fix.
+Use skills selectively and skip all of them for a one-line fix. If you are unsure which combination fits, start with [pick](skills/pick/SKILL.md) to compare four tailored combinations (0 to 4 skills each) and compile multi-skill picks into one conflict-free contract before running.
 
 1. **Map or scope before editing.** Run [archaeology](skills/archaeology/SKILL.md) to map an unfamiliar repo, [ground](skills/ground/SKILL.md) to verify specs or versions against primary sources, [divergence](skills/divergence/SKILL.md) to open orthogonal options when the framing is narrow, and [convergence](skills/convergence/SKILL.md) to cut to a five-line Minimum Contract before editing.
 2. **Apply one or two reasoning skills on hard decisions.** The eight reasoning skills each target one failure mode: system boundaries, slow timeline anchors, weak logic, code bloat, weak tests, ops risk, overloaded terms, or process bureaucracy.
@@ -56,6 +56,7 @@ Use skills selectively and skip all of them for a one-line fix.
 
 | Skill | Invoke when | Output |
 |---|---|---|
+| [pick](skills/pick/SKILL.md) | You are unsure which skill or combination fits a task | Four distinct combinations (0 to 4 ordered skills each), one marked recommended, then compiles chosen skills into one unified contract and runs |
 | [divergence](skills/divergence/SKILL.md) | The initial framing is too narrow and you want distinct options before locking scope | 3 to 4 orthogonal directions with broken assumptions, sharpest risks, cheapest tests, and a handoff to convergence |
 | [convergence](skills/convergence/SKILL.md) | A prompt is vague or sprawling, or you want the least-work move before building | Competing task readings, reuse or patch check, Floor 0 and Floor 1, and a five-line Minimum Contract |
 | [elephant](skills/elephant/SKILL.md) | Running a task end to end in one session with fresh checks | Plan, Goldfish check, build, verification with optional independent review, and final report |
@@ -85,6 +86,7 @@ Imported verbatim from Dan McAteer's [DannyMac180/skills](https://github.com/Dan
 Call any skill explicitly by name:
 
 ```text
+$pick we need to rebuild webhook retries in our relay because events are getting dropped
 $archaeology map the auth and retry path in this service before we touch it
 $divergence how should we handle async webhook retries without adding another queue?
 $convergence I want to build an HTTP gateway in front of our mail relay
