@@ -1,37 +1,43 @@
-# RFD Lifecycle, 2-Tier Rule & AI Readiness
+# RFD lifecycle and snapshot boundary
 
-Synthesized from Oxide RFD 1, Teleport RFD 0000, MADR, Google Design Docs, DACI, Amazon Type 1/Type 2 Doors, and `llms.txt`.
+Synthesized from Oxide RFD 1, Teleport RFD 0000, MADR, Google design docs and `g3doc`, DACI, Amazon one-way and two-way doors, and `llms.txt`.
 
-## 1. Lifecycle State Machine
+## 1. Lifecycle state machine
 
 ```mermaid
 stateDiagram-v2
     [*] --> draft
     draft --> discussion: Open MR/PR for review
-    discussion --> published: Approved & Merged
-    discussion --> rejected: Declined & Merged (historical record)
-    published --> implemented: Follow-up PR post-launch
+    discussion --> published: Approved and merged
+    discussion --> rejected: Declined and merged
+    published --> implemented: Follow-up MR/PR post-launch
     published --> superseded: Replaced by newer RFD
     implemented --> superseded: Replaced by newer RFD
 ```
 
-| Status | Git Action | Meaning for Humans | Meaning for AI Agents |
+| Status | Git action | Meaning for humans | Meaning for coding agents |
 |---|---|---|---|
-| `draft` | Local branch or Draft MR/PR | Work in progress; not ready for feedback | Ignore completely |
-| `discussion` | Open MR/PR (Ready for Review) | Active proposal; review happens in MR/PR comments | Load only if explicitly asked |
-| `published` | Merged to default branch | Decision final; implementation pending/active | **Active Spec / Guardrail** |
-| `implemented` | Follow-up MR/PR merged post-launch | Shipped; deviations reconciled; `related_prs` linked | **Authoritative System Truth** |
-| `rejected` | Merged with `status: rejected` | Declined; prevents re-litigating the same idea | Historical negative context |
-| `superseded` | Updated via successor RFD's MR/PR | Replaced (`superseded_by` required) | Ignore for current state |
+| `draft` | Local branch or draft MR/PR | Work in progress, not ready for review | Ignore |
+| `discussion` | Open MR/PR ready for review | Active proposal under review in MR/PR comments | Load only if asked |
+| `published` | Merged to default branch | Decision approved, implementation pending or active | Active approved decision |
+| `implemented` | Post-launch follow-up MR/PR merged | Shipped, deviations noted, `related_prs` linked, frozen | Frozen decision record; check owning code repo for current architecture |
+| `rejected` | Merged with `status: rejected` | Declined; kept so rejected ideas are not re-litigated | Historical negative context |
+| `superseded` | Updated in the successor RFD's MR/PR | Replaced (`superseded_by` required) | Ignore for current state |
 
-## 2. Two-PR Anti-Rot Mechanism
-1. **PR 1 (`discussion` → `published`):** Merges the approved decision and plan.
-2. **PR 2 (`published` → `implemented`):** Short post-launch commit reconciling real-world deviations, linking `related_prs`, setting `date_implemented`, and updating TL;DR to factual present tense (*"We do X."*).
+## 2. Two-MR lifecycle
 
-## 3. Two-Tier Rule for Design Docs
-- **80–90% of cases (Small/Medium):** Technical design lives inside Section 5 of the RFD.
-- **10–20% of cases (Large specs > 2 pages):** Keep the architectural decision & boundaries in the RFD; place detailed OpenAPI specs, SQL migrations, or protocol docs in `<target-repo>/docs/specs/` and link from Section 5.
+1. **MR 1 (`discussion` to `published`):** Merges the approved decision, sets `date_decided`, closes open questions (or moves accepted risks to Section 4), and switches the TL;DR from "We propose..." to present tense ("We do...").
+2. **MR 2 (`published` to `implemented`):** Short post-launch commit that notes any real-world deviations, links `related_prs`, sets `date_implemented`, and freezes the file.
 
-## 4. Repository Layout Options
-- **Multi-project RFD repo:** Uses `rfds/<project>/<NNNN>-<slug>.md` and `rfds/meta/` (plus generated `INDEX.md` and `llms.txt`). Check the target repo's `README.md` and template before opening a PR/MR; reconcile frontmatter (`status` vs. Oxide `state`) with repo conventions.
-- **Standalone single-repo `rfds`:** Uses `TEMPLATE.md`, `docs/<NNNN>-<slug>.md`, plus CI-generated `INDEX.md` and `llms.txt` (filtered strictly to `status: published | implemented`, grouped by `affects`).
+## 3. Snapshot versus living documentation
+
+An RFD records why a decision was made at one point in time. Once `implemented`, it freezes and is not maintained as a living doc.
+
+- **Two-way-door decisions:** Keep Sections 1 to 4 and delete Sections 5 and 6.
+- **One-way-door decisions:** Keep Sections 5 and 6 to hold only the design boundaries, failure modes, and rollback constraints needed to review the choice. For a greenfield system, Section 5 may cover the planned initial design; for an existing system, include only what changes and which invariants must hold.
+- **Living docs stay in the owning repos:** Put current system architecture in `<product>/docs/`, mutable OpenAPI or SQL schemas and service internals in `<product>/<component>/`, and execution tasks, dates, or runbooks in the issue tracker and ops runbooks. Link them from the RFD instead of copying them.
+
+## 4. Repository layout options
+
+- **Multi-project RFD repo:** Uses `rfds/<project>/<NNNN>-<slug>.md` and `rfds/meta/`, optionally with generated `INDEX.md` and `llms.txt`. Always check the target repo's `README.md` and `TEMPLATE.md` first and follow its frontmatter and script conventions.
+- **Single-repo RFDs:** Uses `TEMPLATE.md` and `docs/<NNNN>-<slug>.md`, optionally with CI-generated `INDEX.md` and `llms.txt` filtered strictly to `published` and `implemented`.

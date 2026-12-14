@@ -136,7 +136,7 @@ function validateFile(filePath) {
   }
 
   if (fm.reversibility === "two-way-door" && (/^##\s+5\./m.test(body) || /^##\s+6\./m.test(body))) {
-    warnings.push("Strike-First hint: two-way-door RFD keeps optional Sections 5/6 — verify they are truly needed");
+    warnings.push("Two-way-door RFD keeps optional Sections 5 or 6; verify they are needed");
   }
 
   return { file: abs, errors, warnings };
