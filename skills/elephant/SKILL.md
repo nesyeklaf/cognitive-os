@@ -16,7 +16,7 @@ The owner decides on irreversible changes, trust expansion, credentials, publish
 1. **Plan.** Take the most important authorised work first. State starting point, expected observable result, exclusions and proof. One sentence can cover a typo. Claim tracked work before review.
 2. **Check the plan.** Get [one fresh Goldfish](references/goldfish.md) to approve it before editing, even for a typo. No approval? Stop and resolve the gap.
 3. **Build.** Work directly by default. Delegate independent parts when it saves effort; keep tightly coupled changes together.
-4. **Verify.** Check the integrated result. Call [one fresh reviewer](references/reviewer.md) when the owner or repo requires it, a mistake could cause serious harm, or important uncertainty remains.
+4. **Verify.** Check the integrated result. Call [one fresh reviewer](../review/SKILL.md) when the owner or repo requires it, a mistake could cause serious harm, or important uncertainty remains.
 5. **Report.** Show what changed, proof, what was not checked, remaining risks and why review was or was not needed. Close only with current evidence and required approvals.
 
 ## Challenge
