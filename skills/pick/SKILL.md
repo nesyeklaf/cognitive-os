@@ -24,9 +24,21 @@ Help the user choose the right skill combination without guessing their intent s
 
 ## Step 2: Ask once and wait
 
-- **Prefer `ask_decisions`** (Pi or its server-qualified equivalent). Show the four options in chat, then follow [Decision dialog](references/decisions.md) for one editable overview. Ask only about choices still open. Use the accepted combination and preferences, never recommendations alone.
-- **Only if unavailable or `unsupported`**, use the first available single-choice tool: `ask_user_question`, `ask_user`, then `ask_question`. If none can show the question, use the numbered chat list. Mark option 1 `(Recommended)`. For artifacts, include “Pick 1–4, or type `1 repo` to change only the destination.” A bare number uses that option’s displayed mode. A reply like `2 local` or `3 external:gitlab` overrides even an initial mode, not the skills or scope. Use the task and selected option for remaining preferences; do not ask a separate mode question.
-- **Stop on cancellation, decline, timeout, error or invalid result.** Never retry a dismissal through another tool. Do not execute or save anything before a valid choice.
+Show the four numbered proposals once in the user's language. Mark option 1 with `*` (recommended). Choose the interface by the active runtime, not the model or the subject of the task. If the host says “running inside Pi”, use Pi even if the persona says “You are Claude Code”. In T3 use the active driver: `pi` means Pi, `claudeAgent` means Claude Code and `antigravity` means Antigravity. T3 alone does not identify the driver.
+
+- **Claude Code and Antigravity (`agy`):** use text directly, even if the tool is listed.
+- **Pi:** prefer the native `ask_decisions` dialog.
+- **Other or unclear runtime:** use `ask_decisions` (including a server-qualified name) only if the host confirms interactive form support or the dialog previously worked in this runtime. A tool listing alone is not proof. Otherwise use text; do not probe.
+
+For a dialog, follow [Decision dialog](references/decisions.md) once. If the tool is absent or returns `unsupported`, switch to text. Do not repeat the proposals; add only the open settings and the reply format. **Stop on cancellation, decline, timeout, error or invalid tool result.** Never retry through another interface.
+
+### Text: one reply
+
+Mark suggested settings with `*`. Below the proposals, list only open choices with real alternatives: output format, destination, depth and where to pause. Show providers under “only if external”. Skip destination and provider without an artifact. Keep settled instructions and use each proposal's displayed destination, not a global default. Ask for one chat reply, not another tool call.
+
+- A number accepts that proposal and its displayed suggestions. Show how to override individual settings in the same reply, e.g. `2, Repo, kurz, umsetzen` if those choices are in scope. Accept spaces or commas and unambiguous localized labels.
+- `2 local` changes only the destination, even over an initial mode. `3 external:gitlab` means draft for GitLab, not permission to send. Use a provider only for external delivery. For `3 external` without a specified or justified displayed provider, ask only which provider.
+- If a required value is missing or the reply is ambiguous, invalid or contradictory, clarify only that part in chat. Never guess. Wait for a valid choice before doing the work or saving anything.
 
 ## Step 3: Compile, then execute within the chosen scope
 

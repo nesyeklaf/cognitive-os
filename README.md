@@ -112,9 +112,9 @@ $pick $persistence repo Plan the rollout.
 
 The mode stays with the requested artifact through clarifying questions, not future tasks. Each `$pick` option suggests a mode without using a skill slot. An explicit mode applies to all four options.
 
-With [ask-decisions](https://github.com/nesyeklaf/ask-decisions) available as a Pi extension or Model Context Protocol (MCP) tool, `$pick` opens [one editable overview](skills/pick/references/decisions.md). Accept the suggestions together or change the combination, output format, destination, level of detail or stopping point. Only open choices appear. Selecting **External** reveals the provider; switching away clears it. Cancelling stops the task.
+In Pi, [ask-decisions](https://github.com/nesyeklaf/ask-decisions) gives `$pick` [one editable overview](skills/pick/references/decisions.md). Claude Code and Antigravity use text directly. Other clients use the dialog only if the host confirms interactive form support or the dialog previously worked in the same runtime. If the tool is missing or returns `unsupported`, `$pick` asks for a text reply without repeating the proposals. Cancelling stops the task.
 
-Without the tool or a supported dialog, Pick uses a single-choice question or numbered chat list. In the last example, `2` accepts option 2 with `repo`; `2 local` changes only its destination.
+In text mode, the four proposals and any open settings appear together. A number accepts that option's displayed suggestions. In the last example, `2` keeps `repo`; `2 local` changes only the destination. You can combine choices in one reply, e.g. `2, local, brief` when depth is open.
 
 ## Install
 

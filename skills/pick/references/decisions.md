@@ -24,7 +24,7 @@ When the destination is open:
 
 ## Read the result
 
-Only `accepted` selects work. Match `answers.strategy` to the original proposal and read the visible option ids, not menu numbers. Combine explicit values with the active destination answers only. For explicit `external`, use `answers.provider` if the provider was open. For example, `s2` with `p_s2: external` and `provider_s2: gitlab` means `external:gitlab`, **draft only**. Never reuse a hidden provider. Reject missing required answers or unexpected ids. For `unsupported`, return to the [single-choice fallback](../SKILL.md); for any other non-acceptance, stop.
+Only `accepted` selects work. Match `answers.strategy` to the original proposal and read the visible option ids, not menu numbers. Combine explicit values with the active destination answers only. For explicit `external`, use `answers.provider` if the provider was open. For example, `s2` with `p_s2: external` and `provider_s2: gitlab` means `external:gitlab`, **draft only**. Never reuse a hidden provider. Reject missing required answers or unexpected ids. For `unsupported`, use [one text reply](../SKILL.md#text-one-reply) with the same proposals. For any other non-acceptance, stop.
 
 ## Example: compare ways to prepare a migration
 
