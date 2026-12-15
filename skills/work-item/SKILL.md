@@ -20,8 +20,18 @@ Choose by what the reader will need to prove, not the size of the diff.
 | Does a bounded contribution pass a specific check? | [Task](references/task.md) |
 
 1. Read the original, its links and the target repository. Check for an
-   existing owner before creating or moving anything. Distinguish missing
-   facts from decisions. Ask for the latter; investigate the former.
+   existing owner before creating or moving anything. Investigate missing
+   facts and ask about unresolved decisions.
+
+   When you need a filing location, check the owning project's artifact index
+   through permitted links in its README and documentation home, if used.
+   Find the repository or tracker, project and any required parent for this
+   type of work. Use the most specific applicable entry. If the project
+   has no index, follow its established conventions.
+
+   If the index is inaccessible, sources disagree or you cannot verify the
+   location, ask the owner before filing or moving an issue. Keep restricted
+   details private. The index grants no permission to create or move issues.
 2. Use the heading list in the reference. Its example illustrates a fictional
    product, not a second template. State what must stay true and which
    outcome wins when goals compete. Try a nearby case not in the examples:

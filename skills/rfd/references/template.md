@@ -50,11 +50,11 @@ List ongoing operational costs, whether the decision is a one-way or two-way doo
 
 ## 5. Design boundaries and failure modes (optional)
 
-Delete Sections 5 and 6 for two-way-door decisions. Include only the design snapshot needed to review this choice. For a new system, that can be the full planned initial design. For an existing system, cover only what changes and which invariants must hold. Living docs and full schemas stay in `<product>/docs/` and `<product>/<component>/`.
+Delete Sections 5 and 6 for two-way-door decisions. Include only the design snapshot needed to review this choice. For a new system, that can be the full planned initial design. For an existing system, cover only what changes and which invariants must hold. Link to the current documentation where the project maintains it.
 
 ### 5.1 Boundaries and invariants
 
-Describe component boundaries, ownership rules, or data flows that change, and list contract invariants. Link full OpenAPI or SQL schemas in the code repo instead of copying them.
+Describe component boundaries, ownership rules, or data flows that change, and list contract invariants. Link to the current OpenAPI or SQL schemas instead of copying them.
 
 ### 5.2 Security, failure modes, and observability
 
@@ -66,7 +66,7 @@ Cover who can do what across trust boundaries, how the system behaves on timeout
 
 Delete for two-way-door decisions. Link the tracking epic, tickets, and runbooks instead of copying task lists, dates, or runbook steps.
 
-- Tracking epic or tickets: link to GitLab epic or Jira issue.
+- Link to the tracking epic or tickets, such as a GitLab epic or Jira issue.
 - Rollout constraint: feature flag, canary, or expand-contract migration.
 - Abort trigger and revert path: numeric stop condition and how to roll back safely.
 

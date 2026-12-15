@@ -11,7 +11,11 @@ description: >-
 
 # Request for discussion (RFD)
 
-One numbered Markdown file carries a technical decision from `draft` through `published` to a frozen `implemented` record. Inspect the target repository's `README.md` and `TEMPLATE.md` first so paths, frontmatter keys, and index scripts match local conventions.
+A Request for Discussion records one technical decision in a numbered Markdown file. It starts as a draft. After publication and implementation, the record freezes.
+
+Before choosing a repository or claiming a number, check the originating project's artifact index. Follow permitted links from its README and documentation home, if used. Find the RFD repository and folder for this project or component. Use a component's own entry before the project default. If the project has no index, follow its established conventions.
+
+Check the target repository's `README.md` and `TEMPLATE.md` for paths, numbering, frontmatter keys and index scripts. If the index is inaccessible, sources disagree or you cannot verify the location, describe the problem without revealing restricted details. Ask the owner before claiming a number or writing. An index entry grants no write permission.
 
 - Template: [references/template.md](references/template.md)
 - Lifecycle and snapshot boundary: [references/lifecycle.md](references/lifecycle.md)
@@ -19,10 +23,10 @@ One numbered Markdown file carries a technical decision from `draft` through `pu
 
 ## Workflow
 
-1. **Match repo layout and claim the next ID.** Check the target repo (`rfds/<project>/<NNNN>-<slug>.md` in a multi-project RFD repo, or `docs/<NNNN>-<slug>.md` in a single repo) and claim the next 4-digit number.
+1. **Claim the next four-digit number** under the target repository's rules. See the [example layouts](references/lifecycle.md#4-repository-layout-options).
 2. **Size by reversibility.**
    - Two-way-door decision: keep Sections 1 to 4 and delete Sections 5 and 6.
-   - One-way-door change, new service, or breaking migration: keep Sections 5 and 6 to capture the design boundaries, failure modes, and rollback constraints needed to approve the decision. Keep living architecture in `<product>/docs/`, mutable schemas in `<product>/<component>/`, and tasks or runbooks in the issue tracker, linked rather than copied.
+   - One-way-door change, new service, or breaking migration: keep Sections 5 and 6 to capture the design boundaries, failure modes, and rollback constraints needed to approve the decision. Link to [current documentation and work items](references/lifecycle.md#3-snapshot-versus-living-documentation) instead of copying them.
 3. **Draft from the template.** Use the target repo's `TEMPLATE.md` (or [references/template.md](references/template.md)). Fill in `status`, `affects`, `authors`, `deciders`, and `reversibility`. Write the TL;DR as "We propose..." while in `draft` or `discussion`, and switch to "We do..." when moving to `published`.
 4. **Run the two-MR lifecycle.** MR 1 merges the approved decision as `published` with `date_decided` set and all open questions resolved or moved to Section 4. After launch, MR 2 notes any deviations, links `related_prs`, sets `date_implemented` and `status: implemented`, and freezes the RFD.
 

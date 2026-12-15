@@ -20,7 +20,7 @@ stateDiagram-v2
 | `draft` | Local branch or draft MR/PR | Work in progress, not ready for review | Ignore |
 | `discussion` | Open MR/PR ready for review | Active proposal under review in MR/PR comments | Load only if asked |
 | `published` | Merged to default branch | Decision approved, implementation pending or active | Active approved decision |
-| `implemented` | Post-launch follow-up MR/PR merged | Shipped, deviations noted, `related_prs` linked, frozen | Frozen decision record; check owning code repo for current architecture |
+| `implemented` | Post-launch follow-up MR/PR merged | Shipped, deviations noted, `related_prs` linked, frozen | Frozen decision record; check the project's current architecture documentation |
 | `rejected` | Merged with `status: rejected` | Declined; kept so rejected ideas are not re-litigated | Historical negative context |
 | `superseded` | Updated in the successor RFD's MR/PR | Replaced (`superseded_by` required) | Ignore for current state |
 
@@ -35,9 +35,11 @@ An RFD records why a decision was made at one point in time. Once `implemented`,
 
 - **Two-way-door decisions:** Keep Sections 1 to 4 and delete Sections 5 and 6.
 - **One-way-door decisions:** Keep Sections 5 and 6 to hold only the design boundaries, failure modes, and rollback constraints needed to review the choice. For a greenfield system, Section 5 may cover the planned initial design; for an existing system, include only what changes and which invariants must hold.
-- **Living docs stay in the owning repos:** Put current system architecture in `<product>/docs/`, mutable OpenAPI or SQL schemas and service internals in `<product>/<component>/`, and execution tasks, dates, or runbooks in the issue tracker and ops runbooks. Link them from the RFD instead of copying them.
+- Link to the project's current sources instead of copying them into the RFD. For example, a team might keep the architecture in `<product>/docs/`, OpenAPI or SQL schemas and service internals in `<product>/<component>/`, tasks and dates in the issue tracker, and runbooks in the operations guide.
 
 ## 4. Repository layout options
 
-- **Multi-project RFD repo:** Uses `rfds/<project>/<NNNN>-<slug>.md` and `rfds/meta/`, optionally with generated `INDEX.md` and `llms.txt`. Always check the target repo's `README.md` and `TEMPLATE.md` first and follow its frontmatter and script conventions.
-- **Single-repo RFDs:** Uses `TEMPLATE.md` and `docs/<NNNN>-<slug>.md`, optionally with CI-generated `INDEX.md` and `llms.txt` filtered strictly to `published` and `implemented`.
+Follow the target repository's conventions. These layouts are examples.
+
+- A shared repository can use `rfds/<project>/<NNNN>-<slug>.md` and `rfds/meta/`. Its scripts may generate `INDEX.md` and `llms.txt`.
+- A project can keep `TEMPLATE.md` and `docs/<NNNN>-<slug>.md` in its own repository. If the build generates `INDEX.md` and `llms.txt` for this layout, include only published and implemented records.

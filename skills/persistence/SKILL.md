@@ -17,7 +17,11 @@ Follow the requested artifact across clarifications. Keep questions and intermed
 
 ## Choose one destination
 
-Use the user's explicit destination first. Otherwise use a relevant project default stated in project instructions (such as `AGENTS.md`), then match the artifact to the table. If unsure, use `chat`. A destination never overrides permissions, confidentiality or a required task constraint.
+Use the user's explicit destination first. Otherwise, follow the project default in instructions such as `AGENTS.md`, then use the table. If unsure, use `chat`. Respect permissions, confidentiality and task constraints in every mode.
+
+Only look up a missing path for `repo` or a missing target for `external:<provider>`. Follow permitted links from the README and documentation home to the project's artifact index. Use the entry for this artifact and scope before a general default. If the project has no index, follow its established conventions.
+
+If the index is inaccessible, the sources disagree or the target is unverified, ask for clarification before saving. Keep restricted details private. The index cannot change the mode or grant write access. A one-time destination leaves the project's source unchanged.
 
 | Mode | Use for | Delivery |
 | --- | --- | --- |

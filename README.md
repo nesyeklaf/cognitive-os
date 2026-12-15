@@ -102,9 +102,23 @@ $unslop clean up README.md without dropping facts
 
 The five reasoning skills change format by phase. During planning or review, they output a short summary under 350 words. When editing files, they apply their rules directly in the files first and add a brief note. If you combine skills and include `systems`, list it first so the output merges both sets of checks without repeating sections.
 
-### Where artifacts go
+### Where project artifacts belong
 
-[Persistence](skills/persistence/SKILL.md) is an explicitly invoked skill that sets only the output mode. Choose `chat` (inline), `ephemeral` (temporary file), `local` (private, durable file), `repo` (project document) or `external:<provider>` (draft for a service). External writes still require explicit approval.
+Each project decides where it keeps its product vision, requirements, decisions, work items and operating instructions. Keep one [artifact index](skills/lifecycle/references/artifacts.md) per repository. Link to it from the README and the documentation home if you use one. Anyone with access can follow the links without installing a skill.
+
+Use `$lifecycle` to find an artifact or decide which one you need. Run `$lifecycle setup` to preview the index and its links. The skill needs separate approval to apply local edits. It can only draft changes to external pages.
+
+Each skill can read the index directly. For example, suppose a team keeps decisions in a shared repository under `rfds/sail/` and tracks work in Jira project SAIL.
+
+- `$rfd` checks the rules in the shared repository before numbering a Request for Discussion.
+- `$work-item` checks which project and parent issue apply to a new ticket.
+- `$persistence local` saves a private draft without changing where the team keeps the original.
+
+Each skill also works without an index.
+
+### Where to deliver one output
+
+Invoke [persistence](skills/persistence/SKILL.md) explicitly to set the destination for one output. Use `chat` for an inline answer, `ephemeral` for a temporary file or `local` for a private file you want to keep. Use `repo` for a project document or `external:<provider>` to draft content for a service. External writes still require explicit approval.
 
 ```text
 $persistence local Create an implementation plan for sign-in.
