@@ -110,7 +110,11 @@ $divergence $persistence external:jira Compare rollout strategies.
 $pick $persistence repo Plan the rollout.
 ```
 
-The mode stays with the requested artifact through clarifying questions, not future tasks. Each `$pick` option suggests a mode without using a skill slot. An explicit mode applies to all four options. In the last example, `2` accepts option 2 with `repo`; `2 local` changes only its destination.
+The mode stays with the requested artifact through clarifying questions, not future tasks. Each `$pick` option suggests a mode without using a skill slot. An explicit mode applies to all four options.
+
+With [ask-decisions](https://github.com/nesyeklaf/ask-decisions) available as a Pi extension or Model Context Protocol (MCP) tool, `$pick` opens [one editable overview](skills/pick/references/decisions.md). Accept the suggestions together or change the combination, output format, destination, level of detail or stopping point. Only open choices appear. Selecting **External** reveals the provider; switching away clears it. Cancelling stops the task.
+
+Without the tool or a supported dialog, Pick uses a single-choice question or numbered chat list. In the last example, `2` accepts option 2 with `repo`; `2 local` changes only its destination.
 
 ## Install
 
