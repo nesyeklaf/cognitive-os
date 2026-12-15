@@ -114,7 +114,7 @@ The mode stays with the requested artifact through clarifying questions, not fut
 
 `$pick` shows [its recommendation](skills/pick/references/decisions.md#example-compare-ways-to-prepare-a-migration) in chat first: the skills, focus, destination, initial settings, why they fit and three alternatives. Fixed requirements and unanswered choices are marked separately.
 
-In Pi, [ask-decisions](https://github.com/nesyeklaf/ask-decisions) then opens one dialog to accept or edit those choices. Claude Code and Antigravity use text directly. Other clients use the dialog only if the host confirms interactive form support or the dialog previously worked in the same runtime. If the tool is missing or returns `unsupported`, `$pick` asks for a text reply without repeating the proposals. Cancelling stops the task.
+In Pi, [ask-decisions](https://github.com/nesyeklaf/ask-decisions) then opens one dialog. Choose a proposal directly (1–4, as in chat), adjust other settings and confirm. With older tools, open **Edit Strategy** first. Claude Code and Antigravity use text directly. Other clients use the dialog only if the host confirms interactive form support or the dialog previously worked in the same runtime. If the tool is missing or returns `unsupported`, `$pick` asks for a text reply without repeating the proposals. Cancelling stops the task.
 
 In text mode, the four proposals and any open settings appear together. A number accepts that option's displayed suggestions. In the last example, `2` keeps `repo`; `2 local` changes only the destination. You can combine choices in one reply, e.g. `2, local, brief` when depth is open.
 

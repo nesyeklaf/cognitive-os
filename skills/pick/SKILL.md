@@ -38,7 +38,7 @@ Choose the interface by the active runtime, not the model or the subject of the 
 - **Pi:** prefer the native `ask_decisions` dialog.
 - **Other or unclear runtime:** use `ask_decisions` (including a server-qualified name) only if the host confirms interactive form support or the dialog previously worked in this runtime. A tool listing alone is not proof. Otherwise use text; do not probe.
 
-For a dialog, follow [Decision dialog](references/decisions.md) once. If the tool is absent or returns `unsupported`, switch to text. Do not repeat the proposals; add only the open settings and the reply format. **Stop on cancellation, decline, timeout, error or invalid tool result.** Never retry through another interface.
+If the tool is absent, use text. For a dialog, check the tool schema before writing the chat message. Follow [Decision dialog](references/decisions.md) once: use `primary` for direct selection of proposals 1–4 when available. With an older or unknown schema, explain how to open the strategy submenu instead. If the dialog returns `unsupported`, switch to text without repeating the proposals; add only the open settings and the reply format. **Stop on cancellation, decline, timeout, error or invalid tool result.** Never retry through another interface.
 
 ### Text: one reply
 

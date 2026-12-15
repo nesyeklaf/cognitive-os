@@ -2,6 +2,13 @@
 
 Prepare the choices first. Call `ask_decisions` once, only after the user can see the recommendation and alternatives in chat. The tool handles edits, conditional rows and final confirmation. Use the user's language for the title and labels. Keep them short, single-line and free of secrets (120 characters maximum). Decision ids and labels must each be unique **even across hidden branches**; option ids and labels must be unique within their row. Use lowercase ids starting with a letter, then letters, digits, hyphens or underscores (64 characters maximum; avoid `constructor` and `prototype`).
 
+## Match the chat numbers
+
+Check the active tool's input schema, not its name or installed version. Include one short instruction in the chat message:
+
+- If the schema lists `primary`, pass `"primary": {"decision":"strategy","language":"de"}` at the top level for German, otherwise use `"en"`. Keep strategy required and unconditional. For example: “Wähle 1–4 direkt im Dialog und bestätige mit „Auswahl übernehmen“.” Selecting a row moves ● without confirming. The recommendation stays marked.
+- If the field is absent or the schema is unavailable, omit `primary`. Use the actual strategy label in the instructions, e.g. “Öffne „Edit Vorgehen“, wähle den Vorschlag und bestätige mit „Accept all“.” Do not probe or retry.
+
 ## Build the overview
 
 Use the same short, distinct option names as in chat. Keep skills and explanations in chat only. Set `recommended` by option id to match the displayed suggestion; omit it for unanswered rows. Do not add menu numbers, stars or recommendation suffixes to labels. Higher priorities appear first after their parent. Keep the strategy row. Omit other rows that are irrelevant, already settled or have fewer than two valid choices. Retain explicit instructions, paths and targets.
@@ -50,11 +57,14 @@ All four options suggest a private local artifact. The team uses Jira, but that 
 3. Compare alternatives · `divergence` · Local — Explore different migration paths before choosing one.
 4. Draft directly · no skills · Local — Get a first draft quickly without a separate risk review.
 
+Select a proposal directly (1–4), then choose **Confirm selection**.
+
 **Then open the dialog with:**
 
 ```json
 {
   "title": "How should we prepare the migration?",
+  "primary": {"decision": "strategy", "language": "en"},
   "decisions": [
     {
       "id": "strategy", "label": "Strategy", "priority": 100, "recommended": "s1",
