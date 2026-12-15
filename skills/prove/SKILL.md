@@ -1,42 +1,41 @@
 ---
 name: prove
 description: >-
-  Demand empirical proof on the It-side via behavioral laws, reference-model
-  oracles, live wire-protocol rigs, and mutation probes. USE WHEN: authoring
-  test plans, designing fuzzing or property tests, verifying compiled binaries
-  against real wire protocols, or coupling OpenAPI contracts to live CI.
-  NOT FOR: isolating a single active bug (debug), primary-source version or
-  spec lookups (ground), governance audits (earn-your-tokens), or incident
-  containment (resilience).
+  Verify runtime behavior on the It side with
+  behavioral laws, reference-model oracles, live wire-protocol test rigs, and
+  mutation probes. USE WHEN: authoring test plans, designing fuzzing or
+  property tests, verifying compiled binaries against real wire protocols, or
+  coupling OpenAPI contracts to live CI. NOT FOR: isolating a single active
+  bug (debug), primary-source version or specification lookups (ground), governance
+  audits (earn-your-tokens), or incident containment (resilience).
 ---
 
-# Prove (Pramana) — Empirical Proof, Behavioral Oracles & Live Verification
+# Prove (Pramana)
 
-Direct execution against real boundaries beats mocks, coverage metrics, and
-disconnected lints. Prove behavior across randomized inputs, real wire protocols,
-and fault injection—never trust "CI is green" blindly.
+Mocks, coverage reports and static checks alone cannot prove how a system behaves at runtime. Prove behavior with randomized inputs, real wire protocols, and fault injection. Do not accept a passing CI run as proof by itself.
 
-- Heuristics: [references/heuristics.md](references/heuristics.md)
+See [references/heuristics.md](references/heuristics.md) for named failure modes and heuristics.
 
-## Compression Rule
-Stay concrete and compact (<= 350 words). Name real protocols, invariants, fuzz
-targets, and live rigs—zero generic "write more unit tests" filler.
+## Compression rule
+
+Stay concrete and use at most 350 words. Name real protocols, invariants, fuzz targets, and live rigs. Write no generic filler such as "write more unit tests".
 
 ## Workflow
-1. **Expose Illusionary Proofs:** Flag mock tautologies, coverage mirages,
-   static sequential examples, and disconnected spec-vs-runtime lints.
-2. **Behavioral Laws (Invariants):** Express what must ALWAYS hold across
-   inputs/interleavings.
-3. **Live Boundary Rig + Oracle:** Execute the real compiled binary against a
-   real local sink/wire protocol plus property/model-based fuzzing against a
-   tiny reference state machine.
-4. **Mutation Probe:** Inject one deliberate fault proving the harness turns red.
 
-## Mandatory Output Structure (Pramana Proof Plan)
-Emit **only** these four compact sections:
-1. **Proof Gap Verdict (1 line):** Why current green tests/CI do NOT prove runtime safety.
+1. **Expose false proofs.** Flag mock tautologies, coverage mirages, static sequential examples, and disconnected specification lints that never check the runtime.
+2. **Write behavioral laws.** State the invariants that must always hold across all inputs and interleavings.
+3. **Build a live boundary rig and an oracle.** Run the compiled binary against a local receiver over the actual wire protocol. Add property-based or model-based fuzzing against a tiny reference state machine.
+4. **Run a mutation probe.** Inject one deliberate fault and confirm that the tests fail.
+
+## Required output (Pramana Proof Plan)
+
+Emit only these four compact sections:
+
+1. **Proof Gap Verdict (1 line):** why the passing tests and CI checks do not prove runtime safety.
 2. **Blind-Spot Table:** `| Existing Check | What It Proves | What It Hides |`
-3. **Executable Oracles & Live Rig (max 4 bullets):** Invariants, property/model-based oracle or fuzzing, and live end-to-end binary/wire test.
-4. **Mutation / Negative Proof:** One deliberate fault injection + how to kill schema/runtime drift permanently.
+3. **Executable Oracles & Live Rig (max 4 bullets):** invariants, a property-based or model-based oracle or fuzzer, and a live end-to-end test of the binary over the wire.
+4. **Mutation / Negative Proof:** one deliberate fault injection, and how to end drift between schema and runtime permanently.
 
-*Exceptions:* When writing/running tests directly, implement the live rig and mutation probe first and report results briefly. When combined, merge axes without repeats.
+## Exceptions
+
+When you write or run tests directly, build the live rig and the mutation probe first, then report the results briefly. When this skill runs with another skill, combine the checks without repeating sections.

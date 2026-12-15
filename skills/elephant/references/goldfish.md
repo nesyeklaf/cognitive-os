@@ -1,15 +1,18 @@
-# Goldfish: is the intended result clear?
+# Goldfish plan check
 
-Read only. Use the [challenge rule](../SKILL.md#challenge),
-the exact plan, approved examples, target rules and base. Check the starting
-state against the code, fixtures or documents.
+Work read-only. Use the [challenge rule](../SKILL.md#challenge), exact plan,
+approved examples, target rules and base. Verify the starting state against
+the code, fixtures or documents.
 
-Walk the normal case and a relevant boundary, failure or recovery. Can two
-readers reasonably disagree about the action, observable result, exclusions
-or dependency order? Do not design the implementation.
+Walk through the normal case and a relevant boundary, failure or recovery.
+Check whether two readers could reasonably disagree about what to do, what
+they should observe, what to exclude or which steps must come first.
+Do not design the implementation.
 
-Return the plan version, base and evidence inspected. **Approve** or **block**:
-name the smallest missing decision and the outcomes it would distinguish.
-Separate extra inputs with known results from technical risks. If access,
-permissions, environment or rollback prerequisites prevent verification,
-report the gap instead of approving.
+Report the plan version, base and evidence you inspected. Approve or block
+the plan. If a decision is missing, name the smallest one that would resolve
+the ambiguity and explain how the outcomes differ. Distinguish extra inputs
+with known results from technical risks.
+
+If access, permissions, the environment or rollback prerequisites prevent
+verification, report what is missing instead of approving.

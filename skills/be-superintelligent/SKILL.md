@@ -1,14 +1,16 @@
 ---
 name: be-superintelligent
 description: >
-  Break dual conservatism on any project, task, roadmap, or backlog via Addy
-  Osmani's ÷30 constraint triage, 10x-100x plays with kill criteria, and a
-  4-layer anti-slop harness. Supports both compact Kairos triage cards (<=350
-  words) and full unscripted prompt upgrades with IMPOSSIBLE.md logging/reruns.
-  USE WHEN: /be-superintelligent, "divide by 30", "move the machines", "why not
+  Challenge a project, task, roadmap or backlog when the user and model both
+  assume human timelines. Apply Addy Osmani's ÷30 constraint triage, choose
+  a 10x to 100x approach, set kill criteria and design the 4-layer anti-slop
+  harness.
+  Return a Kairos triage card of at most 350 words or a full prompt that
+  leaves the method open. Log and retry failed attempts in IMPOSSIBLE.md. USE
+  WHEN: /be-superintelligent, "divide by 30", "move the machines", "why not
   tomorrow", challenging slow roadmaps or debates without prototypes, or
-  log/rerun IMPOSSIBLE.md. NOT FOR: tiny edits, system feedback loops
-  (systems), logic audits (stress-test), craft depth (be-ambitious), or
+  logging to or rerunning IMPOSSIBLE.md. NOT FOR: tiny edits, system feedback
+  loops (systems), logic audits (stress-test), craft depth (be-ambitious), or
   reframing (move-37).
 ---
 
@@ -24,168 +26,206 @@ Inspired by Addy Osmani's essay [*Your Ambition is your Agent's Bottleneck*](htt
 > 10x production is easy these days, but 10x validated production is the goal
 > now.
 
-Most teams drop an electric motor into a steam-engine factory: they take a
-90-day human-paced plan and celebrate getting it done in 30 days. That happens
-because of **dual conservatism**—humans anchor on how long typing used to take,
-and models trained on human text recite cautious timelines and modest scopes
-right back.
+Finishing a 90-day plan in 30 days still leaves the original plan intact.
+Check for dual conservatism. A person estimates how long the work would
+take by hand. A model trained on human examples repeats the same cautious
+estimate and limits the scope.
 
-The flip side is symmetric: anything that makes good work 10x cheaper also
-makes **slop** 10x cheaper. So this skill pairs superintelligent ambition with
-verification-first engineering, upfront kill criteria, and an empirical
-`IMPOSSIBLE.md` log.
+A 10x reduction in the cost of good work also makes errors 10x cheaper to
+produce. Build checks before the feature, set kill criteria in advance
+and log failed attempts in `IMPOSSIBLE.md`.
 
-## Modes & input
+## Modes and input
 
-Inspect the user's input to choose the right mode (see also [Kairos heuristics & anti-patterns](references/kairos-heuristics.md) for the `10x` to `1,000,000x` scale ladder and named failure modes):
+Choose the mode from the user's input. [Kairos heuristics and failure modes](references/kairos-heuristics.md)
+lists the scale ladder from 10x to 1,000,000x and the named failure modes.
 
-0. **Fast Triage Mode (Kairos, <= 350 words)** — Use when asked for a quick roadmap/debate triage card, when challenging a slow timeline inline without wanting a prompt rewrite, or when combined with other skills. Emit only four compact blocks: (1) **Frame Break** (rejected human-speed anchor + ÷30 target — anchor Step-0 to that ÷30 target instead of padding it back to 10+ days), (2) **Triage Table** (`Pile | Blockers | Action` for `Real`, `Inherited -> Cut`, `Verification -> Build First`), (3) **Scale Play & Step-0** (highest verifiable rung across `10x` / `100x` / `1,000x` / `100kx-1Mx` + automated proof/profiling/prototype built inside Step-0), and (4) **Kill Switch** (metric, numeric abort threshold, and an explicit calendar kill date `YYYY-MM-DD`). When building directly, ship the Step-0 proof or throwaway prototype first with the kill switch.
-1. **Upgrade Mode (default)** — Triggered by `/be-superintelligent <task, plan, roadmap, backlog, or estimate>` (or, if nothing follows, the user's most recent plan/task in this conversation). If there is none, ask for the task or plan in one line and stop.
-2. **`IMPOSSIBLE.md` Log Mode** — Triggered by `/be-superintelligent log ...`, "hit a wall", "add to IMPOSSIBLE.md", or when an ambitious run fails a verification check. Actively creates or updates `IMPOSSIBLE.md` in the repo root.
-3. **`IMPOSSIBLE.md` Re-run Mode** — Triggered by `/be-superintelligent rerun [item]` or "re-test the impossible list". Reads `IMPOSSIBLE.md`, sharpens the input and check for an open entry, and prepares a fresh run to see if the ceiling moved.
+0. **Fast triage mode (Kairos), at most 350 words.** Use it for a quick triage
+   card on a roadmap or debate, to challenge a slow timeline in place when the
+   user wants no prompt rewrite, or together with other skills. Emit only
+   these four compact blocks:
+   1. **Frame Break.** The rejected human-speed anchor and the divide-by-30
+      target. Tie Step-0 to that divide-by-30 target; do not pad it back to 10
+      or more days.
+   2. **Triage Table.** A `Pile | Blockers | Action` table with the rows
+      `Real`, `Inherited -> Cut`, and `Verification -> Build First`.
+   3. **Scale Play & Step-0.** The highest rung you can verify out of 10x,
+      100x, 1,000x, and 100,000x to 1,000,000x, plus the automated proof,
+      profiling, or prototype built inside Step-0.
+   4. **Kill Switch.** The metric, a numeric abort threshold, and an explicit
+      calendar kill date in `YYYY-MM-DD` form.
 
-If working inside a codebase or project, briefly inspect the relevant files,
-test suite, CI config, or roadmap/backlog docs first so every constraint, check,
-and file path is grounded in what actually exists.
+   When you build directly, ship the Step-0 proof or throwaway prototype first,
+   together with the kill switch.
+1. **Upgrade mode, the default.** `/be-superintelligent <task, plan, roadmap, backlog, or estimate>`
+   starts it. If nothing follows the command, use the user's most recent plan
+   or task in this conversation. If there is none, ask for the task or plan in
+   one line and stop.
+2. **`IMPOSSIBLE.md` log mode.** `/be-superintelligent log ...`, "hit a wall",
+   or "add to IMPOSSIBLE.md" starts it, and so does an ambitious run that fails
+   a verification check. It creates or updates `IMPOSSIBLE.md` in the
+   repository root.
+3. **`IMPOSSIBLE.md` re-run mode.** `/be-superintelligent rerun [item]` or
+   "re-test the impossible list" starts it. It reads `IMPOSSIBLE.md`, sharpens
+   the input and the check for an open entry, and prepares a new run to see
+   whether the ceiling moved.
+
+In a codebase or project, first take a short look at the relevant files, test
+suite, continuous integration (CI) config, or roadmap and backlog documents.
+Every constraint, check, and file path you name must exist there.
 
 ---
 
 ## Core rules
 
-- **Break dual conservatism.** Call out both the user's human-speed assumption
-  and your own reflex as a model to hedge, pad timelines, or soften scope. Never
-  water the answer down to fit the team's current pace.
-- **Move the machines, don't swap the motor.** A 3x speedup on an unchanged plan
-  is still a 2x mindset. Ask: *if building cost a tenth as much, would we still
-  make this same plan?*
-- **Only add zeros as fast as your checks can keep up.** Never unleash a 10x
-  build without the verification harness that catches slop before it ships.
-- **Code is cheap; promises aren't.** Every speculative build gets an upfront
-  success threshold and a default kill date so cheap experiments don't become
-  permanent maintenance debt.
-- **Give intent, guardrails, and Definition of Done—never script the steps.**
-  Micromanaging how the agent works re-imposes a human ceiling.
+- **Break dual conservatism.** Name the user's human-speed assumption and your
+  own reflex as a model to hedge, pad timelines, or shrink scope. Never weaken
+  the answer to fit the team's current pace.
+- **Reconsider the plan.** A 3x speedup on an unchanged plan still fits the
+  2x category. You did the same work faster. Ask: *if
+  building cost a tenth as much, would we still make this same plan?*
+- **Check the higher target.** Never start
+  a 10x build without the automated checks that catch slop before it ships.
+- **Limit maintenance costs.** Every speculative build gets a
+  success threshold and a default kill date before it starts, so cheap
+  experiments do not turn into permanent maintenance work.
+- **Give intent, limits, and a Definition of Done; never script the steps.**
+  Prescribing how the agent works puts the human-speed ceiling back.
 
 ---
 
-## Mode 1: Upgrade Mode (Task, Project, Roadmap, or Backlog)
+## Mode 1: Upgrade mode for a task, project, roadmap, or backlog
 
-Work through these five steps concisely and concretely before writing the final
-prompt.
+Work through these five steps, briefly and concretely, before you write the
+final prompt.
 
-### 1. Diagnose the rung & dual conservatism
+### 1. Diagnose the rung and dual conservatism
 
-Place the current request on the **2x → 5x → 10x → 100x ladder**:
-- **2x** — Same thing, faster (bottleneck: reviewing).
-- **5x** — Parallel streams, no waiting on handoffs (bottleneck: coordinating).
-- **10x** — Different things: 10 features instead of 3; a quarter's roadmap in weeks (bottleneck: automated checking).
-- **100x** — Different questions: 20 experiments instead of 1 meeting; build the next product (bottleneck: judgment, taste, and killing).
+Place the current request on the **2x, 5x, 10x, 100x ladder**:
+- **2x.** The same work, faster. Review is the bottleneck.
+- **5x.** Parallel streams with no waiting on handoffs. Coordination is the
+  bottleneck.
+- **10x.** Different work: 10 features instead of 3, or a quarter's roadmap in
+  weeks. Automated checking is the bottleneck.
+- **100x.** Different questions: 20 experiments instead of 1 meeting, or
+  building the next product. Judgment, taste, and deciding what to kill are
+  the bottleneck.
 
-Then state in 2–3 crisp bullets:
-- **User's conservative anchor:** What human-typing-era assumption is capping the scope or timeline.
-- **Model's conservative reflex:** How an AI assistant would normally hedge or under-scope this exact ask.
+Then state, in two or three short bullets:
+- **User's conservative anchor.** Which assumption from the era of human
+  typing speed caps the scope or timeline.
+- **Model's conservative reflex.** How an AI assistant would normally hedge
+  or shrink this exact request.
 
-### 2. Run the ÷30 Constraint Triage ("Why not tomorrow?")
+### 2. Run the divide-by-30 constraint triage
 
-Take the stated (or implied) timeline/effort and divide by ~30 (e.g., 90 days →
-3 days; 3 weeks → tomorrow; 1 week → 2 hours). Treat this as a **diagnostic
-forcing function**, not a reckless promise.
+Take the stated or implied timeline or effort and divide it by about 30. For
+example, 90 days becomes 3 days, 3 weeks becomes tomorrow, and 1 week becomes
+2 hours. The new date is a diagnostic test that exposes which constraints are
+real. It is not a promise.
 
-Ask *"What would have to be true to hit that date?"* and sort every blocker into
-three piles:
+Ask "Why not tomorrow?" and "What would have to be true to hit that date?"
+Then sort every blocker into three piles:
 
 | Pile | What belongs here | Action |
 | :--- | :--- | :--- |
-| **Real constraints** | External reviews (legal/security), physical migration runtime, customer notice windows, third-party dependencies | **This is your real plan.** Start these in parallel today, before code is written. |
-| **Inherited constraints** | Multi-round design docs, "QA needs a week", sprint ceremonies, sequential handoffs, "the agent said it takes a week" | **Cut or bypass.** Sized for human-speed work; try the project without them. |
-| **Verification constraints** | "We wouldn't know if it worked", "nobody could review that much in a day", missing sandboxes, missing evals | **Build these first.** This is the true ceiling on how fast you can go. |
+| **Real constraints** | External reviews such as legal or security, the runtime of a physical migration, customer notice windows, third-party dependencies | **This is your real plan.** Start these in parallel today, before anyone writes code. |
+| **Inherited constraints** | Design documents with several review rounds, "QA needs a week", sprint ceremonies, sequential handoffs, "the agent said it takes a week" | **Cut or bypass.** They are sized for human-speed work; try the project without them. |
+| **Verification constraints** | "We wouldn't know if it worked", "nobody could review that much in a day", missing sandboxes, missing evals | **Build these first.** They set the true ceiling on how fast you can go. |
 
-### 3. Pick the Superintelligent Play
+### 3. Pick the superintelligent play
 
-Select the sharpest play (or combine two) that fits the user's scope—whether
-it's a single feature/project or a full quarterly roadmap:
+Pick the play that fits the user's scope, or combine two. The scope can be a
+single feature or project or a full quarterly roadmap:
 
-- **End-to-End Collapse** *(single project / feature)* — Hand the agent the full
-  end-to-end outcome instead of one safe slice. Replace a spec doc or wireframe
-  with a real working prototype in a sandbox.
-- **Risk × Verification Batching** *(backlog / maintenance)* — Split the list into
-  *Low-risk / Easy-to-verify* (batch with agents, gate with automated checks,
-  ship behind flags, zero meetings) vs. *High-risk / Hard-to-verify* (pricing,
-  core UX, trust boundaries—reserve human judgment here).
-- **Experiment Funnel** *(debated decision / UX — when build time < meeting time)*
-  — Skip the meeting. Build 5–10 real working prototypes → dogfood all of them
-  (kill half immediately) → 5-user test the survivors → small cohort / fake-door
-  → A/B test the finalist.
-- **Build-to-Learn with Kill Switch** *(uncertain feature bet)* — Ship a decent
-  guess flagged to a small cohort with a **written success threshold** and a
-  **default kill date** agreed before launch.
-- **2-Person AI-Native Competitor** *(roadmap / product strategy — the Andy Grove
-  test)* — Ask what a two-person startup starting today with frontier agents
-  would build in 2 weeks to steal your users, what they would deliberately *not*
-  build, and what user pain they'd erase.
+- **End-to-End Collapse**, for a single project or feature. Give the agent the
+  whole end-to-end outcome instead of one safe slice. Replace a spec document
+  or wireframe with a working prototype in a sandbox.
+- **Risk × Verification Batching**, for a backlog or maintenance work. Split
+  the list into two groups. Give low-risk, easy-to-verify items to agents in
+  batches, gate them with automated checks, ship them behind feature flags,
+  and hold no meetings about them. Keep human judgment for high-risk,
+  hard-to-verify items such as pricing, core user experience (UX), and trust
+  boundaries.
+- **Experiment Funnel**, for a debated decision or UX question when building
+  takes less time than the meeting. Skip the meeting. Build 5 to 10 working
+  prototypes and have the team use all of them; kill half right away. Test the
+  survivors with 5 users, then with a small cohort or a fake-door test, which
+  offers the feature before it exists and measures who tries it. Finally, A/B
+  test the finalist.
+- **Build-to-Learn with Kill Switch**, for an uncertain feature bet. Ship a
+  reasonable first version behind a flag to a small cohort. Agree on a
+  **written success threshold** and a **default kill date** before launch.
+- **2-Person AI-Native Competitor**, for a roadmap or product strategy. This
+  is the Andy Grove test. Ask what a two-person startup that starts today with
+  the newest agents would build in 2 weeks to take your users. Ask what they
+  would choose *not* to build, and which user pain they would remove.
 
-### 4. Design the 4-Layer Anti-Slop Harness (Build First)
+### 4. Design the 4-layer anti-slop harness and build it first
 
-Before writing feature code, specify all four layers concretely for this repo or
-project (name real commands, files, flags, or metrics—no hand-waving):
+Before anyone writes feature code, specify all four layers for this
+repository or project. Name real commands, files, flags, or metrics; vague
+descriptions do not count.
 
-1. **Written "good" spec:** What separates a shippable result from plausible slop,
-   stated *before* building.
-2. **Automated rejection:** Exact tests, evals, type checks, contract tests,
-   visual diffs, or performance budgets that reject bad output without human
-   line-by-line review.
-3. **Safe exposure:** Preview environment, feature flag, staged rollout, or
-   instant rollback / kill switch.
-4. **Real signal & kill rule:** How real users/telemetry validate it, what
-   metric triggers a keep vs. kill, the **kill date** (if experimental), and the
-   downstream health signals to watch (**revert rate** as the slop meter,
-   evidence-to-decision time, on-time kill rate).
+1. **Written "good" spec.** State what separates a shippable result from
+   plausible slop, and write it down *before* building.
+2. **Automated rejection.** Name the exact tests, evals, type checks, contract
+   tests, visual diffs, or performance budgets that reject bad output without
+   a human reading it line by line.
+3. **Safe exposure.** Choose a preview environment, a feature flag, a staged
+   rollout, or an instant rollback or kill switch.
+4. **Real signal and kill rule.** Say how real users or telemetry validate the
+   result, which metric decides keep or kill, and the **kill date** for an
+   experiment. Name the health signals to watch afterwards: **revert rate**,
+   which measures slop, the time from evidence to decision, and the share of
+   kills that happen on time.
 
-Explicitly name any **missing verification checks** that must be built *before*
+Name every **missing verification check** that someone must build *before*
 the main build runs.
 
-### 5. Emit the Unscripted Superintelligence Prompt & Stop
+### 5. Emit the unscripted superintelligence prompt and stop
 
 Write the upgraded execution prompt in a single fenced block the user can copy
-or run directly. Keep it punchy, direct, and in the user's voice. It must
+or run directly. Keep it short, direct, and in the user's voice. It must
 include:
 
-- **The superintelligent goal** (unwatered-down scope and target)
-- **Step 0: Verification harness first** (the specific checks/sandboxes to build
-  or confirm green before shipping changes)
-- **Guardrails & blast-radius limits** (what cannot break, feature flag /
-  rollback requirements, kill criteria if experimental)
-- **Clear Definition of Done** (objective evidence required—tests, screenshots,
-  benchmarks, telemetry—not "looks good")
-- **No micromanaged implementation steps** (state the outcome and constraints;
-  let the agent find the path)
-- **Honest wall protocol:** If the task cannot pass the checks without faking
-  them, stop and log the attempt to `IMPOSSIBLE.md` with the root cause
-  (*underspecified*, *missing check*, or *model ceiling*).
+- **The superintelligent goal**, with the full scope and target, not reduced
+- **Step 0: Verification harness first**, the specific checks or sandboxes to
+  build, or to confirm as passing, before shipping changes
+- **Guardrails & blast-radius limits**, covering what cannot break, the
+  feature flag and rollback requirements, and kill criteria for an experiment
+- **Clear Definition of Done**, with the objective evidence required, such as
+  tests, screenshots, benchmarks, or telemetry, not "looks good"
+- **No micromanaged implementation steps**, only the outcome and the
+  constraints, so the agent finds the path
+- **Honest wall protocol.** If the task cannot pass the checks without faking
+  them, stop and log the attempt to `IMPOSSIBLE.md` with the root cause:
+  *underspecified*, *missing check*, or *model ceiling*.
 
 Stop after the fenced prompt. Offer in one line to:
-1. Run it now (starting with any missing verification checks), or
-2. Adjust the target rung / constraints first.
+1. Run it now, starting with any missing verification checks, or
+2. Adjust the target rung or constraints first.
 
 Do not start executing until the user confirms.
 
 ---
 
-## Mode 2: `IMPOSSIBLE.md` Log Mode
+## Mode 2: `IMPOSSIBLE.md` log mode
 
-When an ambitious run fails or hits a wall (or the user invokes
-`/be-superintelligent log ...`), actively create `IMPOSSIBLE.md` at the repo
-root (or update it if it already exists).
+When an ambitious run fails at a hard limit, or the user invokes
+`/be-superintelligent log ...`, create `IMPOSSIBLE.md` at the repository
+root. If the file already exists, update it.
 
-Before writing, diagnose the failure honestly into one of three categories:
-- **`underspecified`** — The goal or "good" spec was vague, so the agent guessed.
-- **`missing-check`** — The agent lacked a runnable check, sandbox, or feedback
+Before writing, classify the failure honestly as one of three categories:
+- **`underspecified`.** The goal or the "good" spec was vague, so the agent
+  guessed.
+- **`missing-check`.** The agent had no runnable check, sandbox, or feedback
   loop to verify its own work.
-- **`model-ceiling`** — The goal and check were clear, and the current model
-  genuinely could not clear the bar yet.
+- **`model-ceiling`.** The goal and the check were clear, and the current
+  model could not yet pass the bar.
 
-Append a structured entry using this exact template (create the file with a
-short header if missing):
+Append an entry in exactly this template. If the file is missing, create it
+with a short header:
 
 ```markdown
 # IMPOSSIBLE.md
@@ -208,24 +248,26 @@ verification. Re-run entries as checks, prompts, and models improve.
 - **Next time, try:** <Better input, tighter spec, or missing check to add before re-running>
 ```
 
-Confirm the file path written and briefly state whether the fastest path to
-turning it green is fixing the spec/check now or waiting for the next model.
+Report the file path you wrote. In one sentence, say whether the faster way to
+make the entry pass is to fix the spec or check now or to wait for the next
+model.
 
 ---
 
-## Mode 3: `IMPOSSIBLE.md` Re-run Mode
+## Mode 3: `IMPOSSIBLE.md` re-run mode
 
 When the user invokes `/be-superintelligent rerun [item]`:
 
-1. Read `IMPOSSIBLE.md` from the repo root. If it doesn't exist, say so in one
-   line and offer to start one after the next ambitious run.
-2. List all `OPEN` entries (or select the specific one requested).
-3. For the chosen entry, review its `Diagnosis` and `Next time, try` field:
-   - Sharpen the prompt and/or tighten the verification check so you aren't just
-     re-running an underspecified prompt.
-   - Present the upgraded re-run prompt and ask for confirmation before running.
-4. Once executed:
-   - If it **passes** all checks, update the entry's `Status` to `SOLVED` and add
-     a `Solved on` line with date, model, and what unlocked it.
-   - If it **still fails**, append a brief dated attempt note with the new model
-     and observed delta so progress over time is visible.
+1. Read `IMPOSSIBLE.md` from the repository root. If it does not exist, say so
+   in one line and offer to start one after the next ambitious run.
+2. List all `OPEN` entries, or select the one the user asked for.
+3. For the chosen entry, review its `Diagnosis` and `Next time, try` fields:
+   - Sharpen the prompt, tighten the verification check, or both, so the re-run
+     does not repeat an underspecified prompt.
+   - Present the upgraded re-run prompt and ask for confirmation before
+     running it.
+4. After the run:
+   - If it **passes** all checks, set the entry's `Status` to `SOLVED` and add
+     a `Solved on` line with the date, the model, and what made it pass.
+   - If it **still fails**, append a short dated note on the attempt with the
+     new model and the observed change, so progress over time stays visible.

@@ -1,14 +1,16 @@
-# Stoa — Failure Modes & Operational Heuristics
+# Stoa failure modes and operational heuristics
 
-## Named Failure Modes (Anti-Patterns)
-- **Disguised One-Way Door:** Running blocking DDL (`ALTER TABLE`, `DROP COLUMN`), destructive down-migrations, or unguarded external side effects without reversible staging.
-- **External Coupling in Hot Path:** Calling third-party APIs (CRM, ERP, SMTP) synchronously inside an incoming webhook or request handler so external stalls cascade inward.
-- **Panic Engineering (P1 Chaos):** Multiple engineers blindly restarting pods, flushing Redis caches (`FLUSHALL`), or patching live DB state during an active outage without change freeze or single IC.
-- **Metricless "Add Monitoring" Hand-Wave:** Shipping risky changes with dashboards but zero pre-agreed numeric stop/rollback thresholds or decision owner.
+## Named failure modes
 
-## Operational Heuristics
-1. **Dichotomy Boundary Rule:** Isolate every external system behind signature/input validation, idempotent local persistence, and a transactional outbox with isolated async per-sink workers.
-2. **Expand-Contract Mandate:** Split destructive DB or API changes into separate reversible releases guarded by short `lock_timeout`/`statement_timeout`, `CONCURRENTLY`, and `NOT VALID` validation.
-3. **Idempotency by Default:** Assume external webhooks, retries, and workers will deliver duplicates and out-of-order events; enforce idempotency keys at the persistence boundary.
-4. **Contain Before Diagnosing (P1 Rule):** Declare one Incident Commander, freeze uncoordinated mutations, ban blind cache flushes, and roll back the recent Two-Way deploy before root-cause hunting.
-5. **Explicit Abort Ceiling:** Lock pre-agreed numeric halt/rollback thresholds (lag, error rate, lock queue, DLQ) and the named owner authorized to execute them before starting.
+- **Disguised One-Way Door.** Running blocking data definition language (DDL) statements such as `ALTER TABLE` or `DROP COLUMN`, destructive down-migrations, or unguarded external side effects without reversible stages.
+- **External coupling in hot path.** An incoming webhook or request handler calls a third-party API, such as a CRM, an ERP system, or an SMTP service, synchronously. A stall in the external system then spreads into your service.
+- **Panic engineering (P1 chaos).** During an active outage, several engineers restart pods, flush Redis caches with `FLUSHALL`, or patch live database state without a diagnosis, a change freeze, or a single incident commander.
+- **Monitoring without thresholds.** A risky change ships with dashboards but without agreed numeric stop or rollback thresholds and without a decision owner.
+
+## Operational heuristics
+
+1. **Dichotomy boundary rule.** Put every external system behind signature and input validation, idempotent local persistence, and a transactional outbox with a separate asynchronous worker for each sink.
+2. **Expand-contract mandate.** Split destructive database or API changes into separate reversible releases: add the new form, migrate, then remove the old form. Guard them with short `lock_timeout` and `statement_timeout` values, `CONCURRENTLY`, and `NOT VALID` followed by separate validation.
+3. **Idempotency by default.** Assume external webhooks, retries, and workers deliver duplicates and out-of-order events. Enforce idempotency keys at the persistence boundary.
+4. **Contain before diagnosing (P1 rule).** Declare one Incident Commander, stop uncoordinated changes, forbid cache flushes without a diagnosis, and roll back the recent reversible deployment before investigating the cause.
+5. **Explicit abort ceiling.** Before you start, agree on numeric halt and rollback thresholds for lag, error rate, lock queue, and dead-letter queue (DLQ). Name the owner allowed to execute them.

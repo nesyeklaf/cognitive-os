@@ -4,20 +4,22 @@ Title: name a usable capability. See [shared rules](principles.md).
 
 ## Headings
 
-Use these headings in order. A * marks a conditional section.
+Use these headings in order. An asterisk marks a conditional section.
 
-- **Context** — Contribution to the parent outcome.
-- **Problem** — What prevents the journey today.
-- **User Journey** — From starting state to useful result.
-- **Scope** — Actors and system boundary.
-- **Non-Goals** — Where this capability stops.
-- **Acceptance Scenarios** — Integrated examples across stories.
-- **Constraints** — Invariants and quality limits.
-- **Stories** — Ordered, independently observable slices.
-- **Dependencies** — Required systems or commitments.
-- **Risks & Assumptions** — Where integration may fail.
-- **Definition of Done** — Combined journey and earlier capabilities.
-- **References** \* — Relevant integration fixtures and decisions.
+| Heading | What to include |
+|---|---|
+| Context | Contribution to the parent outcome. |
+| Problem | What prevents the journey today. |
+| User Journey | From starting state to useful result. |
+| Scope | Actors and system boundary. |
+| Non-Goals | Where this capability stops. |
+| Acceptance Scenarios | Integrated examples across stories. |
+| Constraints | Invariants and quality limits. |
+| Stories | Ordered, independently observable slices. |
+| Dependencies | Required systems or commitments. |
+| Risks & Assumptions | Where integration may fail. |
+| Definition of Done | Combined journey and earlier capabilities. |
+| References \* | Relevant integration fixtures and decisions. |
 
 ## Worked example: Collect a parcel after the pickup code expires
 
@@ -35,11 +37,11 @@ The recipient signs in, requests a replacement, enters it and opens the assigned
 
 ### Scope
 
-Registered recipient, pickup app, identity service and pilot locker controller.
+The change covers the registered recipient, pickup app, identity service and pilot locker controller.
 
 ### Non-Goals
 
-No delegation to another collector or extension of storage.
+Do not add delegation to another collector or extend storage time.
 
 ### Acceptance Scenarios
 
@@ -55,16 +57,16 @@ Feature: Recover a pickup
 
 ### Constraints
 
-Use existing identity checks. One usable code per parcel. Security lead approval before rollout; disable recovery with the pilot flag without reviving old codes.
+Use existing identity checks. Allow one usable code per parcel. Get security lead approval before rollout. Disable recovery with the pilot flag without reviving old codes.
 
 ### Stories
 
-1. Recipient obtains a replacement in the app.
-2. Locker accepts the replacement for one collection.
+1. The recipient obtains a replacement in the app.
+2. The locker accepts the replacement for one collection.
 
 ### Dependencies
 
-Identity team supplies signed-in and wrong-account fixtures before integration.
+The identity team supplies signed-in and wrong-account fixtures before integration.
 
 ### Risks & Assumptions
 
@@ -72,12 +74,12 @@ A disconnected controller might retain the old code. Block release if offline re
 
 ### Definition of Done
 
-Replay the journey on the pilot controller with its door event log. Repeat offline replay and ordinary unexpired pickup. Verify only authorised openings.
+Replay the journey on the pilot controller with its door event log. Repeat offline replay and ordinary unexpired pickup. Verify that every opening was authorised.
 
 ### References
 
-Controller simulator v2, “Pilot 7” fixture and door-event viewer.
+Controller simulator v2, "Pilot 7" fixture and door-event viewer.
 
 ---
 
-**Counterexample:** “Build the recovery API.” A successful response does not establish that the correct door opens.
+**Counterexample.** "Build the recovery API." A successful response does not establish that the correct door opens.

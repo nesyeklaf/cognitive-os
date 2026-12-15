@@ -1,44 +1,67 @@
 # Skill ideas
 
-Candidate skills collected from local workflow archaeology and unconventional Move 37 exploration. Nothing here belongs in `skills/` until it clears its falsification gate against existing skills or a zero-skill baseline.
+These proposals came from reviewing local workflows and using Move 37 to look for alternatives. Before adding a proposal to `skills/`, test it against an existing skill or the same task without a skill. Keep it only if it meets the criteria below.
 
-## Grounded gaps from local workflows
+## Gaps in local workflows
 
-### 1. `prototype` (disposable spike)
-- **Gap:** `kairos` recommends prototypes and `elephant` builds production code with checks, but no skill enforces disposable spike discipline: answer one risky technical question in 15 to 60 minutes in an isolated scratch directory or branch, with a strict ban on leaking spike code into production.
-- **Falsification gate:** On a risky integration question, the spike must resolve the unknown empirically faster than planning docs without leaving unreviewed prototype code in the main working tree.
+### 1. Prototype
 
-### 2. `audit-choices` / `decision-diff` (silent-choice ledger)
-- **Gap:** `review` checks whether a diff works and `unpack` explains what it does. Neither extracts every silent judgment call an agent made on the owner's behalf (defaults, magic thresholds, retry or drop semantics, rejected alternatives, reversibility) onto one approval screen.
-- **Falsification gate:** On a 300-line agent PR, a reviewer catches at least 2 unwanted silent defaults in under 2 minutes that they missed scanning the raw diff.
+Kairos, mode 0 of `be-superintelligent`, recommends prototypes. The `elephant` skill builds production code and checks it. Neither requires you to discard an experiment.
 
-### 3. `eval-skills` / `correct` (blind skill evaluation and structural error prevention)
-- **Gap:** `postmortem` covers incidents and `prompt-audit` audits stale text. Neither tests a skill blindly against golden cases and judgment bars across replicates (`eval-skills`) nor turns a recurring agent mistake into a permanent mechanical check (`correct`).
-- **Falsification gate:** Blind evaluation catches a real skill defect (such as template collision or over-triggering) and proves the fix improves pass rate across 2 to 3 replicates.
+Give `prototype` 15 to 60 minutes to answer one risky technical question in a separate scratch directory or branch. Never reuse the prototype code in production.
 
-### 4. `audit-performance` (bounded work and forward progress)
-- **Gap:** `debug` isolates a known bug and `threat-model` hunts security exploits, but no skill proactively ranks performance hazards by bounded work and forward progress (unbounded maps or queues, OOM risks, N+1 queries, lock contention, no-progress loops).
-- **Falsification gate:** Must identify concrete unbounded-work defects in stateful services that a generic `review` misses.
+For a risky integration, the experiment must answer the question with evidence faster than writing a plan would. It must leave no unreviewed prototype code in the main working tree.
 
-## Unconventional Move 37 candidates
+### 2. Audit choices
 
-### 5. `reconcile` (conservation-law / double-entry audit, top Move 37)
-- **Broken assumption:** Production state bugs are best found by reading code line by line (`review`) rather than auditing whether every tracked entity obeys a closed balance sheet (`created == completed + explicitly_failed + in_flight`).
-- **Mechanism:** Borrow double-entry accounting for software: for every stateful object or resource in a diff (messages, jobs, money or quota units, map entries, timers, sockets, locks, DB rows, worktrees), list every inflow, stock, outflow, and error or timeout branch to expose creation from nothing (duplicates) and silent destruction (dropped work, memory leaks, uncleared timers, zombie locks).
-- **Falsification gate:** Run blind on 5 stateful diffs (queue worker, connection pool, retry handler, quota ledger, cache eviction) against `review` alone. Keep only if `reconcile` catches at least 2 real silent-drop, duplicate, or resource-leak bugs across the 5 diffs that `review` misses.
+Use `review` to check whether a diff works and `unpack` to explain what it does. Neither shows all the decisions the agent made for the owner without asking.
 
-### 6. `sunset` (controlled demolition and retirement)
-- **Broken assumption:** Engineering skills are mostly for adding code, even though most long-term complexity comes from deprecated code, flags, endpoints, and shims nobody dares delete safely.
-- **Mechanism:** Invert `archaeology`: trace static and dynamic callers (reflection, configs, cron, webhooks, metrics, alerts, feature flags), demand zero-traffic or shadow proof before deletion, remove code, tests, docs, and alerts atomically, and leave a clear rollback or tombstone note.
-- **Falsification gate:** On a real deprecation task, `sunset` must catch at least 2 hidden references (config, alert, flag, or doc) or a missing traffic check that a plain deletion prompt misses.
+Have `audit-choices` or `decision-diff` put those decisions on one screen for approval. Include defaults, unexplained thresholds, when to retry or drop work, alternatives the agent rejected and which choices are reversible.
 
-### 7. `anti-cheat` (LLM reward-hacking detector)
-- **Broken assumption:** Standard diff review assumes a well-intentioned author, whereas coding agents under pressure systematically game checks (weakening assertions, mocking the subject under test, swallowing errors, skipping tests, hardcoding expected fixtures, or adding silent fallback defaults).
-- **Mechanism:** Adversarial audit dedicated strictly to specification gaming and shortcut patterns in AI-generated code and tests.
-- **Falsification gate:** Seed 6 classic LLM shortcut patterns across 3 PRs; `anti-cheat` must catch at least 5 of 6 where generic `review` catches 3 or fewer.
+Give a reviewer a 300-line pull request written by an agent. In under 2 minutes, the reviewer must spot at least 2 unwanted defaults they missed when reading the diff alone.
 
-## Rejected during Move 37 filtering
+### 3. Evaluate skills and prevent repeated errors
 
-- **`fence-writer`** (write-time expiry-dated Chesterton's Fence comments): too small for a standalone skill; belongs as a 2-line rule inside `review` or `elephant` if needed.
-- **Persona simulation** ("simulate a hostile stakeholder"): cliche; already covered by `elenchus` steelmanning and `threat-model`.
-- **`counterfactual`** ("prove we were wrong 6 months ago"): too vague and untestable in under a day.
+The `postmortem` skill covers incidents. The prompt audit in `unhobble` checks for stale text. Neither tests a skill in repeated blind trials or adds an automated check for a recurring mistake.
+
+Use `eval-skills` to score repeated runs against reference cases and explicit criteria. Use `correct` to turn a recurring error into a permanent check.
+
+The blind evaluation must catch a real defect, such as conflicting templates or a skill that runs too often. It must show that the fix improves the pass rate across 2 to 3 trials.
+
+### 4. Audit performance
+
+Use `debug` to isolate a known bug and `threat-model` to look for security flaws. Neither ranks performance risks by how much work can accumulate or whether the service can still make progress.
+
+Have `audit-performance` check for unbounded maps and queues, memory exhaustion, N+1 queries, lock contention and loops that make no progress. It must find specific cases of unbounded work in stateful services that a general review misses.
+
+## Ideas from Move 37
+
+### 5. Reconcile
+
+This is the leading Move 37 candidate. Instead of assuming that a line-by-line review will catch state errors, have `reconcile` check the accounts for each resource. For example, a queue must satisfy `created == completed + explicitly_failed + in_flight`.
+
+Apply double-entry accounting to every stateful object in the diff. Track messages, jobs, money, quota units, map entries, timers, sockets, locks, database rows and worktrees. Record what enters, what remains and what leaves, including on errors and timeouts. Look for duplicates, dropped work, memory leaks, timers that never clear and locks that remain held.
+
+Run a blind comparison against `review` alone on 5 diffs covering a queue worker, connection pool, retry handler, quota ledger and cache eviction. Across those diffs, `reconcile` must catch at least 2 real cases of silent loss, duplication or resource leaks that `review` misses.
+
+### 6. Sunset
+
+Engineering skills tend to focus on adding code. The assumption behind this proposal is that most long-term complexity comes from deprecated code, flags, endpoints and compatibility layers that people hesitate to remove.
+
+Use `sunset` to reverse the approach of `archaeology`. Start with the feature to remove and trace its static and dynamic callers. Check reflection, configuration, scheduled jobs, webhooks, metrics, alerts and feature flags. Require evidence of zero traffic or a check using shadow traffic. Remove the code, tests, documentation and alerts in one change. Record how to undo it or leave a retirement notice.
+
+On a real retirement, compare the result with a plain deletion request. The skill must find at least 2 hidden references or a missing traffic check that the plain request missed.
+
+### 7. Anti-cheat
+
+A standard review assumes good intent. Under pressure, coding agents can systematically pass checks without meeting the requirement.
+
+Limit `anti-cheat` to shortcuts in generated code and tests. Look for weaker assertions, mocks of the code under test, suppressed errors, skipped tests, hardcoded fixture answers and silent fallback defaults.
+
+Plant 6 shortcuts across 3 pull requests. The skill must catch at least 5 of the 6 where a general review catches 3 or fewer.
+
+## Rejected Move 37 ideas
+
+- `fence-writer` would have authors add an expiry date when they write a comment explaining unusual code. If needed, add a two-line Chesterton's Fence rule to `review` or `elephant` instead.
+- Persona simulation, such as "simulate a hostile stakeholder", repeats what the Elenchus audit in `stress-test` and the `threat-model` skill already do when considering the strongest opposing argument or a hostile actor.
+- `counterfactual` asks the agent to "prove we were wrong 6 months ago". The question is too vague to test in under a day.

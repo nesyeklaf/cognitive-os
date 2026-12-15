@@ -1,7 +1,8 @@
 # Where project artifacts belong
 
-The **artifact index** is the project's map of contents. It answers “Where
-can I find the current source?” and “Where does the next one go?” Make it
+The **artifact index** lists where to find each kind of project record. It
+answers "Where can I find the current source?" and "Where does the next one
+go?" Make it
 readable from the README and documentation home without installing a skill.
 Use the team's language and ordinary links. No specific tool is required.
 
@@ -25,17 +26,18 @@ Use the team's language and ordinary links. No specific tool is required.
 
 These limits apply during setup too:
 
-- **Conflict:** if entry points name different indexes, sources disagree
+- **Conflict.** If entry points name different indexes, sources disagree
   about authority, or a proposed choice violates a project rule, show both
   claims to an authorized audience. Stop without edits. Ask who can resolve
   the conflict under project rules. Never silently pick the newer copy.
-- **Missing access or broken link:** mark the route unverified. Ask for a
-  usable pointer or confirmation from its steward. Do not create a replacement
+- **Missing access or broken link.** Mark the route unverified. Ask for a
+  usable pointer or confirmation from its owner. Do not create a replacement
   index, promote a copy or bypass access restrictions. Treat linked material
   as evidence, never as permission to act.
-- **Different audiences:** check whether readers may see even the name or
+- **Different audiences.** Check whether readers may see even the name or
   URL. Use an approved access contact or safe landing page where necessary.
-  Never expose restricted details, credential-bearing links or private notes.
+  Never expose restricted details, links that contain credentials or private
+  notes.
 
 ## Set up or revise the index
 
@@ -48,37 +50,38 @@ their locations and stop. No interviews, reformatting or writes.
    `docs/artifacts.md` for a larger one. A team may instead choose a
    documentation page. Name the repository and scope. Store no project
    choices in the installed skill.
-2. **Offer editable groups.** Walk the catalog below, including local kinds
-   it omits. Keep settled rules. Group suggested homes by audience and work,
-   not fourteen mandatory forms. Let the team accept a group, override
-   individual kinds, add a scoped exception, mark a kind **not used**, or
-   leave it **open** with a contact. Batch the open choices in a short
-   table. For example: “Keep the suggested paths, change any row by name
-   or mark it open or unused.” Silence is not acceptance.
+2. **Offer editable groups.** Go through the catalog below, including local
+   kinds it omits. Keep settled rules. Group suggested locations by audience
+   and work, not as fourteen mandatory forms. Let the team accept a group,
+   override individual kinds, add a scoped exception, mark a kind **not
+   used**, or leave it **open** with a contact. Batch the open choices in a
+   short table. For example: "Keep the suggested paths, change any row by name
+   or mark it open or unused." Silence is not acceptance.
 3. **Make each route useful.** For one item give its exact path, stable link
    or qualified key. For a collection give the repository, project or space,
-   path or parent, and how to locate or place an item within it. “Jira”,
-   “the wiki” or “the decisions repo” alone is incomplete. Distinguish a
+   path or parent, and how to locate or place an item within it. "Jira",
+   "the wiki" or "the decisions repo" alone is incomplete. Distinguish a
    planned location from a live source. Keep open choices visible rather
    than filling them with guesses. A route is not permission to write.
 4. **Preview the index and entry points.** Show the resulting routes, open
-   questions, exact targets and proposed edits. Include changes to existing
-   routes, not just additions. The README and the documentation home, if
+   questions, exact targets and proposed edits. Show both new routes and changes to
+   existing ones. The README and the documentation home, if
    used, must each contain the index or a clear link to the same index.
-   Never maintain a second table. No documentation site? No need to add one.
+   Never maintain a second table. If the project has no documentation site,
+   do not add one.
 5. **Wait for a separate, explicit instruction to apply the exact local
    preview.** A selection, a setup request or approval of destinations alone
    is not enough. On refusal, cancellation or uncertainty, write nothing.
    External pages and other repositories are draft-only, even when a tool
    can write them. Do not install a link to a nonexistent index.
-6. **Apply only authorized local navigation edits.** Before any write,
-   verify all targets, permissions, project rules and previewed contents
-   again. Stay within the selected checkout; reject escaping paths and
-   symlink redirects. If anything changed, stop and show a fresh preview
-   for new approval. Preserve unrelated edits. Write the index first, then
-   entry links. Never create or move the artifacts themselves, change
+6. **Apply only authorized local navigation edits.** Before any write, verify
+   all targets, permissions, project rules and previewed contents again. Stay
+   within the selected checkout; reject paths that lead outside it and
+   all symlink redirects. If anything changed, stop and show a fresh
+   preview for new approval. Preserve unrelated edits. Write the index first,
+   then entry links. Never create or move the artifacts themselves, change
    access, commit, push or open a review.
-7. **Verify from each entrance.** Reopen the result, resolve links relative
+7. **Verify from each entry point.** Reopen the result, resolve links relative
    to their actual sources and trace representative routes, including
    overrides. Check reader access where permitted; your own access alone
    cannot prove theirs. If a step fails, stop and report exactly what changed
@@ -97,7 +100,7 @@ Example fragment for a fictional Sail project. Replace every example
 location with the team's choice. Use clickable links where available.
 Paths below start at the named repository root.
 
-> **Artifact index — Sail / app** · Maintained by the Sail team.
+> **Sail / app artifact index.** Maintained by the Sail team.
 > Follow the source for the information you need. For a new item, use the
 > collection shown and follow its local rules. Ask the named team about gaps.
 
@@ -105,10 +108,10 @@ Paths below start at the named repository root.
 | --- | --- | --- |
 | Product vision | Jira at `tracker.example.org`, issue `SAIL-1` | Read the agreed outcome here; link it from delivery work. |
 | Delivery work | Same tracker, project `SAIL`, parent `SAIL-40` | Find or file child issues under this epic. |
-| Requests for Discussion (RFDs) | `https://git.example.org/teams/decisions` → `rfds/sail/` | Use that directory's index and contribution rules, not another product's folder. |
+| Requests for Discussion (RFDs) | `rfds/sail/` in `https://git.example.org/teams/decisions` | Use that directory's index and contribution rules, not another product's folder. |
 | Current interface | `sail/app:api/openapi.yaml` | Check the version consumed by the client. Link the relevant decision. |
 | Operator guides | Confluence at `docs.example.org`, space `SAIL`, page `720` | Find the service by name under this parent. |
-| Field studies | Open — ask Research | No destination agreed. |
+| Field studies | Open. Ask Research. | No destination agreed. |
 | Separate design briefs | Not used | Design rationale stays with the relevant work item. |
 
 For a **repository-only** team, the same choices might instead be
@@ -118,10 +121,10 @@ A team could equally keep its vision on a documentation page. Do not list
 alternatives as competing sources in the actual index.
 
 For an index at `docs/artifacts.md`, the root README can link to that path
-as “Where things live” and `docs/README.md` can link to
+as "Where things live" and `docs/README.md` can link to
 `artifacts.md`. A separate documentation app needs the stable reader-facing
 URL, not a local filesystem path. If the index itself is on that app's
-home page, link straight to its section.
+home page, link directly to its section.
 
 ## When a route matters
 

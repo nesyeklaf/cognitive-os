@@ -4,25 +4,27 @@ Title: describe the user-visible result. See [shared rules](principles.md).
 
 ## Headings
 
-Use these headings in order. A * marks a conditional section.
+Use these headings in order. An asterisk marks a conditional section.
 
-- **User Story** — Person, goal and benefit.
-- **Context** — What happens today.
-- **Preconditions** — State, permissions, environment and fixtures.
-- **Acceptance Scenarios** — Examples of user-observable behaviour.
-- **Scope** — Permitted change and boundary.
-- **Non-Goals** — Behaviours left to other work.
-- **Constraints** — Relevant invariants and stop conditions.
-- **Dependencies** — Prerequisites for this slice.
-- **Tasks** \* — Only if separately useful work remains.
-- **Definition of Done** — End-to-end proof and protected behaviours.
-- **References** \* — Design, fixtures and entry points.
+| Heading | What to include |
+|---|---|
+| User Story | Person, goal and benefit. |
+| Context | What happens today. |
+| Preconditions | State, permissions, environment and fixtures. |
+| Acceptance Scenarios | Examples of user-observable behaviour. |
+| Scope | Permitted change and boundary. |
+| Non-Goals | Behaviours left to other work. |
+| Constraints | Relevant invariants and stop conditions. |
+| Dependencies | Prerequisites for this slice. |
+| Tasks \* | Only if separately useful work remains. |
+| Definition of Done | End-to-end proof and protected behaviours. |
+| References \* | Design, fixtures and entry points. |
 
 ## Worked example: Request a replacement pickup code in the app
 
 ### User Story
 
-As a recipient I want a new code at the locker so I can finish pickup without calling support.
+As a recipient, I want a new code at the locker so I can finish pickup without calling support.
 
 ### Context
 
@@ -54,7 +56,7 @@ Change only the pickup screen under `app/pickup/` and its tests. Reverting the s
 
 ### Non-Goals
 
-No locker firmware or change to entitlement checks.
+Do not change locker firmware or entitlement checks.
 
 ### Constraints
 
@@ -66,16 +68,16 @@ Simulator v2 supplies both accounts and the existing replacement endpoint.
 
 ### Tasks
 
-Verify expiry at the exact deadline with the simulator clock before wiring the screen.
+Verify expiry at the exact deadline with the simulator clock before connecting the screen to the service.
 
 ### Definition of Done
 
-Add both journeys to the app runner. Replay each against the simulator and compare issuance events. Check a current code still displays without requesting another.
+Add both journeys to the app runner. Replay each against the simulator and compare issuance events. Check that a current code still displays without requesting another.
 
 ### References
 
-Pilot design v2, “Expired pickup” screen; simulator fixture “Pilot 7”; `app/pickup/Expired`.
+Pilot design v2, "Expired pickup" screen; simulator fixture "Pilot 7"; `app/pickup/Expired`.
 
 ---
 
-**Counterexample:** “Add a button.” The reader cannot tell who can use it or what it accomplishes.
+**Counterexample.** "Add a button." The reader cannot tell who can use it or what it accomplishes.

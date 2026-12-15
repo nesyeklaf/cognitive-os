@@ -20,37 +20,37 @@ related_prs: [] # Implementation MR URLs
 
 ## 1. TL;DR and decision
 
-State what we are deciding and why in 1 to 3 sentences. Use "We propose doing X." while in draft or discussion, and switch to "We do X." once published.
+In 1 to 3 sentences, state the decision and why it matters. Use "We propose doing X." during draft and discussion. Use "We do X." once published.
 
 ## 2. Context and problem statement
 
-Describe the problem we are solving, what must be true when this is done, and what we are explicitly leaving out.
+Describe the problem, what must be true when the work is done and what lies outside the scope.
 
 ## 3. Considered options and trade-offs
 
-Explain why we picked this option over realistic alternatives in plain prose.
+Explain in plain language why we chose this option over realistic alternatives.
 
 ### Option A: Name (chosen)
 
-Explain why this works and which trade-offs we accept.
+Explain why this works and what we give up.
 
 ### Option B: Name
 
-Explain where this helps and why we ruled it out.
+Describe where this helps and why we ruled it out.
 
 ### Option C: Do nothing
 
-Explain what happens if we keep the status quo.
+State what happens if we change nothing.
 
 ## 4. Consequences and risks
 
-List ongoing operational costs, whether the decision is a one-way or two-way door, and which teams, services, or contracts are affected.
+List ongoing operating costs. State whether this is a one-way or two-way door and which teams, services or contracts it affects.
 
 ---
 
 ## 5. Design boundaries and failure modes (optional)
 
-Delete Sections 5 and 6 for two-way-door decisions. Include only the design snapshot needed to review this choice. For a new system, that can be the full planned initial design. For an existing system, cover only what changes and which invariants must hold. Link to the current documentation where the project maintains it.
+Delete sections 5 and 6 for a `two-way-door` decision. Include only the design details reviewers need. For a new system, that can mean the full initial design. For an existing system, describe only what changes and what must stay true. Link to the current project documentation.
 
 ### 5.1 Boundaries and invariants
 
@@ -58,15 +58,14 @@ Describe component boundaries, ownership rules, or data flows that change, and l
 
 ### 5.2 Security, failure modes, and observability
 
-Cover who can do what across trust boundaries, how the system behaves on timeouts, retries, or partial failures, and which metrics, alerts, or checks verify behavior.
+State who can do what across each trust boundary. Describe how the system handles timeouts, retries and partial failures. Name the metrics, alerts or checks that verify this behavior.
 
 ---
 
 ## 6. Migration and rollback constraints (optional)
 
-Delete for two-way-door decisions. Link the tracking epic, tickets, and runbooks instead of copying task lists, dates, or runbook steps.
+Delete this section for a `two-way-door` decision. Link to the tracking epic or tickets, such as a GitLab epic or Jira issue, and to the runbooks. Do not copy task lists, dates or runbook steps.
 
-- Link to the tracking epic or tickets, such as a GitLab epic or Jira issue.
 - Rollout constraint: feature flag, canary, or expand-contract migration.
 - Abort trigger and revert path: numeric stop condition and how to roll back safely.
 
@@ -74,10 +73,10 @@ Delete for two-way-door decisions. Link the tracking epic, tickets, and runbooks
 
 ## Open questions
 
-Resolve these before merging to published, or move unresolved items to Section 4 as accepted risks.
+Resolve each question before merging the decision for publication, or move it to section 4 as an accepted risk.
 
 - [ ] Question 1?
 
 ## References
 
-- Links to epics, benchmarks, code specs, or related RFDs.
+- Link to epics, benchmarks, code specifications or related RFDs.

@@ -1,87 +1,83 @@
 # cognitive-os
 
-This repository contains 29 Markdown skills for Pi, Claude Code, Codex, and Antigravity. On neutral prompts, coding models default to overbuilding, speculative wrappers, shotgun debugging, mock-only tests, verbose process docs, cryptic review notes, and cautious patches. Invoking a skill loads one explicit rule set into the context.
-
-There is no daemon or automatic router. Copy or symlink the Markdown files into your agent's skill directory and call them by name.
+Cognitive OS gives Pi, Claude Code, Codex, and Antigravity 29 Markdown skills you can call by name. Each call adds one set of instructions to the model's context. Copy or symlink the skill folders into your agent's skill directory. There's no daemon or automatic router.
 
 ## How to use them together
 
-Use skills selectively and skip all of them for a one-line fix. If you need to locate the next decision before choosing a task, use [lifecycle](skills/lifecycle/SKILL.md). Use [agile](skills/agile/SKILL.md) to decide how much to prepare or promise before you get feedback. If you are unsure which combination fits, start with [pick](skills/pick/SKILL.md) to compare four tailored combinations (0 to 4 skills each) and compile multi-skill picks into one conflict-free contract before running.
+Skip skills for a one-line fix. For a harder task, choose a skill for the mistake you want to avoid. Without specific instructions, coding models tend to add unnecessary wrappers, try several fixes at once, test only against mocks, or propose overly cautious changes. They can also write long process documents and review notes that leave out the context.
 
-1. **Map or scope before editing.** Run [archaeology](skills/archaeology/SKILL.md) to map an unfamiliar repo, [ground](skills/ground/SKILL.md) to verify specs or versions against primary sources, [divergence](skills/divergence/SKILL.md) to open orthogonal options when the framing is narrow, and [convergence](skills/convergence/SKILL.md) to cut to a five-line Minimum Contract before editing.
-2. **Apply one or two reasoning skills on hard decisions.** The five core reasoning skills each target one failure mode: system feedback loops ([systems](skills/systems/SKILL.md)), code bloat ([subtract](skills/subtract/SKILL.md)), weak logic ([stress-test](skills/stress-test/SKILL.md)), weak tests ([prove](skills/prove/SKILL.md)), and operational risk ([resilience](skills/resilience/SKILL.md)).
-3. **Deliver, debug, verify, and transfer.** Use [work-item](skills/work-item/SKILL.md) for tickets, [elephant](skills/elephant/SKILL.md) for single-session delivery, [debug](skills/debug/SKILL.md) for root-cause bug isolation, [review](skills/review/SKILL.md) for read-only diff verification, [threat-model](skills/threat-model/SKILL.md) for adversarial security checks, [handoff](skills/handoff/SKILL.md) for pausing unfinished work, [postmortem](skills/postmortem/SKILL.md) for learning from failures, [rfd](skills/rfd/SKILL.md) for technical decisions, [unpack](skills/unpack/SKILL.md) for zero-context technical walkthroughs and terminology/audience clarity, and [unslop](skills/unslop/SKILL.md) for English or German prose cleanup.
-4. **Raise the bar or audit agent setups.** Six MIT-licensed skills imported or adapted from [DannyMac180/skills](https://github.com/DannyMac180/skills) rewrite timid prompts for depth or scale (`move-37`, `be-ambitious`, `be-delusional`, `be-superintelligent`), prune governance and agent prose (`earn-your-tokens`), and audit stale agent loops or prompts (`unhobble`).
+If you're unsure which skills fit, ask [pick](skills/pick/SKILL.md). It suggests four approaches, each with 0 to 4 skills and a destination. Once you choose, it combines the instructions into one plan and resolves conflicts before starting.
 
 ## When two skills look similar
 
-| Pair or group | Use the first when | Use the others when |
-|---|---|---|
-| `lifecycle setup` vs. `persistence` | Agreeing where this project maintains each kind of artifact | `persistence` chooses delivery for one output |
-| `agile` vs. `lifecycle` vs. `work-item` | Deciding which work merits detail now and which can wait | `lifecycle` identifies the next decision. `work-item` helps split, draft or check a specific ticket |
-| `lifecycle` vs. `pick` vs. `elephant` | Identifying which product or software decision matters next and why | `pick` helps choose how to tackle a task; `elephant` plans and executes authorized work |
-| `archaeology` vs. `unpack` vs. `systems` | Mapping an unfamiliar repo and Chesterton's Fences before editing | `unpack` explains a specific diff, rectifies terms, or calibrates updates; `systems` traces feedback loops and spillover of a proposed change |
-| `divergence` vs. `move-37` | Exploring 3 to 4 orthogonal directions before converging | `move-37` hunts one unconventional breakthrough move past consensus |
-| `be-ambitious` vs. `be-delusional` vs. `be-superintelligent` | Deepening craft and raw primary sources without expanding scope | `be-delusional` pushes one task 10x to 100x with a hard invariant; `be-superintelligent` runs divide-by-30 constraint triage (fast Kairos card or full upgrade + `IMPOSSIBLE.md`) |
-| `debug` vs. `resilience` vs. `postmortem` | Isolating the root cause of a bug and adding a regression test | `resilience` contains a live P1 incident or plans rollback triggers; `postmortem` turns a past failure into systemic fixes |
-| `review` vs. `threat-model` vs. `prove` | Read-only pass, request changes, or block verdict on a diff or MR | `threat-model` traces adversarial security exploit paths; `prove` designs automated test oracles and live wire rigs |
-| `ground` vs. `stress-test` | Verifying flags, APIs, versions, or specs against primary sources | `stress-test` audits logical fallacies, hidden premises, and Goodhart metrics |
-| `elephant` vs. `handoff` | Driving an authorized task to completion in one session | `handoff` pauses unfinished work cleanly across sessions, compaction, or teammates |
-| `unpack` vs. `rfd` vs. `unslop` | Explaining a diff, unifying domain terms, or calibrating multi-audience updates | `rfd` writes and validates a numbered RFD file; `unslop` removes AI writing tells from prose |
-| `unhobble` vs. `earn-your-tokens` | Read-only static audit of agent loop code, prompts, or `AGENTS.md` plus proposed diff | `earn-your-tokens` runs fast Eudaimonia governance audits (`DELETE`/`PUSH-DOWN`) or enforces rules in code with a 9-replicate blinded ablation |
+| Decision | How to choose |
+|---|---|
+| Next decision | [lifecycle](skills/lifecycle/SKILL.md) identifies the decision. [agile](skills/agile/SKILL.md) helps you decide how much to promise before feedback. [work-item](skills/work-item/SKILL.md) turns a specific outcome into a ticket. |
+| Destination | `$lifecycle setup` proposes where the project should keep each kind of document. [persistence](skills/persistence/SKILL.md) chooses where to deliver one output. |
+| Understanding a change | Use [archaeology](skills/archaeology/SKILL.md) for a repository, [unpack](skills/unpack/SKILL.md) for one change and [systems](skills/systems/SKILL.md) for its effects elsewhere. |
+| Scope and alternatives | Use [divergence](skills/divergence/SKILL.md) for 3 to 4, [move-37](skills/move-37/SKILL.md) for one unconventional option and [convergence](skills/convergence/SKILL.md) to narrow the scope. |
+| Prompt quality or ambition | [be-ambitious](skills/be-ambitious/SKILL.md) asks for better methods at the same scope. [be-delusional](skills/be-delusional/SKILL.md) raises the target. [be-superintelligent](skills/be-superintelligent/SKILL.md) asks what would have to change to finish in a thirtieth of the time. |
+| Failure response | [resilience](skills/resilience/SKILL.md) helps contain a live incident. [debug](skills/debug/SKILL.md) isolates the cause. After recovery, [postmortem](skills/postmortem/SKILL.md) helps prevent a repeat. |
+| Evidence | [ground](skills/ground/SKILL.md) checks sources, [stress-test](skills/stress-test/SKILL.md) checks reasoning and [prove](skills/prove/SKILL.md) tests behavior. |
+| Review focus | [review](skills/review/SKILL.md) checks the requirements. [threat-model](skills/threat-model/SKILL.md) looks for ways to exploit the change. |
+| Finishing or pausing | [elephant](skills/elephant/SKILL.md) runs authorized work now. [handoff](skills/handoff/SKILL.md) records how to resume it later. |
+| Writing | [unpack](skills/unpack/SKILL.md) explains a change. [rfd](skills/rfd/SKILL.md) records a decision. [unslop](skills/unslop/SKILL.md) edits the prose. |
+| Agent instructions | [unhobble](skills/unhobble/SKILL.md) proposes edits without applying them. [earn-your-tokens](skills/earn-your-tokens/SKILL.md) can also automate rules or test their effect. |
 
 ## Skills
 
 ### Reasoning
 
-| Skill | Invoke when | Output |
+Use one or two of these for a hard decision. During planning or review, each returns a summary under 350 words. When editing files, the agent applies the rules first and adds a brief note. When combining `systems` with another skill, list `systems` first. That sets the boundaries before the agent combines the checks without repeating sections.
+
+| Skill | Use when | Output |
 |---|---|---|
-| [systems](skills/systems/SKILL.md) | A local fix could create feedback loops, cross a parent boundary, or push work onto ops | Holon boundary map, feedback loops, ops spillover, and structural fix |
-| [subtract](skills/subtract/SKILL.md) | Designing, pruning, or adapting services, CLIs, wrappers, or upstream API specs | Wu Wei delete or keep table, flat native design, and explicit non-goals (Ma) |
-| [stress-test](skills/stress-test/SKILL.md) | An RFD, metric, or debate hides weak premises, sycophancy, or Goodhart gaming | Elenchus debate mode, named fallacies, steelman, and falsification gate |
-| [prove](skills/prove/SKILL.md) | CI is green yet fails to prove production behavior | Pramana blind spots, behavioral laws, live wire rig, and mutation probe |
-| [resilience](skills/resilience/SKILL.md) | Planning risky DB migrations, webhooks, external side effects, or live P1 containment | Stoa control split, pre-mortem, expand-contract steps, and abort trigger |
+| [systems](skills/systems/SKILL.md) | A local fix could affect its parent system or shift work to operations | A map of component boundaries, feedback loops, new work for operators and a fix that addresses the cause |
+| [subtract](skills/subtract/SKILL.md) | You need a simpler service, command line, wrapper or interface to an upstream API | A table of what to delete or keep, a design using native tools and a list of what to leave out |
+| [stress-test](skills/stress-test/SKILL.md) | A proposal rests on an unstated assumption, people agree too readily or a metric rewards the wrong behavior | The aim of the debate, hidden assumptions, fallacies, the strongest objection and a test that could disprove the claim |
+| [prove](skills/prove/SKILL.md) | Tests pass but you still doubt production behavior | Gaps in coverage, rules that must hold, a protocol test and a deliberate fault the test must catch |
+| [resilience](skills/resilience/SKILL.md) | You plan a risky database migration, webhook or other external integration, or need to contain a priority 1 incident | Who controls what, likely failures, steps to introduce a change before retiring the old version and a numeric threshold for rollback |
 
 ### Investigation, debugging, and security
 
-| Skill | Invoke when | Output |
+| Skill | Use when | Output |
 |---|---|---|
-| [archaeology](skills/archaeology/SKILL.md) | Entering an unfamiliar repo or checking legacy code before changing or deleting it | Entrypoints, state ownership, verified build/test commands, Chesterton's Fences, and safe entry point |
-| [ground](skills/ground/SKILL.md) | Checking CLI flags, library behavior, RFCs, or version claims before acting | Grounded answer split into observed (with provenance), inferred, and unverified claims |
-| [debug](skills/debug/SKILL.md) | Isolating a failing test, runtime error, regression, or broken build | Minimal reproduction, ruled-out hypotheses, root cause at `file:line`, and regression proof |
-| [threat-model](skills/threat-model/SKILL.md) | Reviewing auth flows, tenant isolation, untrusted inputs, webhooks, secrets, or tool permissions | Trust boundaries, severity-ordered concrete exploit paths, and mechanical fail-closed fixes |
-| [postmortem](skills/postmortem/SKILL.md) | Reviewing a production incident, failed rollout, or broken session after recovery | Impact summary, UTC timeline, contributing system conditions, and 3 to 5 mechanical follow-ups |
+| [archaeology](skills/archaeology/SKILL.md) | You need to change or delete unfamiliar code | Entry points, who owns state, verified build and test commands, workarounds to preserve and a safe place to start |
+| [ground](skills/ground/SKILL.md) | You need to verify a command-line flag, library behavior, specification or version | Observed facts with sources, inferences and claims still to verify |
+| [debug](skills/debug/SKILL.md) | A test, build or running program fails or a bug returns | A minimal reproduction, explanations ruled out, the cause at `file:line` and a test for recurrence |
+| [threat-model](skills/threat-model/SKILL.md) | You need to check authentication, access between tenants, untrusted inputs, webhooks, secrets or tool permissions | Trust boundaries, ways to exploit them ranked by severity and specific controls that deny access on failure |
+| [postmortem](skills/postmortem/SKILL.md) | You have recovered from an incident, failed rollout or broken session | Impact, a timeline in UTC, contributing conditions and 3 to 5 concrete changes to prevent a repeat |
 
 ### Scoping, delivery, review, and clarity
 
-| Skill | Invoke when | Output |
+| Skill | Use when | Output |
 |---|---|---|
-| [agile](skills/agile/SKILL.md) | You may be planning too far ahead, starting too much or leaving a critical dependency too late | Advice on what to prepare, start or defer and when to reconsider. [Practices and examples](skills/agile/references/practices.md) |
-| [lifecycle](skills/lifecycle/SKILL.md) | You need to distinguish where the product, a change and the current task stand | Evidence, a challenge to premature action or needless delay when warranted, and the next decision; full 14-decision map on request. [Artifact lookup and setup](skills/lifecycle/references/artifacts.md) for a project-owned index |
-| [pick](skills/pick/SKILL.md) | You are unsure which skill or combination fits a task | Four combinations (0 to 4 skills each), a suggested destination per option, and one unified execution contract |
-| [persistence](skills/persistence/SKILL.md) | You want to choose where an artifact goes, with or without another skill | A delivery mode, never a reasoning step or a slot in Pick |
-| [divergence](skills/divergence/SKILL.md) | The initial framing is too narrow and you want distinct options before locking scope | 3 to 4 orthogonal directions with broken assumptions, sharpest risks, cheapest tests, and a handoff to convergence |
-| [convergence](skills/convergence/SKILL.md) | A prompt is vague or sprawling, or you want the least-work move before building | Competing task readings, reuse or patch check, Floor 0 and Floor 1, and a five-line Minimum Contract |
-| [elephant](skills/elephant/SKILL.md) | Running a task end to end in one session with fresh checks | Plan, Goldfish check, build, verification with optional independent review, and final report |
-| [handoff](skills/handoff/SKILL.md) | Pausing unfinished work before compaction, shift end, or passing to another agent | Verified git state, dead ends ruled out, verified versus unverified work, and exact next command |
-| [review](skills/review/SKILL.md) | Independently verifying a diff, MR/PR, commit range, or document | Read-only pass, request changes, or block verdict, commands run, zero-context findings, and unverified gaps |
-| [work-item](skills/work-item/SKILL.md) | Splitting or drafting initiatives, epics, stories, bugs, or tasks | Reviewable ticket with Gherkin behavior examples and explicit boundaries |
-| [rfd](skills/rfd/SKILL.md) | Drafting, updating, or validating a Request for Discussion | Numbered Markdown RFD with YAML frontmatter, optional Sections 5 and 6, and `validate-rfd.mjs` |
-| [unpack](skills/unpack/SKILL.md) | A review, diff, or dense reply assumes local context, terms conflict, or updates need Eng/Exec/Customer calibration | Zero-context walkthrough, canonical terms table (Zhengming), altitude-split updates, and human causal model |
-| [unslop](skills/unslop/SKILL.md) | Cleaning English or German AI tells from docs, RFDs, READMEs, code comments, or emails | Rewritten text checked against 49 atomic rules |
+| [agile](skills/agile/SKILL.md) | You may be planning too far ahead, starting too much or leaving a critical dependency too late | What to prepare, start or defer and when to reconsider. [Practices and examples](skills/agile/references/practices.md) |
+| [lifecycle](skills/lifecycle/SKILL.md) | You need to distinguish the state of a product, a change and the current task | Evidence for the next decision and reasons to act sooner or wait, if warranted. Ask for the full map of 14 decisions or [help finding and indexing project documents](skills/lifecycle/references/artifacts.md). |
+| [pick](skills/pick/SKILL.md) | Several skills could fit | Four approaches, each with a destination and up to four skills in order, then one set of instructions for the chosen approach |
+| [persistence](skills/persistence/SKILL.md) | You want to choose where a result goes | A delivery mode that takes no skill slot in Pick and adds no reasoning step |
+| [divergence](skills/divergence/SKILL.md) | The proposed solution rules out other approaches too early | 3 to 4 distinct options, each with the assumption it challenges, its biggest risk and the cheapest test, ready for convergence |
+| [convergence](skills/convergence/SKILL.md) | A broad request leaves the actual task unclear | Possible interpretations, what to reuse, what you can do without building anything, the smallest change and a five-line Minimum Contract |
+| [elephant](skills/elephant/SKILL.md) | You want to complete an authorized task in one session | A plan, an independent Goldfish plan check, implementation, verification, independent review when needed and a report |
+| [handoff](skills/handoff/SKILL.md) | You need to pause, shorten the session history or transfer work | Verified Git state, approaches ruled out, what remains unverified and the next command to run |
+| [review](skills/review/SKILL.md) | You need an independent check of a diff, merge request, pull request, commit range or document | A read-only verdict of pass, request changes or block, with commands run, findings that explain the context and gaps in verification |
+| [work-item](skills/work-item/SKILL.md) | You need to split or draft an initiative, epic, story, bug or task | A ticket with Gherkin examples of expected behavior and explicit limits on scope |
+| [rfd](skills/rfd/SKILL.md) | You need to draft, update or validate a Request for Discussion | A numbered Markdown file with YAML metadata, optional sections 5 and 6 and a check with `validate-rfd.mjs` |
+| [unpack](skills/unpack/SKILL.md) | A review assumes local knowledge, terms conflict or different readers need different details | An explanation of how the change works, a table resolving ambiguous terms and separate updates for engineers, executives and customers |
+| [unslop](skills/unslop/SKILL.md) | You want to remove formulaic English or German from documentation, code comments or emails | Revised text checked against 49 rules |
 
-### Prompt escalation and agent audits
+### Prompt rewrites and agent audits
 
-Imported or adapted from Dan McAteer's [DannyMac180/skills](https://github.com/DannyMac180/skills) under the MIT License; see [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
+These six skills adapt Dan McAteer's [DannyMac180/skills](https://github.com/DannyMac180/skills) under the MIT License. See [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
 
-| Skill | Invoke when | Output |
+| Skill | Use when | Output |
 |---|---|---|
-| [move-37](skills/move-37/SKILL.md) | You want one unconventional option beyond obvious answers | Five-axis search that picks one grounded proposal over the baseline, then stops for choice |
-| [be-ambitious](skills/be-ambitious/SKILL.md) | A prompt needs deeper craft and rawer sources rather than more scope | Expert additions, raw sources, an external check, and a deeper rewritten prompt |
-| [be-delusional](skills/be-delusional/SKILL.md) | A task stays stuck at safe incremental improvements | Tame ceiling, 10x to 100x escalation with a hard invariant and proof bar, and a rewritten prompt |
-| [be-superintelligent](skills/be-superintelligent/SKILL.md) | Challenging a slow roadmap, backlog, or technical ceiling | Compact Kairos divide-by-30 triage card or full 10x to 100x play with kill criteria, unscripted prompt, and `IMPOSSIBLE.md` log |
-| [earn-your-tokens](skills/earn-your-tokens/SKILL.md) | Auditing repo governance bureaucracy or proving which agent-facing prose earns its context window | Fast 3-block Eudaimonia governance audit (`DELETE`/`PUSH-DOWN`/`DEMOTE`/`KEEP`) or full code enforcement and 9-replicate blinded ablation |
-| [unhobble](skills/unhobble/SKILL.md) | Auditing agent loop code, tools, prompts, `AGENTS.md`, or skills for stale workarounds and contradictions | Read-only static audit report with `file:line`, provenance, and confidence plus a proposed diff (loads only matching harness or prompt catalogs) |
+| [move-37](skills/move-37/SKILL.md) | You want one unconventional alternative | One proposal that beats the baseline after a search in five directions. The agent waits for your choice. |
+| [be-ambitious](skills/be-ambitious/SKILL.md) | You need better evidence or technique without more scope | A rewritten prompt with expert methods, original sources and an independent check |
+| [be-delusional](skills/be-delusional/SKILL.md) | A small improvement falls short | A rewritten prompt with the current limit, a target 10 to 100 times the baseline, what must stay true and how to verify the result |
+| [be-superintelligent](skills/be-superintelligent/SKILL.md) | You want to challenge a slow schedule, backlog or technical limit | A Kairos triage card or a prompt for an improvement by a factor of 10 to 100. The full version leaves the method open, sets kill criteria and logs results in `IMPOSSIBLE.md` |
+| [earn-your-tokens](skills/earn-your-tokens/SKILL.md) | You need to know which project rules help an agent | A three-part audit with DELETE, PUSH-DOWN, DEMOTE or KEEP decisions, or automated checks and 9 blinded trials that vary the instructions |
+| [unhobble](skills/unhobble/SKILL.md) | You suspect stale workarounds or contradictions in an agent loop, tools, prompts, `AGENTS.md` or skills | A read-only report with location, source, confidence and a proposed diff. The agent loads only the relevant catalogs. |
 
 ## Usage
 
@@ -104,21 +100,17 @@ $handoff summarize exact branch state and dead ends before I compact
 $unslop clean up README.md without dropping facts
 ```
 
-The five reasoning skills change format by phase. During planning or review, they output a short summary under 350 words. When editing files, they apply their rules directly in the files first and add a brief note. If you combine skills and include `systems`, list it first so the output merges both sets of checks without repeating sections.
-
 ### Where project artifacts belong
 
 Each project decides where it keeps its product vision, requirements, decisions, work items and operating instructions. Keep one [artifact index](skills/lifecycle/references/artifacts.md) per repository. Link to it from the README and the documentation home if you use one. Anyone with access can follow the links without installing a skill.
 
 Use `$lifecycle` to find an artifact or decide which one you need. Run `$lifecycle setup` to preview the index and its links. The skill needs separate approval to apply local edits. It can only draft changes to external pages.
 
-Each skill can read the index directly. For example, suppose a team keeps decisions in a shared repository under `rfds/sail/` and tracks work in Jira project SAIL.
+Each skill can read the index directly or work without it. For example, suppose a team keeps decisions in a shared repository under `rfds/sail/` and tracks work in Jira project SAIL.
 
 - `$rfd` checks the rules in the shared repository before numbering a Request for Discussion.
 - `$work-item` checks which project and parent issue apply to a new ticket.
 - `$persistence local` saves a private draft without changing where the team keeps the original.
-
-Each skill also works without an index.
 
 ### Where to deliver one output
 
@@ -131,25 +123,27 @@ $divergence $persistence external:jira Compare rollout strategies.
 $pick $persistence repo Plan the rollout.
 ```
 
-The mode stays with the requested artifact through clarifying questions, not future tasks. Each `$pick` option suggests a mode without using a skill slot. An explicit mode applies to all four options.
+The mode applies to this output, even if the agent asks follow-up questions. It expires when the task ends. Each `$pick` option suggests a mode without using a skill slot. If you specify a mode, all four options use it.
 
-`$pick` shows [its recommendation](skills/pick/references/decisions.md#example-compare-ways-to-prepare-a-migration) in chat first: the skills, focus, destination, initial settings, why they fit and three alternatives. Fixed requirements and unanswered choices are marked separately.
+`$pick` starts in chat with [a recommendation](skills/pick/references/decisions.md#example-compare-ways-to-prepare-a-migration) and three alternatives. It lists the skills, focus, destination and initial settings, and explains why they fit. It distinguishes fixed requirements from unanswered choices.
 
-In Pi, [ask-decisions](https://github.com/nesyeklaf/ask-decisions) then opens one dialog. Choose a proposal directly (1–4, as in chat), adjust other settings and confirm. With older tools, open **Edit Strategy** first. Claude Code and Antigravity use text directly. Other clients use the dialog only if the host confirms interactive form support or the dialog previously worked in the same runtime. If the tool is missing or returns `unsupported`, `$pick` asks for a text reply without repeating the proposals. Cancelling stops the task.
+In Pi, [ask-decisions](https://github.com/nesyeklaf/ask-decisions) opens one dialog. Choose option 1, 2, 3 or 4 as shown in chat, adjust the settings and confirm. In older versions, open Edit Strategy first.
 
-In text mode, the four proposals and any open settings appear together. A number accepts that option's displayed suggestions. In the last example, `2` keeps `repo`; `2 local` changes only the destination. You can combine choices in one reply, e.g. `2, local, brief` when depth is open.
+Claude Code and Antigravity use text. Other clients use the dialog only if the host confirms support for interactive forms or the dialog has already worked in that runtime. If the tool is missing or returns `unsupported`, `$pick` asks for a text reply without repeating the proposals. Cancelling stops the task.
 
-## Install
+In text mode, you see all four proposals and any open settings together. Reply with a number to accept that option and its suggested settings. In the last example, `2` keeps `repo`, while `2 local` changes only the destination. If depth is open, you can set it in the same reply with `2, local, brief`.
 
-Use the Agent Skills CLI:
+## Installation
+
+Use the Agent Skills command:
 
 ```bash
 npx skills add nesyeklaf/cognitive-os
 ```
 
-Install `persistence` for direct use. `pick` also works on its own: its bundled [delivery rules](skills/pick/references/persistence.md) mirror the body of `persistence/SKILL.md` so either folder can be installed independently.
+Install `persistence` to call it directly. You can install `pick` on its own. Its bundled [delivery rules](skills/pick/references/persistence.md) match the body of `persistence/SKILL.md`.
 
-Alternatively, clone the repo and symlink each folder into `~/.agents/skills/`, `~/.claude/skills/`, `~/.codex/skills/`, or `~/.gemini/config/skills/`:
+To install by hand, clone the repository and symlink each skill folder into `~/.agents/skills/`, `~/.claude/skills/`, `~/.codex/skills/`, or `~/.gemini/config/skills/`:
 
 ```bash
 git clone https://github.com/nesyeklaf/cognitive-os.git
@@ -160,4 +154,4 @@ done
 
 ## License
 
-Original skills and docs are under the [MIT License](LICENSE). Imported and adapted skills from Dan McAteer's [DannyMac180/skills](https://github.com/DannyMac180/skills) remain under his MIT License in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
+The [MIT License](LICENSE) covers the original skills and documentation. Dan McAteer's [MIT License](THIRD_PARTY_LICENSES.md) covers the skills adapted from [DannyMac180/skills](https://github.com/DannyMac180/skills).

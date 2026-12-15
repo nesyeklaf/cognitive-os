@@ -1,22 +1,17 @@
 # Move 37
 
-A small skill from [Attention Heads](https://www.attentionheads.ai/?utm_source=github&utm_medium=readme&utm_campaign=move-37) ([skill homepage](https://www.attentionheads.ai/move-37?utm_source=github&utm_medium=readme&utm_campaign=move-37)). Give it a problem or a task you're about to hand an agent, and before writing any code it steps back to find solutions you wouldn't have thought of yourself.
+Move 37 looks for an unconventional solution that beats the best standard approach before you write code. See the [skill homepage](https://www.attentionheads.ai/move-37?utm_source=github&utm_medium=readme&utm_campaign=move-37) at [Attention Heads](https://www.attentionheads.ai/?utm_source=github&utm_medium=readme&utm_campaign=move-37).
 
-Inspired by AlphaGo's Move 37 and Tobi Lütke's framing of AI as a musical instrument—bringing real problems with an openness to unexpected solutions rather than just accelerating a preconceived task.
+Inspired by AlphaGo's Move 37 and by Tobi Lütke's comparison of AI to a musical instrument. In that view you bring a real problem and stay open to unexpected solutions, instead of only speeding up a task you already planned.
 
 ## What it does
 
-Before implementing anything, it:
-
-1. Checks for a **Direct-Move trap** (small bug fixes, security flags, or fixed protocol contracts) and declines to manufacture fake novelty when the conventional fix dominates.
-2. Separates the **underlying problem** from your proposed implementation.
-3. Surfaces **hidden assumptions** and explicitly **bans the high-prior set** (the obvious senior-engineer / HN-top-comment answers) so Move 37 cannot collapse into clichés.
-4. Runs a **5-axis orthogonal search** (binding time, representation/substrate, agency/control-flow inversion, contract dissolution, cross-domain transplant) with an **adversarial kill log** to filter out gimmicks and generic "add an AI agent" hand-waves.
-5. Proposes **three structurally distinct moves**:
-   - **The Direct Move** — the strongest conventional baseline.
-   - **The Upstream / Elimination Move** — dissolving the problem by changing something else upstream.
-   - **Move 37** — the single low-prior, high-leverage survivor from the search.
-6. Gives the sharpest failure mode and a <=1-day validation test for each, makes an honest recommendation, and stops so you can choose before it builds.
+1. Check whether the conventional fix already solves the problem. For a small bug, a required security setting or a fixed protocol, the skill recommends the standard fix, names one preventive check and waits for confirmation.
+2. Separate the problem from the implementation you proposed.
+3. Identify hidden assumptions. Set aside the obvious answers an experienced engineer would suggest.
+4. Try changing when work happens, how data is represented, who initiates an action or what the contract requires. Look for an equivalent problem in another field. Reject ideas with no clear advantage, including vague suggestions to add an AI agent.
+5. Compare the Direct Move, the best conventional solution, with the Upstream / Elimination Move, which removes the cause, and Move 37, the strongest unconventional option.
+6. For each option, identify its biggest risk and a test that takes at most one day. The agent recommends one option and waits for your choice before building.
 
 ## Examples
 
@@ -36,4 +31,4 @@ Point your agent at the folder:
 Install the AI agent skill at https://github.com/DannyMac180/skills/tree/main/move-37
 ```
 
-Or copy `move-37/` into your agent's skills directory (for Claude Code, `~/.claude/skills/`).
+Or copy `move-37/` into your agent's skills directory. For Claude Code, that directory is `~/.claude/skills/`.

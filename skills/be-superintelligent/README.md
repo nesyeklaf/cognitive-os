@@ -1,6 +1,8 @@
 # Be superintelligent
 
-A skill from [Attention Heads](https://www.attentionheads.ai/?utm_source=github&utm_medium=readme&utm_campaign=be-superintelligent) ([skill homepage](https://www.attentionheads.ai/be-superintelligent?utm_source=github&utm_medium=readme&utm_campaign=be-superintelligent)). Point it at any project, task, roadmap, backlog, or time estimate to break **dual conservatism** (both yours and the model's), redesign the plan for superintelligent execution, build the anti-slop verification harness first, and track real model ceilings in `IMPOSSIBLE.md`.
+Be superintelligent challenges project estimates by asking what would have to change to finish in about a thirtieth of the time. It checks where you and the model both assume work takes as long as it would by hand. It puts verification first and records failed attempts in `IMPOSSIBLE.md`.
+
+See the [skill homepage](https://www.attentionheads.ai/be-superintelligent?utm_source=github&utm_medium=readme&utm_campaign=be-superintelligent) at [Attention Heads](https://www.attentionheads.ai/?utm_source=github&utm_medium=readme&utm_campaign=be-superintelligent).
 
 Inspired by [Addy Osmani's essay *Your Ambition is your Agent's Bottleneck*](https://x.com/addyosmani/status/2128026328871952420):
 
@@ -8,26 +10,26 @@ Inspired by [Addy Osmani's essay *Your Ambition is your Agent's Bottleneck*](htt
 
 ## What it does
 
-### 1. Upgrade Mode (default)
+### 1. Upgrade mode, the default
 
-Before writing a line of code, it walks through five steps:
+The skill rewrites a task, project plan, roadmap or backlog in five steps:
 
-1. **Diagnose the rung & dual conservatism** — Places your plan on the **2x / 5x / 10x / 100x ladder** and calls out both your human-speed anchor and the model's reflex to hedge.
-2. **÷30 Constraint Triage ("Why not tomorrow?")** — Divides your estimate by ~30 as a diagnostic forcing function and sorts every blocker into **Real constraints** (start in parallel today), **Inherited constraints** (cut/bypass), and **Verification constraints** (build first).
-3. **Pick the Superintelligent Play** — Upgrades the plan using the play that fits your scope: *End-to-End Collapse*, *Risk × Verification Batching*, *Experiment Funnel* (20x prototypes over 1 meeting), *Build-to-Learn with Kill Switch*, or the *2-Person AI-Native Competitor* test.
-4. **Build the 4-Layer Anti-Slop Harness First** — Specifies the written "good" spec, automated rejection checks, safe exposure (flags/previews/rollback), and real signal + default kill date before unleashing the agent.
-5. **Emit the Unscripted Prompt & Stop** — Outputs a single copyable prompt with goal, guardrails, verification harness, and Definition of Done (without micromanaged steps) and waits for your go-ahead.
+1. **Check the estimate.** Compare 2x, 5x, 10x and 100x improvements. Identify where your assumptions or the model's caution limit the plan.
+2. **Divide the estimate by 30.** Ask "Why not tomorrow?" Start work on external constraints in parallel today. Drop inherited steps you can do without and build missing checks first.
+3. **Choose an approach.** Pick the approach that fits the work: End-to-End Collapse, Risk × Verification Batching, Experiment Funnel, Build-to-Learn with Kill Switch or the 2-Person AI-Native Competitor test. For example, compare 20 experiments with one more meeting.
+4. **Design the checks first.** Define a good result, automate rejection, limit exposure with flags, previews or rollback, and choose a measure of success and a date to stop.
+5. **Write the prompt and stop.** The prompt specifies the goal, limits, checks and Definition of Done. It leaves the implementation open and waits for your approval.
 
-### 2. `IMPOSSIBLE.md` Log & Re-run Modes
+### 2. `IMPOSSIBLE.md` log and re-run modes
 
-When an ambitious run hits a wall, `/be-superintelligent log` actively creates or updates `IMPOSSIBLE.md` in your repo root—recording the task, prompt, context, failing check, and honest diagnosis (`underspecified`, `missing-check`, or `model-ceiling`). Run `/be-superintelligent rerun` after improving your checks or when a new model drops to test whether the ceiling moved.
+When an ambitious run fails at a hard limit, `/be-superintelligent log` creates or updates `IMPOSSIBLE.md` in your repository root. The entry records the task, prompt, context, failing check, and one of three diagnoses: `underspecified`, `missing-check`, or `model-ceiling`. After you improve your checks, or when a new model comes out, run `/be-superintelligent rerun` to test whether the ceiling moved.
 
-## How it fits the Attention Heads prompt stack
+## Related Attention Heads skills
 
-- [`/be-ambitious`](../be-ambitious/) — Go **deeper** on craft for a single task (Felix Rieseberg)
-- [`/be-delusional`](../be-delusional/) — Push **one axis 10x–100x** with a hard invariant (Lauren Tan)
-- [`/move-37`](../move-37/) — **Reframe laterally** by banning obvious answers (AlphaGo)
-- **`/be-superintelligent`** — **Redesign the plan, timeline, and verification loop** so 10x speed doesn't scale slop (Addy Osmani)
+- [`/be-ambitious`](../be-ambitious/), after Felix Rieseberg, improves the methods for a single task.
+- [`/be-delusional`](../be-delusional/), after Lauren Tan, raises one target by a factor of 10 to 100 without breaking a stated rule.
+- [`/move-37`](../move-37/), after AlphaGo, looks for an alternative by excluding obvious answers.
+- `/be-superintelligent`, after Addy Osmani, changes the plan, schedule and checks together.
 
 ## Examples
 
@@ -36,7 +38,7 @@ When an ambitious run hits a wall, `/be-superintelligent log` actively creates o
 ```
 
 ```text
-/be-superintelligent Here's our prioritized backlog for Q2—help us rethink what we can ship this month without drowning in review.
+/be-superintelligent Here's our prioritized backlog for Q2. Help us rethink what we can ship this month without drowning in review.
 ```
 
 ```text
@@ -59,4 +61,4 @@ Point your agent at the folder:
 Install the AI agent skill at https://github.com/DannyMac180/skills/tree/main/be-superintelligent
 ```
 
-Or copy `be-superintelligent/` into your agent's skills directory (for Claude Code, `~/.claude/skills/`).
+Or copy `be-superintelligent/` into your agent's skills directory. For Claude Code, that directory is `~/.claude/skills/`.

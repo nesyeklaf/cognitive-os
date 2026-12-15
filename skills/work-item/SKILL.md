@@ -8,7 +8,7 @@ description: >-
 
 # Prepare one issue
 
-Read [principles](references/principles.md), then just the applicable reference.
+Read [principles](references/principles.md), then only the applicable reference.
 Choose by what the reader will need to prove, not the size of the diff.
 
 | Question | Reference |
@@ -38,7 +38,7 @@ Choose by what the reader will need to prove, not the size of the diff.
    can a stranger derive the result without asking the author?
 3. For executable work, start from a clean checkout and the linked sources
    alone. Locate setup, constraints, known failure reproduction and regression
-   checks in the target repo. Verify access to any private prerequisites.
+   checks in the target repository. Verify access to any private prerequisites.
    Name a plausible wrong result the evidence detects. Block on a missing
    decision or dependency; link the fix at its source, not a chat workaround.
 

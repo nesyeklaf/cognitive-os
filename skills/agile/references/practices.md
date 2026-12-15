@@ -23,8 +23,8 @@ what to do next.
 
 The Product Backlog evolves. Refinement is ongoing. Scrum does not require
 every future item to be ready before the first Sprint, or prescribe user
-stories, story points or Gherkin. A team may have separate agreements.
-Borrowing a practice alone does not amount to adopting Scrum.
+stories, story points or Gherkin test scenarios. A team may have separate
+agreements. Borrowing a practice alone does not amount to adopting Scrum.
 
 ## Does work wait while more work starts?
 

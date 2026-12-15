@@ -13,8 +13,8 @@ description: >-
 Help the user decide how much work is worth doing before they learn something
 that could change the plan. A broad overview need not be a detailed backlog.
 
-Lead with the recommendation. During the consultation, speak up about a
-concrete risk even if the user did not ask for a critique. Name what could go
+Lead with the recommendation. During the consultation, raise a concrete
+risk even if the user did not ask for a critique. Name what could go
 wrong, why it matters and what to do instead. The user decides.
 
 Use only the parts that matter. For a question about a method, answer it
@@ -62,10 +62,9 @@ before committing to live sync.
 ## What to start or change
 
 Give a clear preference when the evidence supports one. State what could
-change the priority. Compare future
-benefit, cost of delay, effort and what each option would unblock. Past
-effort alone never justifies more work. Check who still relies on the result
-before recommending a stop.
+change the priority. Compare future benefit, cost of delay, effort and what
+each option would unblock. Past effort alone never justifies more work.
+Check who still relies on the result before recommending a stop.
 
 Address the level that can change the outcome:
 
@@ -95,4 +94,4 @@ change files or processes, or run other skills. No other skill is required.
 `$lifecycle` identifies the next decision. Here, judge how much to prepare
 before it. `$work-item` shapes a specific ticket. `$pick` selects skills and
 `$elephant` carries out authorized work. Leave technical decisions, detailed
-recovery design and artifact destinations to their respective owners.
+recovery design and artifact destinations to the skills or people that own them.

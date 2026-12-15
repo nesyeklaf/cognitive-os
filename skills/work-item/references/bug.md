@@ -4,21 +4,23 @@ Title: name the observed defect, not its presumed cause. See [shared rules](prin
 
 ## Headings
 
-Use these headings in order. A * marks a conditional section.
+Use these headings in order. An asterisk marks a conditional section.
 
-- **Summary** — Visible mismatch.
-- **Impact** — Severity, frequency and affected scope.
-- **Environment** — Revision, configuration and instrumentation.
-- **Preconditions** — Smallest known starting state.
-- **Steps to Reproduce** — Numbered replay; separate intermittent observations.
-- **Actual Behaviour** — Measured observation.
-- **Expected Behaviour** — Expected result and authority.
-- **Regression Scenarios** — Case that distinguishes the defect from valid repetition.
-- **Evidence** — Where the reader can inspect the observation.
-- **Investigation** \* — Facts, hypotheses and ruled-out causes.
-- **Scope & Non-Goals** — Permitted fix and exclusions.
-- **Dependencies** \* — External blockers or required fixtures.
-- **Definition of Done** — Before/after proof and neighbours.
+| Heading | What to include |
+|---|---|
+| Summary | Visible mismatch. |
+| Impact | Severity, frequency and affected scope. |
+| Environment | Revision, configuration and instrumentation. |
+| Preconditions | Smallest known starting state. |
+| Steps to Reproduce | Numbered replay; separate intermittent observations. |
+| Actual Behaviour | Measured observation. |
+| Expected Behaviour | Expected result and authority. |
+| Regression Scenarios | Case that distinguishes the defect from valid repetition. |
+| Evidence | Where the reader can inspect the observation. |
+| Investigation \* | Facts, hypotheses and ruled-out causes. |
+| Scope & Non-Goals | Permitted fix and exclusions. |
+| Dependencies \* | External blockers or required fixtures. |
+| Definition of Done | Proof before and after the fix, and neighbouring cases. |
 
 ## Worked example: One replacement request shows two notifications
 
@@ -28,7 +30,7 @@ A single successful replacement triggers the same confirmation twice.
 
 ### Impact
 
-Confusing but non-blocking on the pilot Android build. Repeated in five of five clean runs.
+The duplicate confuses users but does not block them. It appeared in all five clean runs on the pilot Android build.
 
 ### Environment
 
@@ -46,11 +48,11 @@ Reset the simulator to Pilot 7, sign in as Mia with an expired code and clear th
 
 ### Actual Behaviour
 
-Two “Code ready” notifications for the same request; one successful response.
+The app displays two "Code ready" notifications for the same request. The simulator records one successful response.
 
 ### Expected Behaviour
 
-One confirmation per successful request, per pilot notification design v2, “Replacement success”.
+Pilot notification design v2 specifies one confirmation per successful request under "Replacement success".
 
 ### Regression Scenarios
 
@@ -64,7 +66,7 @@ Feature: Replacement confirmations
 
 ### Evidence
 
-In the emulator viewer filter by the last request ID and compare the simulator response history.
+In the emulator viewer, filter by the last request ID and compare the simulator response history.
 
 ### Investigation
 
@@ -72,7 +74,7 @@ The response history rules out two successful requests. Duplicate subscriptions 
 
 ### Scope & Non-Goals
 
-Limit changes to `app/notifications/` and its tests. Revert locally if needed. No server deduplication; ask the app lead if the service contract differs.
+Limit changes to `app/notifications/` and its tests. Revert locally if needed. Do not add server deduplication; ask the app lead if the service contract differs.
 
 ### Dependencies
 
@@ -80,8 +82,8 @@ Use the emulator queue-drain hook from simulator v2.
 
 ### Definition of Done
 
-Add the replay to the notification runner. Show two before and one after. Two distinct successes still produce two notifications; a denial produces none.
+Add the replay to the notification runner. Show two notifications before the fix and one after. Two distinct successes still produce two notifications; a denial produces none.
 
 ---
 
-**Counterexample:** “Fix a broken listener.” That is a hypothesis, not a way to observe a failure.
+**Counterexample.** "Fix a broken listener." That is a hypothesis, not a way to observe a failure.

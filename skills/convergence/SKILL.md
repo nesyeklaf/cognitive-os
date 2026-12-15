@@ -3,60 +3,60 @@ name: convergence
 description: >-
   Find the real task behind a vague or sprawling prompt, reuse or patch what
   already exists before building anything new, converge on the least-work
-  solution, and hold that boundary during execution. USE WHEN: scoping any
-  code, doc, ops, or planning task, taming a divergent idea, or stopping
-  overbuilding. NOT FOR: refactoring existing abstractions (subtract), 10x speed
-  leaps (be-superintelligent), or prose cleanup (unslop).
+  solution, and stay inside that scope during execution. USE WHEN: scoping any
+  code, document, operations, or planning task, narrowing a divergent idea, or
+  stopping overbuilding. NOT FOR: refactoring existing abstractions
+  (subtract), 10x speedups (be-superintelligent), or prose cleanup (unslop).
 ---
 
 # Convergence
 
-Counter both human divergence and AI overbuilding across software, docs, operations, and planning. Find what the real task is first, check whether something already solves it, cut to the least-work move, and stay inside that boundary while executing.
+Use this skill for software, documentation, operations, and planning work when people widen a task or an agent builds more than anyone asked for. First find the real task. Then check whether something already solves it, cut the work to the smallest move, and stay inside that scope while you execute.
 
 ## Core rules
 
-1. Ban open brainstorming. Assume the first prompt already contains more ideas and assumptions than needed. Every turn should narrow, not expand.
-2. Search before asking or building. Check local repos, existing docs, installed tools, upstream specs, or the web first. Never ask a question existing sources already answer, and never build from scratch when you can reuse or minimally patch what exists.
-3. Question the framing and premature constraints. A prompt often guesses a solution (such as forking a tool, writing a new spec, or creating a new process) before naming the real job. Surface how the prompt could be misread before proposing work.
-4. Separate today's pain from future extrapolation. Anything for "later", "scale", "flexibility", or "just in case" goes straight to the cut list.
+1. No open brainstorming. Assume the first prompt already holds more ideas and assumptions than the task needs. Every turn narrows the scope.
+2. Search before asking or building. Check local repositories, existing documentation, installed tools, upstream specifications, or the web first. Never ask a question that existing sources already answer. Never build from scratch when you can reuse what exists or make a small patch to it.
+3. Question the framing and early constraints. A prompt often names a solution, such as forking a tool, writing a new specification, or creating a new process, before it names the real job. Before you propose work, state how someone could misread the prompt.
+4. Separate today's need from guesses about the future. Anything meant for "later", "scale", "flexibility", or "just in case" goes on the cut list.
 
-## Phase 1: Find the real task and the floor
+## Phase 1. Find the real task and the floor
 
 Before editing or creating anything, inspect existing sources and present four compact blocks:
 
-1. **What the real task might be (2 to 3 readings):** Rank distinct interpretations from smallest to largest, and flag the easiest misunderstanding or premature constraint in the prompt.
-2. **Already solved somewhere?** Name any existing repo, upstream contract, doc, template, or tool (local or web) that covers most of the job and only needs reuse, a link, or a tiny patch.
-   - Code/specs: patch an upstream OpenAPI/schema or reuse an existing CLI/library instead of authoring from scratch.
-   - Docs/ops/planning: update an existing doc, send a 3-line reply, or reuse a template instead of inventing a new process or deck.
+1. **What the real task might be (2 to 3 readings):** rank the interpretations from smallest to largest. Name the easiest misreading and any premature constraint in the prompt.
+2. **Already solved somewhere?** Name any existing repository, upstream contract, document, template, or tool, local or on the web, that covers most of the job and needs only reuse, a link, or a small patch.
+   - For code and specifications, patch an upstream OpenAPI document or schema, or reuse an existing CLI or library, instead of writing one from scratch.
+   - For documentation, operations, and planning, update an existing document, send a three-line reply, or reuse a template instead of inventing a new process or deck.
 3. **Least-work floors:**
-   - **Floor 0 (zero new build):** Solve it manually once, use an existing artifact as-is, or remove the blocker without building.
-   - **Floor 1 (smallest real move):** The smallest patch or change that fixes today's pain. Hardcode before configuring; inline before abstracting; cover the real case before hypothetical ones.
-4. **Cut list (not now):** Everything from the prompt that Floor 1 deliberately drops.
+   - **Floor 0 (zero new build):** Solve it by hand once, use an existing artifact as it is, or remove the blocker without building anything.
+   - **Floor 1 (smallest real move):** The smallest patch or change that meets today's need. Hardcode a value before you add a setting for it. Inline code before you abstract it. Handle the real case and skip hypothetical ones.
+4. **Cut list (not now):** Everything in the prompt that Floor 1 drops on purpose.
 
-Ask the user to pick the real reading and confirm Floor 0 or Floor 1, arguing back only the cut items that break today's need.
+Ask the user to pick the real reading and to confirm Floor 0 or Floor 1. Ask them to object only to cut items that today's need cannot do without.
 
-## Phase 2: Grill only the delta
+## Phase 2. Question only the additions
 
-If scope is still unclear or the user adds items back:
+If the scope is still unclear or the user adds items back:
 
-- Test each addition with one question: "Does today's task fail without this, or is it extrapolation for later?"
-- Ask at most three sharp questions per turn, recommending the cheapest option first.
-- Stop grilling as soon as you lock the five-line Minimum Contract:
+- Test each addition with one question: "Does today's task fail without this, or is it for later?"
+- Ask at most three pointed questions per turn. Recommend the cheapest option first.
+- Stop asking as soon as the user agrees to the five-line Minimum Contract:
   - **Ticket:** Existing ticket or issue ID, "create ticket", or `none (spike/private)`.
-  - **Real task:** What actually hurts or is needed today.
-  - **Smallest move:** Exact artifact to reuse, patch, or change.
-  - **Proof:** One concrete check showing it works.
-  - **Not now:** Cut items parked for later.
+  - **Real task:** What is broken or needed today.
+  - **Smallest move:** The exact artifact to reuse, patch, or change.
+  - **Proof:** One concrete check that shows it works.
+  - **Not now:** Cut items deferred to later.
 
-### Ticket check (soft gate)
+### Ticket check
 
-Check the prompt and branch name first for an existing ticket or issue ID. If none is present and the work looks job-related or unclear, ask in one line before executing: "Which ticket should we book this on? Give an ID, say 'create ticket', or say 'spike' / 'private' to skip."
+First look for an existing ticket or issue ID in the prompt and the branch name. If there is none and the work looks job-related or unclear, ask one line before you execute: "Which ticket should we book this on? Give an ID, say 'create ticket', or say 'spike' or 'private' to skip."
 
-- If the user asks to create a ticket, run [work-item](../work-item/SKILL.md) **after** the Minimum Contract is agreed so the converged scope and cut list (`Not now` as Non-Goals) go straight into the draft. Use the lightest fitting type (Task for small bounded work) and wait for explicit approval before writing to any tracker.
-- Never hard-block private work or short experiments when the user says `spike` or `private`.
+- If the user asks for a new ticket, run [work-item](../work-item/SKILL.md) after the user agrees to the Minimum Contract. The draft then starts from the agreed scope, and the Not now items become its Non-Goals. Pick the lightest type that fits, such as Task for small bounded work. Wait for explicit approval before writing to any tracker.
+- When the user says 'spike' or 'private', never block the private work or short experiment.
 
-## Phase 3: Hold the line while executing
+## Phase 3. Stay in scope while executing
 
-- Execute only what is in the Minimum Contract. Add no unasked abstractions, config knobs, fallback paths, extra sections, or unrelated cleanups.
-- When an adjacent bug or tempting improvement appears mid-work, do not do it now. Park it under **Not now** in the final reply.
-- Run the agreed **Proof** and report what changed against the contract, including the **Ticket** ID (or a one-line reminder to log a ticket if a `spike` produced real work) and any parked **Not now** items.
+- Execute only what the Minimum Contract contains. Add no abstractions, configuration options, fallback paths, extra sections, or unrelated cleanups that nobody asked for.
+- When you find a nearby bug or a tempting improvement during the work, leave it. List it under Not now in the final reply.
+- Run the agreed Proof check and report what changed compared with the contract. Include the Ticket ID and any Not now items. If a spike produced real work, add a one-line reminder to log a ticket.

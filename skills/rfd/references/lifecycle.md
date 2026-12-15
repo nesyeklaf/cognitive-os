@@ -1,8 +1,10 @@
-# RFD lifecycle and snapshot boundary
+# How a Request for Discussion changes
 
-Synthesized from Oxide RFD 1, Teleport RFD 0000, MADR, Google design docs and `g3doc`, DACI, Amazon one-way and two-way doors, and `llms.txt`.
+This process draws on Oxide RFD 1, Teleport RFD 0000, MADR, Google design documents and `g3doc`, the DACI decision model, Amazon's one-way and two-way doors, and `llms.txt`.
 
-## 1. Lifecycle state machine
+## 1. Status changes
+
+The diagram uses MR for merge request and PR for pull request.
 
 ```mermaid
 stateDiagram-v2
@@ -15,26 +17,26 @@ stateDiagram-v2
     implemented --> superseded: Replaced by newer RFD
 ```
 
-| Status | Git action | Meaning for humans | Meaning for coding agents |
+| Value of `status` | Git action | What it means | What agents should do |
 |---|---|---|---|
-| `draft` | Local branch or draft MR/PR | Work in progress, not ready for review | Ignore |
-| `discussion` | Open MR/PR ready for review | Active proposal under review in MR/PR comments | Load only if asked |
-| `published` | Merged to default branch | Decision approved, implementation pending or active | Active approved decision |
-| `implemented` | Post-launch follow-up MR/PR merged | Shipped, deviations noted, `related_prs` linked, frozen | Frozen decision record; check the project's current architecture documentation |
-| `rejected` | Merged with `status: rejected` | Declined; kept so rejected ideas are not re-litigated | Historical negative context |
-| `superseded` | Updated in the successor RFD's MR/PR | Replaced (`superseded_by` required) | Ignore for current state |
+| `draft` | Local branch or draft request | Not ready for review | Ignore it |
+| `discussion` | Open request ready for review | Reviewers discuss the proposal in comments | Read it only on request |
+| `published` | Merge into the default branch | Approved, implementation pending or underway | Follow the approved decision |
+| `implemented` | Merge the follow-up after launch | The frozen record lists deviations and links `related_prs` | Check the project's current architecture documentation |
+| `rejected` | Merge with `status: rejected` | The record helps avoid repeating a rejected proposal | Use it to understand why the option was rejected |
+| `superseded` | Update in the request for the successor | The replacement must appear in `superseded_by` | Ignore it when assessing the current state |
 
-## 2. Two-MR lifecycle
+## 2. Two merge requests
 
-1. **MR 1 (`discussion` to `published`):** Merges the approved decision, sets `date_decided`, closes open questions (or moves accepted risks to Section 4), and switches the TL;DR from "We propose..." to present tense ("We do...").
-2. **MR 2 (`published` to `implemented`):** Short post-launch commit that notes any real-world deviations, links `related_prs`, sets `date_implemented`, and freezes the file.
+1. Change `status` from `discussion` to `published`. Set `date_decided`, resolve open questions or move accepted risks to section 4, and change "We propose..." to "We do..." in the TL;DR. Merge the approved decision.
+2. After launch, make a short follow-up commit. Record any deviations, link `related_prs`, set `date_implemented` and change `status` from `published` to `implemented`. Freeze the file.
 
 ## 3. Snapshot versus living documentation
 
-An RFD records why a decision was made at one point in time. Once `implemented`, it freezes and is not maintained as a living doc.
+A Request for Discussion explains why the team chose an option at the time. Once the team implements it, keep that record intact.
 
-- **Two-way-door decisions:** Keep Sections 1 to 4 and delete Sections 5 and 6.
-- **One-way-door decisions:** Keep Sections 5 and 6 to hold only the design boundaries, failure modes, and rollback constraints needed to review the choice. For a greenfield system, Section 5 may cover the planned initial design; for an existing system, include only what changes and which invariants must hold.
+- For a reversible decision, keep sections 1 to 4 and delete sections 5 and 6.
+- For a decision that is hard to reverse, use sections 5 and 6 only for the design boundaries, failure modes and rollback constraints reviewers need. Section 5 can describe the full initial design of a new system. For an existing system, state only what changes and what must stay true.
 - Link to the project's current sources instead of copying them into the RFD. For example, a team might keep the architecture in `<product>/docs/`, OpenAPI or SQL schemas and service internals in `<product>/<component>/`, tasks and dates in the issue tracker, and runbooks in the operations guide.
 
 ## 4. Repository layout options

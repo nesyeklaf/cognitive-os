@@ -8,46 +8,50 @@ description: >-
   granting permissions.
 ---
 
-# Elephant — One Session, From Plan to Result
+# Elephant
 
-Run the work in one session within global and repository rules. Stricter repo rules win.
-The owner decides on irreversible changes, trust expansion, credentials, publishing, pushing and merging. Plan approval alone grants no permission to commit, push or merge.
+Complete the authorised work in one session. Follow global and repository rules. Stricter repository rules take precedence.
 
-## Flow
+The owner decides whether to make irreversible changes, extend trust, use credentials, publish, push or merge. Approval of a plan alone does not authorise a commit, push or merge.
 
-1. **Plan.** Take the most important authorised work first. State starting point, expected observable result, exclusions and proof. One sentence can cover a typo. Claim tracked work before review.
-2. **Check the plan.** Get [one fresh Goldfish](references/goldfish.md) to approve it before editing, even for a typo. No approval? Stop and resolve the gap.
-3. **Build.** Work directly by default. Delegate independent parts when it saves effort; keep tightly coupled changes together.
-4. **Verify.** Check the integrated result. Call [one fresh reviewer](../review/SKILL.md) when the owner or repo requires it, a mistake could cause serious harm, or important uncertainty remains.
-5. **Report.** Show what changed, proof, what was not checked, remaining risks and why review was or was not needed. Close only with current evidence and required approvals.
+## Workflow
+
+1. **Plan.** Start with the most important authorised work. State where you start, what should change, what you exclude and how to verify the result. One sentence can cover a typo. Claim tracked work before review.
+2. **Check the plan.** Get approval from [one fresh Goldfish reviewer](references/goldfish.md) before editing, even for a typo. Without approval, stop and resolve the issue.
+3. **Build.** Do the work yourself by default. Delegate independent parts when that saves effort. Keep closely related changes together.
+4. **Verify.** Check the integrated result. Ask [one fresh reviewer](../review/SKILL.md) to check it if the owner or repository requires review, a mistake could cause serious harm or significant uncertainty remains.
+5. **Report.** Show what changed, how you verified it, what you did not check and what risks remain. Explain why you did or did not need review. Close only with current evidence and the required approvals.
 
 ## Challenge
 
-Use [references/goldfish.md](references/goldfish.md). **One check and at most one recheck per issue or untracked task.** Record round, request ID, exact plan, issue version and base (or references to them) in the existing record (issue or session conversation) before or at launch. Interrupted attempts count; a new session, claim, version or base does not reset the count.
+Follow the [Goldfish instructions](references/goldfish.md). **Allow one check and at most one recheck per issue or untracked task.** By the start of each check, record the round, request ID, exact plan, issue version and base, or links to them. Use the existing issue or session conversation. Interrupted attempts count. A new session, claim, version or base does not reset the count.
 
-- **Unclear or conflicting result:** stop and resolve at source (show competing outcomes to the owner if intent is unclear).
-- **Extra input with known result:** cover it or link the existing test.
-- **Possible failure:** probe it against the actual change and record the outcome.
+- Stop and resolve unclear or conflicting results at their source. If intent is unclear, show the owner the competing outcomes.
+- If an extra input has a known result, test it or link to the existing test.
+- Test possible failures against the actual change and record the result.
 
-Recheck only after a material change to plan, scope, expected behaviour, examples or base, or an incomplete check. If approval is still missing and no recheck remains, stop — the owner decides next. Never self-approve, rename a block as a pass or seek a second opinion.
+Recheck only if the check was incomplete or the plan, scope, expected behaviour, examples or base changed materially. If no recheck remains and you lack approval, stop. The owner decides what happens next. Never approve your own plan, report a block as a pass or seek a second opinion.
 
 ## Verification
 
-- **Behaviour changes:** reuse or add the smallest check that catches the fault; reproduce the failure on the unchanged code (not a setup error) and lock tests/fixtures before product edits. If behaviour already works, show the baseline pass plus a failing mutation in a disposable copy. Non-behaviour edits (e.g. comment/doc typos) need only applicable validation.
-- **Documents & contracts:** validate links, examples and schemas; walk through real use instead of artificial tests.
-- **Integration:** inspect the complete diff (additions, deletions, untracked files, protected paths, locked tests). Rerun decisive checks, regressions and required repository checks on the exact integrated result.
+For a behaviour change, reuse or add the smallest check that catches the fault. Reproduce the failure on unchanged code and rule out setup errors. Lock the tests and fixtures before product edits. If the behaviour already works, show that the original passes and a deliberate fault makes the check fail in a disposable copy.
 
-When review is needed, require an explicit pass from one fresh judge for that exact candidate. Any change invalidates affected proof and review; rerun within the retry limit.
+If behaviour stays the same, run only applicable checks. For documents and contracts, validate links, examples and schemas. Walk through a real use case instead of inventing a test.
 
-## Delegation & Capacity
+Inspect the full diff, including additions, deletions, protected paths and locked tests. Check untracked files too. Rerun the decisive checks, regression tests and required repository checks on the exact integrated result.
 
-- Verify provider, exact model, reasoning level, permissions and checkout access against global `AGENTS.md` and repo rules before sending material. Stop on mismatch; never substitute silently.
-- Give each judge (Goldfish or Reviewer) neutral, read-only inputs: rules, plan/examples, base and diff — never planning chat, writer reasoning or prior verdicts.
-- Max **5 concurrent children total** across roles and retries (no nested delegation). Allow parallel readers, but only **one writer per candidate** (separate worktrees for parallel writes). Follow the harness's next action rather than polling.
+When review is required, one fresh reviewer must explicitly pass that exact version. After any change, treat affected evidence and verdicts as invalid. Repeat those checks and reviews within the retry limit.
 
-## Tracking & Recovery
+## Delegation limits
 
-- **Tracked work:** the issue owns intent, priority, decisions and status (use `work-item` for drafting/splitting). Keep private evidence private.
-- **Untracked work:** the session conversation is the record; no extra status files or checklists.
-- **Recovery:** reconcile actual tasks, checkout, base, staged/unstaged/untracked edits and verdicts before continuing. Stop if history, round count, ownership or authority is uncertain. Max **2 failed retries** (or sooner under Challenge/repo limits); preserve evidence and report impact, recommendation and resume condition.
-- Use Cognitive OS skills (`systems`, `subtract`, `prove`, `resilience`, `stress-test`, `unpack`, `earn-your-tokens`, `be-superintelligent`) when they clarify a hard problem; skip them for routine work.
+- Before sharing material, check the provider, exact model, reasoning level, permissions and checkout access against the global `AGENTS.md` and repository rules. Stop on a mismatch. Never substitute silently.
+- Give each Goldfish plan reviewer and each diff reviewer neutral, read-only inputs: rules, plan, examples, base and diff. Exclude planning conversations, the author's reasoning and earlier verdicts.
+- Limit all roles and retries to **5 concurrent subagents** in total. Subagents must not delegate. Readers may work in parallel, but allow only **one writer per candidate**. Use separate worktrees for parallel writes. Follow the agent runtime's next instruction instead of polling.
+
+## Tracking and recovery
+
+For tracked work, keep intent, priority, decisions and status in the issue. Use `work-item` to draft or split issues. Keep private evidence private. For untracked work, use the session conversation alone. Do not add status files or checklists.
+
+Before resuming, compare the recorded tasks, checkout, base and verdicts with the actual state. Check staged, unstaged and untracked changes. Stop if the history, round count, ownership or authority is unclear. Allow at most **2 failed retries**. Stop earlier if the challenge or repository rules require it. Preserve the evidence. Report the impact, your recommendation and what must happen before work can resume.
+
+Use other Cognitive OS skills when they clarify a hard problem. Options include `systems`, `subtract`, `prove`, `resilience`, `stress-test`, `unpack`, `earn-your-tokens` and `be-superintelligent`. Skip them for routine work.

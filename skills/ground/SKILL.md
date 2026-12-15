@@ -16,15 +16,15 @@ Verify technical claims against primary sources instead of answering from stale 
 
 ## Core rules
 
-1. **Inspect the primary source first.** Check the installed binary (`--version`, `--help`), the actual source code or config file, the official specification/RFC, or a live minimal probe before stating how something behaves.
-2. **Ban silent memory-fill.** If you cannot verify a flag, version, limit, default, or API behavior from a primary source right now, mark it explicitly as **unverified**. Never state an unchecked memory as fact.
-3. **Separate observation from inference.** Keep what a file, spec, or command output literally says distinct from what you conclude from it.
-4. **Cite exact provenance.** Attach the exact file path and line range, command plus version string, commit SHA, or official URL to every load-bearing claim.
+1. **Inspect the primary source first.** Before you state how something behaves, check the installed binary with `--version` and `--help`, the source code or configuration file, the official specification or RFC, or a minimal live probe.
+2. **Never fill gaps from memory without saying so.** If you cannot verify a flag, version, limit, default, or API behavior from a primary source right now, mark it as unverified. Never state an unchecked memory as fact.
+3. **Separate observation from inference.** Keep what a file, specification, or command output literally says apart from what you conclude from it.
+4. **Cite exact provenance.** Attach the exact file path and line range, the command and its version string, the commit SHA, or the official URL to every claim the answer depends on.
 
 ## Output
 
-Lead with the direct grounded answer, then classify every key claim into three short blocks (omit empty blocks):
+Lead with the direct grounded answer. Then sort every key claim into three short blocks, and omit any empty block:
 
-- **Observed:** exact fact plus primary source (file and line, command and version, commit SHA, or official spec URL).
-- **Inferred:** conclusion drawn from observed facts, stating the assumption linking them.
-- **Unverified:** claims not checked against a primary source and the exact command or source that would settle each one.
+- **Observed:** the exact fact with its primary source, such as file and line, command and version, commit SHA, or official specification URL.
+- **Inferred:** a conclusion drawn from observed facts, with the assumption that links them.
+- **Unverified:** claims not checked against a primary source, each with the exact command or source that would settle it.

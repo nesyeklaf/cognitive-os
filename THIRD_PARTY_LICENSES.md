@@ -1,13 +1,11 @@
 # Third-party licenses
 
-The following skills under `skills/` are imported verbatim or adapted from [DannyMac180/skills](https://github.com/DannyMac180/skills) (Attention Heads, commit `d31bdc9679ff2e51677981c2d6781cf53669a4f0`) under the MIT License:
+These six skills adapt Dan McAteer's Attention Heads project, [DannyMac180/skills](https://github.com/DannyMac180/skills). The source commit is `d31bdc9679ff2e51677981c2d6781cf53669a4f0`. The MIT License below applies to all six.
 
-- `skills/move-37/` (verbatim)
-- `skills/be-ambitious/` (verbatim)
-- `skills/be-delusional/` (verbatim)
-- `skills/be-superintelligent/` (adapted: added Mode 0 Kairos fast-triage card and `references/kairos-heuristics.md`)
-- `skills/earn-your-tokens/` (adapted: added Mode A Eudaimonia fast governance audit and `references/eudaimonia-*.md`)
-- `skills/unhobble/` (adapted: unified wrapper combining verbatim `harness-audit` and `prompt-audit` procedures, pattern catalogs, and keep lists under `references/`)
+- `skills/move-37/`, `skills/be-ambitious/` and `skills/be-delusional/` revise the wording of the original instructions and examples.
+- `skills/be-superintelligent/` adds the Kairos quick assessment in Mode 0 and `references/kairos-heuristics.md`.
+- `skills/earn-your-tokens/` adds the Eudaimonia governance audit in Mode A and `references/eudaimonia-*.md`.
+- `skills/unhobble/` combines the `harness-audit` and `prompt-audit` skills. The adapted procedures, pattern catalogs and lists of what to keep are in `references/`.
 
 ```text
 MIT License

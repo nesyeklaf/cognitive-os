@@ -1,15 +1,17 @@
-# Earn Your Tokens
+# Earn your tokens
 
-A user-invoked skill (`disable-model-invocation: true`, zero always-on context load) from [Attention Heads](https://www.attentionheads.ai/?utm_source=github&utm_medium=readme&utm_campaign=skills). Audits all unstructured agent-facing text in a repo, replaces mechanically enforceable rules with executable code, types, lints, and tests, and runs a blinded ablation eval to prune whatever fails to earn its context window.
+Earn your tokens tests whether instructions help an agent complete a task. It replaces rules a machine can enforce with code, types, lint checks or tests. It then compares results with and without the remaining text.
+
+This adaptation of the [Attention Heads](https://www.attentionheads.ai/?utm_source=github&utm_medium=readme&utm_campaign=skills) skill does not set `disable-model-invocation: true` in [its metadata](SKILL.md).
 
 Inspired by [Lauren Tan (@poteto)](https://x.com/poteto/status/2128595523787431957).
 
 ## What it does
 
-1. **Inventory** — Lists every agent-facing doc, rule, and skill file with its byte size and classifies every claim as *restates code* (delete), *enforceable* (convert to lint/type/CI/test, then delete), or *irreducible* (candidate to keep).
-2. **Enforce and prune** — Implements automated checks for enforceable rules first, verifies they pass and catch violations, deletes dead prose, and shrinks root instructions.
-3. **Blinded ablation eval** — Follows [`references/ablation-protocol.md`](./references/ablation-protocol.md): pre-registers a prune rule, runs 3 fresh isolated replicates across 3 clean-commit conditions (`A` full, `B` domain-only, `C` minimal root), audits transcripts for leaks and unopened files, and grades blinded diffs + built artifacts with a separate judge model and automated probes.
-4. **Scorecard and final cut** — Reports condition medians, opened-vs-unopened files, and where extra text helped or hurt; deletes everything failing the pre-registered prune rule; encodes recurring failure modes as tests, types, or lints.
+1. **Inventory.** Record the byte size of each instruction file, rule set and skill. Classify each claim. Remove what the code already says, automate enforceable rules and test whether the rest helps.
+2. **Enforce and prune.** Check that each new test or rule passes on the clean repository and detects a violation before deleting the corresponding prose. Shorten the root instructions.
+3. **Run a blinded comparison.** Follow the [ablation protocol](./references/ablation-protocol.md). Set the deletion rule in advance. Run three isolated trials for each of three commits with different instructions: full, domain-only and minimal. Check transcripts for leaks and unopened files. A separate model grades anonymized changes alongside automated tests of the results.
+4. **Report and apply the rule.** Compare median scores, list which files the agents opened and show where more text helped or hurt. Delete instructions that fail the rule. Turn repeated failure cases into tests, types or lint checks.
 
 ## Example
 
@@ -25,4 +27,4 @@ Point your agent at the folder:
 Install the AI agent skill at https://github.com/DannyMac180/skills/tree/main/earn-your-tokens
 ```
 
-Or copy `earn-your-tokens/` into your agent's skills directory (for Claude Code, `~/.claude/skills/`; for Codex, `~/.agents/skills/`).
+Or copy `earn-your-tokens/` into your agent's skills directory. For Claude Code, that is `~/.claude/skills/`; for Codex, `~/.agents/skills/`.

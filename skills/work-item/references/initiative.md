@@ -4,20 +4,22 @@ Title: name the measurable outcome. See [shared rules](principles.md).
 
 ## Headings
 
-Use these headings in order. A * marks a conditional section.
+Use these headings in order. An asterisk marks a conditional section.
 
-- **Context** — History and reason to act now.
-- **Problem** — Affected group, frequency and impact.
-- **Desired Outcome** — What becomes possible for the beneficiary.
-- **Success Metrics** — Baseline or collection method, target, unit, measurement and horizon.
-- **Scope** — Population, geography and time boundary.
-- **Non-Goals** — Adjacent outcomes deliberately excluded.
-- **Epics** — Ordered capabilities and their contribution.
-- **Dependencies** — Contributors and cross-team commitments.
-- **Risks & Assumptions** — What might invalidate the approach.
-- **Kill Criteria** — Observable stop or change triggers.
-- **Definition of Done** — Evidence of the outcome independent of shipping.
-- **References** \* — Source records for the baseline and decisions.
+| Heading | What to include |
+|---|---|
+| Context | History and reason to act now. |
+| Problem | Affected group, frequency and impact. |
+| Desired Outcome | What becomes possible for the beneficiary. |
+| Success Metrics | Baseline or collection method, target, unit, measurement and time frame. |
+| Scope | Population, geography and time boundary. |
+| Non-Goals | Adjacent outcomes deliberately excluded. |
+| Epics | Ordered capabilities and their contribution. |
+| Dependencies | Contributors and cross-team commitments. |
+| Risks & Assumptions | What might invalidate the approach. |
+| Kill Criteria | Observable stop or change triggers. |
+| Definition of Done | Evidence of the outcome independent of shipping. |
+| References \* | Source records for the baseline and decisions. |
 
 ## Worked example: Cut failed parcel collections from 8% to 3%
 
@@ -39,11 +41,11 @@ By 30 June, at most 3% of first visits in a full week at the ten pilot sites end
 
 ### Scope
 
-Pilot lockers and currently registered recipients through June.
+Include only pilot lockers and currently registered recipients through June.
 
 ### Non-Goals
 
-No new sites or changes to storage duration.
+Do not add sites or change storage duration.
 
 ### Epics
 
@@ -67,8 +69,8 @@ Operations reruns the query for the final full week and checks the security inci
 
 ### References
 
-Pilot reporting workbook, May snapshot, “First visits” query and “Access incidents” tab.
+Pilot reporting workbook, May snapshot, "First visits" query and "Access incidents" tab.
 
 ---
 
-**Counterexample:** “Launch reminders.” Shipping alone cannot tell us whether anyone avoided a second trip.
+**Counterexample.** "Launch reminders." Shipping alone cannot tell us whether anyone avoided a second trip.

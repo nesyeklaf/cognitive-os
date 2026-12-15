@@ -1,22 +1,22 @@
-# Kairos — Domain Language, Failure Modes & Heuristics
+# Kairos: domain language, failure modes, and heuristics
 
-## Convergence
-- **Kairos (Greek Philosophy):** Recognizing and seizing the decisive leverage moment rather than marching passively along chronological calendar time (*Chronos*).
-- **Śūnyatā / Empty Cup (Zen):** Emptying inherited mental frames (full-parity rewrites, multi-week sign-off phases) to see from First Principles what actually creates value.
-- **Empirical Ambition (Addy Osmani / Paradigm Shift):** Adding zeros only as fast as automated verification and kill switches can keep slop out.
+## Source traditions
+- **Kairos, from Greek philosophy.** Recognize the decisive moment to act and use it, instead of passively following *Chronos*, plain calendar time.
+- **Śūnyatā or the empty cup, from Zen.** Let go of inherited mental frames such as full-parity rewrites and sign-off phases that last several weeks. Then work out from first principles what creates value.
+- **Empirical ambition (Addy Osmani).** Raise the target only when automated checks detect failures and you can stop the experiment.
 
-## Named Failure Modes (Anti-Patterns)
-- **Steam-Engine Motor Swap:** Trimming an 8-week waterfall plan to 6 weeks instead of collapsing inherited phases to days.
-- **Premature 10x Ceiling:** Stopping at a comfortable `10x` optimization without testing whether a `100x`, `1,000x`, `100,000x`, or `1,000,000x` inversion eliminates the problem class entirely.
-- **Meeting-More-Expensive-Than-Code:** Running multi-week scoring matrices or stakeholder debates when building 3 working throwaway prototypes takes one afternoon.
-- **Feature-Parity Rewrite Trap:** Rebuilding 100% of a legacy system's dead branches and quirks instead of isolating the 20% hot path causing 90% of pain.
-- **Unchecked Magnitude Slop:** Adding zeros (`10x`–`1,000,000x`) without building the shadow-traffic diff, load harness, or canary check first.
-- **Immortal Prototype:** Shipping speculative experiments without a written success threshold and default deletion date.
+## Named failure modes
+- **Steam-Engine Motor Swap.** The team trims an 8-week waterfall plan to 6 weeks instead of collapsing the inherited phases into days.
+- **Premature 10x Ceiling.** The work stops at a comfortable 10x optimization without testing whether a 100x, 1,000x, 100,000x, or 1,000,000x inversion removes the whole class of problem.
+- **Meeting-More-Expensive-Than-Code.** The team spends weeks on scoring matrices or stakeholder debates when building 3 working throwaway prototypes takes one afternoon.
+- **Feature-Parity Rewrite Trap.** The rewrite rebuilds 100% of a legacy system's dead branches and quirks instead of isolating the 20% hot path that causes 90% of the pain.
+- **Unchecked Magnitude Slop.** The team adds zeros, anywhere from 10x to 1,000,000x, without first building the shadow-traffic diff, load test, or canary check.
+- **Immortal Prototype.** The team ships speculative experiments without a written success threshold and a default deletion date.
 
-## The Six Operational Heuristics
-1. **Divide by 30 Diagnostic:** Take the stated timeline, divide by ~30, and ask *"What would have to be true to prove this by that date?"* to expose fake constraints.
-2. **Orders-of-Magnitude Ladder (`10x` → `1,000,000x`):** Push one axis across `10x` (cut ceremony), `100x` (automate end-to-end), `1,000x` (change representation/protocol), and `100,000x–1,000,000x` (dissolve or invert the problem class) until you hit a real law of physics—then pick the highest verifiable rung.
-3. **Build Beats Debate:** Whenever building a working sandbox takes less time than another alignment meeting, skip the meeting and run an empirical user/dogfood funnel.
-4. **First-Principles Scope Cut:** Ask which 20% of paths drive 90% of user pain; delete dead parity before writing line one.
-5. **Verify Before Velocity:** Never cut timelines by cutting proof — replace *slow manual QA* with *automated shadow/dry-run harnesses* built in Step 0.
-6. **Pre-Committed Kill Rule:** Every experiment, prototype, or strangler bet requires a numeric keep/kill threshold and a calendar date when losers get deleted.
+## Six operational heuristics
+1. **Divide by 30 Diagnostic.** Take the stated timeline, divide it by about 30, and ask *"What would have to be true to prove this by that date?"* The answer exposes fake constraints.
+2. **Orders-of-Magnitude Ladder, 10x up to 1,000,000x.** Raise one target until you reach a physical limit. Choose the highest target you can verify. At 10x, remove unnecessary steps. At 100x, automate end to end. At 1,000x, change the representation or protocol. At 100,000x to 1,000,000x, dissolve or invert the class of problem.
+3. **Build Beats Debate.** When building a working sandbox takes less time than another alignment meeting, skip the meeting. Test the alternatives with users or have the team try them.
+4. **First-Principles Scope Cut.** Ask which 20% of paths cause 90% of user pain. Delete parity work for dead paths before writing the first line.
+5. **Verify Before Velocity.** Never shorten a timeline by cutting proof. Replace *slow manual quality assurance (QA)* with *automated shadow-traffic or dry-run checks* built in Step 0.
+6. **Pre-Committed Kill Rule.** Set a numeric threshold for keeping each experiment, prototype or incremental replacement of a legacy system. Pick a date to delete the options that fail.

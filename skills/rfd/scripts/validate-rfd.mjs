@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * Deterministic RFD Frontmatter & Hygiene Validator (pure Node, zero deps, zero subprocesses).
+ * Check RFD metadata and document structure deterministically in Node.js.
+ * The validator needs no external dependencies and starts no subprocesses.
  *
  * Usage: node validate-rfd.mjs <path-to-rfd.md> [...]
  */

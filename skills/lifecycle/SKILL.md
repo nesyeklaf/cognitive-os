@@ -1,7 +1,7 @@
 ---
 name: lifecycle
 description: >-
-  Use when explicitly invoked ($lifecycle) to locate a project artifact,
+  Use only on explicit request with $lifecycle to locate a project artifact,
   assess where a product, change or task stands, challenge timing and name
   the next decision. Read-only except for separately authorized local index
   edits in $lifecycle setup. Not for selecting skills, delivering the work
@@ -16,15 +16,15 @@ to all three.
 
 ## Choose the mode
 
-- **Setup:** only on an explicit `$lifecycle setup` invocation (including
-  equivalent `/lifecycle setup` or `/skill:lifecycle setup` commands).
+- **Setup.** Require an explicit `$lifecycle setup`, `/lifecycle setup`
+  or `/skill:lifecycle setup` command.
   Follow the [artifact guide](references/artifacts.md) to agree on this
   repository's index and preview its entry points. Only a separate, explicit
   instruction to apply that preview permits local index and entry edits.
   Never write externally. Stop after setup.
-- **Lookup or orientation:** read-only. When locating an artifact or
+- **Lookup or orientation.** Read-only. When locating an artifact or
   evidence, use the guide's lookup rules and the project's own index.
-  For “Where does this go?” give the route or unresolved choice and stop.
+  For "Where does this go?" give the route or unresolved choice and stop.
   Otherwise use the relevant sources below. Do not require setup.
 
 ## Orient
@@ -37,9 +37,9 @@ to all three.
    locator. Check what each source covers: revision, environment, audience
    and time. A decision states intent, a test covers particular behavior,
    a deployment places a version, and observation tells you about outcomes.
-   None substitutes for the others. Preserve the details already supplied:
-   a named audience is not proof of need, and a known constraint is not
-   a complete requirement.
+   None substitutes for the others. Keep the details already supplied
+   without overstating what they prove. A named audience is not proof of need, and a
+   known constraint is not a complete requirement.
 3. Use the [decision map](references/map.md) to match the question to a
    decision, not a document name or the highest numbered activity. Distinguish
    supported facts, assumptions, open questions and conflicting accounts.
@@ -51,19 +51,19 @@ to all three.
 
 Ask: **Would settling this uncertainty change what we should do next?**
 
-- **Too early:** name the assumption, the consequence if wrong, and the
+- **Too early.** Name the assumption, the consequence if wrong, and the
   cheapest observation that would distinguish the alternatives. Revisit
   only the affected decision. An experiment can proceed while a larger
   commitment waits.
-- **Too long:** if further planning cannot distinguish the options and
+- **Too long.** If further planning cannot distinguish the options and
   a bounded, reversible trial can, recommend the trial. Say what result
   would change the decision.
-- **On course:** say why the proposed action fits. Do not manufacture a
+- **On course.** Say why the proposed action fits. Do not invent a
   warning, a missing document or an approval. Respect actual project rules.
 
 Prioritize ongoing harm, then uncertainties that could invalidate an
 expensive or irreversible step. Show independent work that can continue
-when relevant. If the answer hinges on information you cannot inspect,
+when relevant. If the answer depends on information you cannot inspect,
 ask one question that separates the next actions. Do not infer intent from
 identifiers or the internal cause from a symptom. When the evidence shows a
 broken rule, name the violation. Treat possible causes as hypotheses and

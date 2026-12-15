@@ -1,13 +1,13 @@
 # Decision dialog
 
-Prepare the choices first. Call `ask_decisions` once, only after the user can see the recommendation and alternatives in chat. The tool handles edits, conditional rows and final confirmation. Use the user's language for the title and labels. Keep them short, single-line and free of secrets (120 characters maximum). Decision ids and labels must each be unique **even across hidden branches**; option ids and labels must be unique within their row. Use lowercase ids starting with a letter, then letters, digits, hyphens or underscores (64 characters maximum; avoid `constructor` and `prototype`).
+Prepare the choices first. Call `ask_decisions` once, only after the user can see the recommendation and alternatives in chat. The tool handles edits, conditional rows and final confirmation. Use the user's language for the title and labels. Keep them short, on one line, free of secrets and at most 120 characters long. Decision IDs and labels must each be unique **even across hidden branches**; option IDs and labels must be unique within their row. Use lowercase IDs that start with a letter, followed by letters, digits, hyphens or underscores. IDs may have at most 64 characters. Avoid `constructor` and `prototype`.
 
 ## Match the chat numbers
 
 Check the active tool's input schema, not its name or installed version. Include one short instruction in the chat message:
 
-- If the schema lists `primary`, pass `"primary": {"decision":"strategy","language":"de"}` at the top level for German, otherwise use `"en"`. Keep strategy required and unconditional. For example: “Wähle 1–4 direkt im Dialog und bestätige mit „Auswahl übernehmen“.” Selecting a row moves ● without confirming. The recommendation stays marked.
-- If the field is absent or the schema is unavailable, omit `primary`. Use the actual strategy label in the instructions, e.g. “Öffne „Edit Vorgehen“, wähle den Vorschlag und bestätige mit „Accept all“.” Do not probe or retry.
+- If the schema lists `primary`, pass `"primary": {"decision":"strategy","language":"de"}` at the top level for German, otherwise use `"en"`. Keep strategy required and unconditional. For example: "Wähle direkt im Dialog Vorschlag 1, 2, 3 oder 4 und bestätige mit „Auswahl übernehmen“." Selecting a row moves ● without confirming. The recommendation stays marked.
+- If the field is absent or the schema is unavailable, omit `primary`. Use the actual strategy label in the instructions, for example "Öffne „Edit Vorgehen“, wähle den Vorschlag und bestätige mit „Accept all“." Do not probe or retry.
 
 ## Build the overview
 
@@ -15,7 +15,7 @@ Use the same short, distinct option names as in chat. Keep skills and explanatio
 
 | Row | Priority | Meaning |
 | --- | ---: | --- |
-| `strategy` | 100 | Map `s1`–`s4` to proposals 1–4 in order. Recommend `s1`. |
+| `strategy` | 100 | Map `s1` through `s4` to proposals 1 through 4 in order. Recommend `s1`. |
 | `delivery` | 90 | Form of the requested artifact, not an extra deliverable. |
 | `persistence` | 80 | Where to deliver the artifact. Use the suggested mode from [Persistence](persistence.md). |
 | `provider` | 110 | Only for `external`. Use the services below, adding a named service if needed. Recommend only a justified default; otherwise leave this required row unanswered. |
@@ -26,12 +26,12 @@ Use the same short, distinct option names as in chat. Keep skills and explanatio
 
 When the destination is open:
 
-- If all four suggestions match (including provider), use the shared pair below. Changing strategy keeps edits to shared rows.
-- If suggestions differ, **replace** that pair with four pairs. For each strategy `sN`, give `p_sN` its own mode recommendation and `"when": {"decision":"strategy","equals":"sN"}`. Gate `provider_sN` with `"when": {"decision":"p_sN","equals":"external"}`. Substitute the actual id, e.g. `p_s2`, and distinguish both labels, e.g. “Persistence · 2” and “Provider · 2”. Switching strategies discards the hidden branch's edits; returning restores its defaults.
+- If all four suggestions match, including the provider, use the shared pair below. Changing strategy keeps edits to shared rows.
+- If suggestions differ, **replace** that pair with four pairs. For each strategy `sN`, give `p_sN` its own mode recommendation and `"when": {"decision":"strategy","equals":"sN"}`. Gate `provider_sN` with `"when": {"decision":"p_sN","equals":"external"}`. Substitute the actual id, such as `p_s2`, and distinguish both labels, for example "Persistence · 2" and "Provider · 2". Switching strategies discards the hidden branch's edits; returning restores its defaults.
 
 ## Read the result
 
-Only `accepted` selects work. Match `answers.strategy` to the original proposal and read the visible option ids, not menu numbers. Combine explicit values with the active destination answers only. For explicit `external`, use `answers.provider` if the provider was open. For example, `s2` with `p_s2: external` and `provider_s2: gitlab` means `external:gitlab`, **draft only**. Never reuse a hidden provider. Reject missing required answers or unexpected ids. For `unsupported`, use [one text reply](../SKILL.md#text-one-reply) with the same proposals. For any other non-acceptance, stop.
+Only `accepted` selects work. Match `answers.strategy` to the original proposal and read the visible option IDs, not menu numbers. Combine explicit values with the active destination answers only. For explicit `external`, use `answers.provider` if the provider was open. For example, `s2` with `p_s2: external` and `provider_s2: gitlab` means `external:gitlab`, **draft only**. Never reuse a hidden provider. Reject missing required answers or unexpected ids. For `unsupported`, use [one text reply](../SKILL.md#text-one-reply) with the same proposals. For any other non-acceptance, stop.
 
 ## Example: compare ways to prepare a migration
 
@@ -44,7 +44,7 @@ All four options suggest a private local artifact. The team uses Jira, but that 
 | Decision | Value |
 | --- | --- |
 | Strategy | Map risks |
-| Skills | `systems` → `resilience` |
+| Skills | `systems`, then `resilience` |
 | Focus | Identify dependencies and decide when to roll back |
 | Deliverable | Plan |
 | Destination | Local (private file) |
@@ -53,13 +53,13 @@ All four options suggest a private local artifact. The team uses Jira, but that 
 
 **Why:** Mapping dependencies takes longer than drafting directly, but shows where a failed migration could interrupt other services.
 
-2. Narrow scope · `convergence` · Local — Pick the smallest first move without mapping every dependency.
-3. Compare alternatives · `divergence` · Local — Explore different migration paths before choosing one.
-4. Draft directly · no skills · Local — Get a first draft quickly without a separate risk review.
+2. Narrow scope · `convergence` · Local. Pick the smallest first move without mapping every dependency.
+3. Compare alternatives · `divergence` · Local. Explore different migration paths before choosing one.
+4. Draft directly · no skills · Local. Get a first draft quickly without a separate risk review.
 
-Select a proposal directly (1–4), then choose **Confirm selection**.
+Select proposal 1, 2, 3 or 4 directly, then choose **Confirm selection**.
 
-**Then open the dialog with:**
+Then open the dialog with these settings:
 
 ```json
 {

@@ -1,42 +1,41 @@
 ---
 name: subtract
 description: >-
-  Cut along natural stack seams, subtract premature abstractions, wrappers,
-  shadow caches, and contract drift, and protect deliberate empty space (Ma).
-  USE WHEN: scaffolding or pruning services, CLIs, interfaces, wrappers, or
-  adapting upstream API contracts/schemas to a minimal native shape. NOT FOR:
-  system feedback loops (systems), mapping an unknown legacy repo before cutting
-  (archaeology), live verification (prove), or governance/doc pruning
-  (earn-your-tokens).
+  Cut along the natural seams of the stack, remove premature abstractions,
+  wrappers, shadow caches, and contract drift, and protect deliberate empty
+  space (Ma). USE WHEN: creating or pruning services, CLIs, interfaces, or
+  wrappers, or adapting upstream API contracts or schemas to a minimal native
+  shape. NOT FOR: system feedback loops (systems), mapping an unknown legacy
+  repository before cutting (archaeology), live verification (prove), or governance
+  or document pruning (earn-your-tokens).
 ---
 
-# Subtract (Wu Wei) — Natural Seams, Subtraction & Beginner's Eyes
+# Subtract (Wu Wei)
 
-Cut along the natural joints of the language, runtime, upstream contract, and
-domain instead of fighting them. Before adding any layer, wrapper, or rewrite,
-ask what can be deleted.
+Work with the language, runtime, upstream contract and domain. Before you add any layer, wrapper, or rewrite, ask what you can delete.
 
-- Heuristics: [references/heuristics.md](references/heuristics.md)
+See [references/heuristics.md](references/heuristics.md) for named failure modes and heuristics.
 
-## Compression Rule
-Practice subtraction in your response (<= 350 words). Never "refine" a bloated
-abstraction hierarchy by adding interfaces; emit the **Subtraction & Grain
-Audit** directly.
+## Compression rule
+
+Keep the response itself short, at most 350 words. Never "refine" a bloated abstraction hierarchy by adding interfaces. Emit the Subtraction & Grain Audit directly.
 
 ## Workflow
-1. **Beginner's Eyes (*Shoshin*):** Ignore sunk cost; question every layer,
-   wrapper, cache, or DSL.
-2. **Grain Friction:** Find where the design fights native idioms or upstream
-   parity.
-3. **Cut to Seam:** Collapse bloated internal wrappers to native primitives and
-   one SSoT; keep external/upstream contracts verbatim except where incompatible.
-4. **Define *Ma*:** Name what NOT to abstract, wrap, or invent.
 
-## Mandatory Output Structure (Subtraction & Grain Audit)
-Emit **only** these four compact sections:
-1. **Verdict (1 line):** Core abstraction/layer fighting the grain to delete.
+1. **Beginner's eyes (*shoshin*).** Ignore sunk cost and question every layer, wrapper, cache, or domain-specific language (DSL).
+2. **Grain friction.** Find where the design works against native idioms or departs from upstream behavior.
+3. **Cut to the seam.** Collapse bloated internal wrappers into native types, tools, and APIs and a single source of truth (SSoT). Keep external and upstream contracts verbatim except where they are incompatible.
+4. **Define *Ma*.** Name what not to abstract, wrap, or invent.
+
+## Required output (Subtraction & Grain Audit)
+
+Emit only these four compact sections:
+
+1. **Verdict (1 line):** the core abstraction or layer that conflicts with native behavior and should be deleted.
 2. **Delete / Keep Table:** `| Component / Layer | Grain Friction | Action (DELETE / COLLAPSE / KEEP) |`
-3. **Direct Natural-Seam Design (max 5 bullets):** Concrete boring design using native primitives and one SSoT.
-4. **Deliberate Non-Goals (*Ma*):** 2–3 things explicitly left unbuilt or unabstracted.
+3. **Direct Natural-Seam Design (max 5 bullets):** a simple design built on native types, tools, and APIs and one SSoT.
+4. **Deliberate Non-Goals (*Ma*):** 2 or 3 things left unbuilt or unabstracted on purpose.
 
-*Exceptions:* When editing files directly, apply subtraction to the files first and end with a short **Cuts & *Ma*** note. When combined with another skill, merge axes without repeating sections.
+## Exceptions
+
+When you edit files directly, make the cuts in the files first and end with a short **Cuts & *Ma*** note. When this skill runs with another skill, combine the checks without repeating sections.
