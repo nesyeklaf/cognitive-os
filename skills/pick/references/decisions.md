@@ -1,10 +1,10 @@
 # Decision dialog
 
-Call `ask_decisions` once. The tool handles edits, conditional rows and final confirmation. Use the user's language for the title and labels. Keep them short, single-line and free of secrets (120 characters maximum). Decision ids and labels must each be unique **even across hidden branches**; option ids and labels must be unique within their row. Use lowercase ids starting with a letter, then letters, digits, hyphens or underscores (64 characters maximum; avoid `constructor` and `prototype`).
+Prepare the choices first. Call `ask_decisions` once, only after the user can see the recommendation and alternatives in chat. The tool handles edits, conditional rows and final confirmation. Use the user's language for the title and labels. Keep them short, single-line and free of secrets (120 characters maximum). Decision ids and labels must each be unique **even across hidden branches**; option ids and labels must be unique within their row. Use lowercase ids starting with a letter, then letters, digits, hyphens or underscores (64 characters maximum; avoid `constructor` and `prototype`).
 
 ## Build the overview
 
-Use the four combinations just proposed, not a fixed skill list. Recommend the best fit by option id; the tool marks recommendations itself. Higher priorities appear first after their parent. Keep the strategy row. Omit other rows that are irrelevant, already settled or have fewer than two valid choices. Retain explicit instructions, paths and targets.
+Use the same short, distinct option names as in chat. Keep skills and explanations in chat only. Set `recommended` by option id to match the displayed suggestion; omit it for unanswered rows. Do not add menu numbers, stars or recommendation suffixes to labels. Higher priorities appear first after their parent. Keep the strategy row. Omit other rows that are irrelevant, already settled or have fewer than two valid choices. Retain explicit instructions, paths and targets.
 
 | Row | Priority | Meaning |
 | --- | ---: | --- |
@@ -28,7 +28,29 @@ Only `accepted` selects work. Match `answers.strategy` to the original proposal 
 
 ## Example: compare ways to prepare a migration
 
-All four options suggest a private local artifact. This example assumes the team uses Jira; adapt the choices and recommendations to the task.
+All four options suggest a private local artifact. The team uses Jira, but that provider stays hidden until the user selects External.
+
+**Show in chat first:**
+
+**1. My recommendation**
+
+| Decision | Value |
+| --- | --- |
+| Strategy | Map risks |
+| Skills | `systems` → `resilience` |
+| Focus | Identify dependencies and decide when to roll back |
+| Deliverable | Plan |
+| Destination | Local (private file) |
+| Depth | Detailed |
+| Stop | Plan only |
+
+**Why:** Mapping dependencies takes longer than drafting directly, but shows where a failed migration could interrupt other services.
+
+2. Narrow scope · `convergence` · Local — Pick the smallest first move without mapping every dependency.
+3. Compare alternatives · `divergence` · Local — Explore different migration paths before choosing one.
+4. Draft directly · no skills · Local — Get a first draft quickly without a separate risk review.
+
+**Then open the dialog with:**
 
 ```json
 {
@@ -37,10 +59,10 @@ All four options suggest a private local artifact. This example assumes the team
     {
       "id": "strategy", "label": "Strategy", "priority": 100, "recommended": "s1",
       "options": [
-        {"id": "s1", "label": "Map risks (systems + resilience)"},
-        {"id": "s2", "label": "Narrow scope (convergence)"},
-        {"id": "s3", "label": "Compare alternatives (divergence)"},
-        {"id": "s4", "label": "Draft directly (no skills)"}
+        {"id": "s1", "label": "Map risks"},
+        {"id": "s2", "label": "Narrow scope"},
+        {"id": "s3", "label": "Compare alternatives"},
+        {"id": "s4", "label": "Draft directly"}
       ]
     },
     {
