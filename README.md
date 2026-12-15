@@ -1,6 +1,6 @@
 # cognitive-os
 
-This repository contains 26 Markdown skills for Pi, Claude Code, Codex, and Antigravity. On neutral prompts, coding models default to overbuilding, speculative wrappers, shotgun debugging, mock-only tests, verbose process docs, cryptic review notes, and cautious patches. Invoking a skill loads one explicit rule set into the context.
+This repository contains 27 Markdown skills for Pi, Claude Code, Codex, and Antigravity. On neutral prompts, coding models default to overbuilding, speculative wrappers, shotgun debugging, mock-only tests, verbose process docs, cryptic review notes, and cautious patches. Invoking a skill loads one explicit rule set into the context.
 
 There is no daemon or automatic router. Copy or symlink the Markdown files into your agent's skill directory and call them by name.
 
@@ -53,7 +53,8 @@ Use skills selectively and skip all of them for a one-line fix. If you are unsur
 
 | Skill | Invoke when | Output |
 |---|---|---|
-| [pick](skills/pick/SKILL.md) | You are unsure which skill or combination fits a task | Inline intent mirror, four distinct combinations (0 to 4 ordered skills each), compiles chosen skills into one unified contract and runs |
+| [pick](skills/pick/SKILL.md) | You are unsure which skill or combination fits a task | Four combinations (0 to 4 skills each), a suggested destination per option, and one unified execution contract |
+| [persistence](skills/persistence/SKILL.md) | You want to choose where an artifact goes, with or without another skill | A delivery mode, never a reasoning step or a slot in Pick |
 | [divergence](skills/divergence/SKILL.md) | The initial framing is too narrow and you want distinct options before locking scope | 3 to 4 orthogonal directions with broken assumptions, sharpest risks, cheapest tests, and a handoff to convergence |
 | [convergence](skills/convergence/SKILL.md) | A prompt is vague or sprawling, or you want the least-work move before building | Competing task readings, reuse or patch check, Floor 0 and Floor 1, and a five-line Minimum Contract |
 | [elephant](skills/elephant/SKILL.md) | Running a task end to end in one session with fresh checks | Plan, Goldfish check, build, verification with optional independent review, and final report |
@@ -95,6 +96,19 @@ $unslop clean up README.md without dropping facts
 
 The five reasoning skills change format by phase. During planning or review, they output a short summary under 350 words. When editing files, they apply their rules directly in the files first and add a brief note. If you combine skills and include `systems`, list it first so the output merges both sets of checks without repeating sections.
 
+### Where artifacts go
+
+[Persistence](skills/persistence/SKILL.md) is an explicitly invoked skill that sets only the output mode. Choose `chat` (inline), `ephemeral` (temporary file), `local` (private, durable file), `repo` (project document) or `external:<provider>` (draft for a service). External writes still require explicit approval.
+
+```text
+$persistence local Create an implementation plan for sign-in.
+$convergence $persistence repo Plan the migration in docs/migration.md.
+$divergence $persistence external:jira Compare rollout strategies.
+$pick $persistence repo Plan the rollout.
+```
+
+The mode stays with the requested artifact through clarifying questions, not future tasks. Each `$pick` option suggests a mode without using a skill slot. An explicit mode applies to all four options. In the last example, `2` accepts option 2 with `repo`; `2 local` changes only its destination.
+
 ## Install
 
 Use the Agent Skills CLI:
@@ -103,7 +117,9 @@ Use the Agent Skills CLI:
 npx skills add nesyeklaf/cognitive-os
 ```
 
-Or clone the repo and symlink each folder into `~/.agents/skills/`, `~/.claude/skills/`, `~/.codex/skills/`, or `~/.gemini/config/skills/`:
+Install `persistence` for direct use. `pick` also works on its own: its bundled [delivery rules](skills/pick/references/persistence.md) mirror the body of `persistence/SKILL.md` so either folder can be installed independently.
+
+Alternatively, clone the repo and symlink each folder into `~/.agents/skills/`, `~/.claude/skills/`, `~/.codex/skills/`, or `~/.gemini/config/skills/`:
 
 ```bash
 git clone https://github.com/nesyeklaf/cognitive-os.git
