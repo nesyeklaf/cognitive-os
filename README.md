@@ -1,12 +1,12 @@
 # cognitive-os
 
-This repository contains 27 Markdown skills for Pi, Claude Code, Codex, and Antigravity. On neutral prompts, coding models default to overbuilding, speculative wrappers, shotgun debugging, mock-only tests, verbose process docs, cryptic review notes, and cautious patches. Invoking a skill loads one explicit rule set into the context.
+This repository contains 28 Markdown skills for Pi, Claude Code, Codex, and Antigravity. On neutral prompts, coding models default to overbuilding, speculative wrappers, shotgun debugging, mock-only tests, verbose process docs, cryptic review notes, and cautious patches. Invoking a skill loads one explicit rule set into the context.
 
 There is no daemon or automatic router. Copy or symlink the Markdown files into your agent's skill directory and call them by name.
 
 ## How to use them together
 
-Use skills selectively and skip all of them for a one-line fix. If you are unsure which combination fits, start with [pick](skills/pick/SKILL.md) to compare four tailored combinations (0 to 4 skills each) and compile multi-skill picks into one conflict-free contract before running.
+Use skills selectively and skip all of them for a one-line fix. If you need to locate the next decision before choosing a task, use [lifecycle](skills/lifecycle/SKILL.md). If you are unsure which combination fits, start with [pick](skills/pick/SKILL.md) to compare four tailored combinations (0 to 4 skills each) and compile multi-skill picks into one conflict-free contract before running.
 
 1. **Map or scope before editing.** Run [archaeology](skills/archaeology/SKILL.md) to map an unfamiliar repo, [ground](skills/ground/SKILL.md) to verify specs or versions against primary sources, [divergence](skills/divergence/SKILL.md) to open orthogonal options when the framing is narrow, and [convergence](skills/convergence/SKILL.md) to cut to a five-line Minimum Contract before editing.
 2. **Apply one or two reasoning skills on hard decisions.** The five core reasoning skills each target one failure mode: system feedback loops ([systems](skills/systems/SKILL.md)), code bloat ([subtract](skills/subtract/SKILL.md)), weak logic ([stress-test](skills/stress-test/SKILL.md)), weak tests ([prove](skills/prove/SKILL.md)), and operational risk ([resilience](skills/resilience/SKILL.md)).
@@ -17,6 +17,7 @@ Use skills selectively and skip all of them for a one-line fix. If you are unsur
 
 | Pair or group | Use the first when | Use the others when |
 |---|---|---|
+| `lifecycle` vs. `pick` vs. `elephant` | Identifying which product or software decision matters next and why | `pick` helps choose how to tackle a task; `elephant` plans and executes authorized work |
 | `archaeology` vs. `unpack` vs. `systems` | Mapping an unfamiliar repo and Chesterton's Fences before editing | `unpack` explains a specific diff, rectifies terms, or calibrates updates; `systems` traces feedback loops and spillover of a proposed change |
 | `divergence` vs. `move-37` | Exploring 3 to 4 orthogonal directions before converging | `move-37` hunts one unconventional breakthrough move past consensus |
 | `be-ambitious` vs. `be-delusional` vs. `be-superintelligent` | Deepening craft and raw primary sources without expanding scope | `be-delusional` pushes one task 10x to 100x with a hard invariant; `be-superintelligent` runs divide-by-30 constraint triage (fast Kairos card or full upgrade + `IMPOSSIBLE.md`) |
@@ -53,6 +54,7 @@ Use skills selectively and skip all of them for a one-line fix. If you are unsur
 
 | Skill | Invoke when | Output |
 |---|---|---|
+| [lifecycle](skills/lifecycle/SKILL.md) | You need to distinguish where the product, a change and the current task stand | Evidence, a challenge to premature action or needless delay when warranted, and the next decision; full 14-stage map on request |
 | [pick](skills/pick/SKILL.md) | You are unsure which skill or combination fits a task | Four combinations (0 to 4 skills each), a suggested destination per option, and one unified execution contract |
 | [persistence](skills/persistence/SKILL.md) | You want to choose where an artifact goes, with or without another skill | A delivery mode, never a reasoning step or a slot in Pick |
 | [divergence](skills/divergence/SKILL.md) | The initial framing is too narrow and you want distinct options before locking scope | 3 to 4 orthogonal directions with broken assumptions, sharpest risks, cheapest tests, and a handoff to convergence |
@@ -83,6 +85,7 @@ Imported or adapted from Dan McAteer's [DannyMac180/skills](https://github.com/D
 Call any skill explicitly by name:
 
 ```text
+$lifecycle The pilot is live but we have no usage data. Should we expand it?
 $pick we need to rebuild webhook retries in our relay because events are getting dropped
 $archaeology map the auth and retry path in this service before we touch it
 $divergence how should we handle async webhook retries without adding another queue?
