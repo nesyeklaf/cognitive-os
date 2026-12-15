@@ -1,10 +1,10 @@
 ---
 name: lifecycle
 description: >-
-  Use when explicitly asked for lifecycle orientation ($lifecycle): where a
-  product, change or task stands, whether the proposed work is premature or
-  overdue, and which decision matters next. Read only. Not for choosing a
-  skill combination (pick), planning or doing authorized work (elephant),
+  Use when explicitly invoked ($lifecycle) to locate a project artifact,
+  assess where a product, change or task stands, challenge timing and name
+  the next decision. Read-only except for separately authorized local index
+  edits in $lifecycle setup. Not for selecting skills, delivering the work
   or certifying readiness.
 ---
 
@@ -13,6 +13,19 @@ description: >-
 Answer the decision behind "Where are we?" A running product can have an
 unproven feature and a nearly finished experiment. Do not assign one phase
 to all three.
+
+## Choose the mode
+
+- **Setup:** only on an explicit `$lifecycle setup` invocation (including
+  equivalent `/lifecycle setup` or `/skill:lifecycle setup` commands).
+  Follow the [artifact guide](references/artifacts.md) to agree on this
+  repository's index and preview its entry points. Only a separate, explicit
+  instruction to apply that preview permits local index and entry edits.
+  Never write externally. Stop after setup.
+- **Lookup or orientation:** read-only. When locating an artifact or
+  evidence, use the guide's lookup rules and the project's own index.
+  For “Where does this go?” give the route or unresolved choice and stop.
+  Otherwise use the relevant sources below. Do not require setup.
 
 ## Orient
 
@@ -67,8 +80,9 @@ from decisions shown to be irrelevant. No completion percentages.
 
 The map's skill names are suggestions, not dependencies. Recommend at most
 one available skill if it helps with the next decision; otherwise describe
-the action in plain language. Never invoke another skill, execute the next
-step, change records, create a tracker or grant permission.
+the action in plain language. In orientation and lookup, never execute the
+next step, change records or create a tracker. In every mode, never invoke
+another skill or grant permission.
 
 **Example.** "The new captions are installed. Can we close the accessibility
 work?" Installation supports **11 · Release & Deployment** for that build.

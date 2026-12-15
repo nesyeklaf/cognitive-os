@@ -5,6 +5,9 @@ Prerequisites are useful inputs to look for, artifacts are possible places
 to find them, and transitions are examples. A warning calls for investigation,
 not an automatic stop. Check local skill availability before suggesting a name.
 
+The Artifacts fields are illustrations. See the [artifact guide](artifacts.md)
+for when to use a record and how to find its home in a project.
+
 ## Frame the opportunity
 
 ### 01 · Ideation

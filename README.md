@@ -17,6 +17,7 @@ Use skills selectively and skip all of them for a one-line fix. If you need to l
 
 | Pair or group | Use the first when | Use the others when |
 |---|---|---|
+| `lifecycle setup` vs. `persistence` | Agreeing where this project maintains each kind of artifact | `persistence` chooses delivery for one output |
 | `lifecycle` vs. `pick` vs. `elephant` | Identifying which product or software decision matters next and why | `pick` helps choose how to tackle a task; `elephant` plans and executes authorized work |
 | `archaeology` vs. `unpack` vs. `systems` | Mapping an unfamiliar repo and Chesterton's Fences before editing | `unpack` explains a specific diff, rectifies terms, or calibrates updates; `systems` traces feedback loops and spillover of a proposed change |
 | `divergence` vs. `move-37` | Exploring 3 to 4 orthogonal directions before converging | `move-37` hunts one unconventional breakthrough move past consensus |
@@ -54,7 +55,7 @@ Use skills selectively and skip all of them for a one-line fix. If you need to l
 
 | Skill | Invoke when | Output |
 |---|---|---|
-| [lifecycle](skills/lifecycle/SKILL.md) | You need to distinguish where the product, a change and the current task stand | Evidence, a challenge to premature action or needless delay when warranted, and the next decision; full 14-stage map on request |
+| [lifecycle](skills/lifecycle/SKILL.md) | You need to distinguish where the product, a change and the current task stand | Evidence, a challenge to premature action or needless delay when warranted, and the next decision; full 14-decision map on request. [Artifact lookup and setup](skills/lifecycle/references/artifacts.md) for a project-owned index |
 | [pick](skills/pick/SKILL.md) | You are unsure which skill or combination fits a task | Four combinations (0 to 4 skills each), a suggested destination per option, and one unified execution contract |
 | [persistence](skills/persistence/SKILL.md) | You want to choose where an artifact goes, with or without another skill | A delivery mode, never a reasoning step or a slot in Pick |
 | [divergence](skills/divergence/SKILL.md) | The initial framing is too narrow and you want distinct options before locking scope | 3 to 4 orthogonal directions with broken assumptions, sharpest risks, cheapest tests, and a handoff to convergence |
@@ -86,6 +87,8 @@ Call any skill explicitly by name:
 
 ```text
 $lifecycle The pilot is live but we have no usage data. Should we expand it?
+$lifecycle setup Propose an artifact index for this repository. We share a decisions repo.
+$lifecycle Where do we keep the product vision and file a new RFD?
 $pick we need to rebuild webhook retries in our relay because events are getting dropped
 $archaeology map the auth and retry path in this service before we touch it
 $divergence how should we handle async webhook retries without adding another queue?
