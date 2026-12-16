@@ -1,6 +1,6 @@
 # Cognitive OS
 
-29 Markdown skills for coding agents. Choose one by name or ask [Pick](skills/pick/SKILL.md) to combine methods. Each folder works on its own. Routine changes can go straight to a check of the result.
+Choose one of 29 standalone skills by name or let [Pick](skills/pick/SKILL.md) combine methods for a task. Each skill includes its own instructions and any supporting files.
 
 ## Try it
 
@@ -42,10 +42,17 @@ Use `$lifecycle` to locate a document and `$lifecycle setup` to preview an [arti
 
 Copy or link the desired folders under `skills/` from the chosen revision into the client’s skill directory, for example `~/.agents/skills/`. Preserve nested references, scripts and license notices. Check for existing skills of the same name first. Reload the catalog or open a fresh session. Pick includes its own [delivery guide](skills/pick/references/persistence.md) and works without a separate installation of Persistence.
 
-For the version published on GitHub, a skills CLI can also install from `nesyeklaf/cognitive-os`. An unpublished branch requires its own checkout.
+You can also install from `nesyeklaf/cognitive-os` with a skills CLI. The [optional selector](experiments/README.md) prints a plan for a small catalog or a numbered menu. It runs only when invoked and never changes the installed catalog.
+
+## What changed
+
+- [Be Superintelligent](skills/be-superintelligent/SKILL.md) compares usable output on the same workload. At 45 orders per shift, an 8× claim requires 360 complete orders per shift. Audit for missing items before counting an order.
+- [Handoff](skills/handoff/SKILL.md) gives the next person a verified project path or shared link. If the location is unknown, it says so and omits the runner’s temporary directory.
+
+See the [checks and limits](evals/README.md#accepted-changes) for both decisions.
 
 ## Maintain the catalog
 
-Read the [architecture and trade-offs](docs/architecture.md), [evaluation instructions](evals/README.md) and [measured results](evals/results.md). The [original review](docs/review.md), [research](docs/evidence.md), [implementation plan](docs/implementation-plan.md) and [29 cases](docs/skill-cases.md) document the starting point and design decisions.
+Run `python -B evals/check.py` and `python -B experiments/test_selector.py` from the repository root with Python 3.10+ and Node.js. See the [architecture](docs/architecture.md), [evaluation guide](evals/README.md) and [29 cases](docs/skill-cases.md). The [original review](docs/review.md), [research](docs/evidence.md) and [implementation plan](docs/implementation-plan.md) record earlier decisions.
 
 The [MIT License](LICENSE) covers the original work. See [third-party notices](THIRD_PARTY_LICENSES.md) for adaptations from [DannyMac180/skills](https://github.com/DannyMac180/skills).

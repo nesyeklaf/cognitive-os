@@ -4,7 +4,7 @@ Snapshot of [c0299b1](https://github.com/nesyeklaf/cognitive-os/tree/c0299b18deb
 
 ## What was measured locally
 
-Used the [Skill Eval Suite](https://github.com/nesyeklaf/agent-workflows/blob/0dba5b7aa1f7ac66225238e844d14c5596e0efc2/evals/skill-eval-suite.md) at the structure level. Waza 0.42.4 and [Reach 0.1.0 at c083894](https://github.com/google/skill-reach/tree/c0838946370100fb3881c271ed79216eeb6e51c2) ran against the checkout. Waza checks can contact external URLs. URL results are point-in-time observations.
+The initial review checked structure. Waza 0.42.4 and [Reach 0.1.0 at c083894](https://github.com/google/skill-reach/tree/c0838946370100fb3881c271ed79216eeb6e51c2) ran against the checkout. Waza checks can contact external URLs. URL results are point-in-time observations.
 
 | Observation | Interpretation |
 |---|---|
