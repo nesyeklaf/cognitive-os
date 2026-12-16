@@ -4,8 +4,6 @@ Choose one of 29 standalone skills by name or let [Pick](skills/pick/SKILL.md) c
 
 ## Try it
 
-For ongoing work, see [how to resume, review and stop at the requested point](docs/delivery.md). The optional PR observer checks GitHub without writing to it.
-
 ```text
 $pick Find out why a green build still leaves the Save button broken.
 $pick interactive We may need a second cache. Let me choose how we investigate.
@@ -36,6 +34,8 @@ In Pi use `/skill:pick`, `/skill:pick interactive` or `/skill:pick everything` f
 
 ## Work within the project
 
+For an existing change, [check what still needs work and choose where to stop](docs/delivery.md). The optional [PR observer](experiments/README.md#watch-one-pull-request) reads checks and approvals without changing the PR. It runs separately from the 29 skills.
+
 Honor permissions, project requirements and the user's scope. Check a typo with a diff. For a shared migration, verify recovery and obtain any required independent approval before changing shared data. A skill cannot grant access or supply a missing review.
 
 Use `$lifecycle` to locate a document and `$lifecycle setup` to preview an [artifact index](skills/lifecycle/references/artifacts.md). Applying the preview needs separate approval. Use `$persistence` with `chat`, `ephemeral`, `local`, `repo` or `external:<provider>` for a requested artifact. An external destination prepares a draft. Sending needs explicit approval. Implementation edits stay in their intended files.
@@ -55,6 +55,14 @@ See the [checks and limits](evals/README.md#accepted-changes) for both decisions
 
 ## Maintain the catalog
 
-Run `python -B evals/check.py` and `python -B experiments/test_selector.py` from the repository root with Python 3.10+ and Node.js. See the [architecture](docs/architecture.md), [evaluation guide](evals/README.md) and [29 cases](docs/skill-cases.md). The [original review](docs/review.md), [research](docs/evidence.md) and [implementation plan](docs/implementation-plan.md) record earlier decisions.
+Run the offline checks from the repository root with Python 3.10+ and Node.js.
+
+```sh
+python -B evals/check.py
+python -B experiments/test_selector.py
+python -B experiments/test_pr_watch.py
+```
+
+See the [architecture](docs/architecture.md), [evaluation guide](evals/README.md) and [29 cases](docs/skill-cases.md). The [original review](docs/review.md), [research](docs/evidence.md) and [implementation plan](docs/implementation-plan.md) record earlier decisions.
 
 The [MIT License](LICENSE) covers the original work. See [third-party notices](THIRD_PARTY_LICENSES.md) for adaptations from [DannyMac180/skills](https://github.com/DannyMac180/skills).

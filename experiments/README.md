@@ -2,14 +2,22 @@
 
 ## Watch one pull request
 
-Run `python experiments/pr_watch.py --repo OWNER/REPO --pr 42 --require unit --require lint` with Python 3.10+ and an authenticated GitHub CLI. Supply exact check names for the project. This reads one snapshot. Add `--polls 10 --interval 30` to sample at most ten times, 30 seconds apart. Each query has a 30-second timeout. The command only reads GitHub and prints JSON lines. Pass `--snapshot PATH` instead of the repository and number to inspect one normalized record offline.
+Use Python 3.10+ and an authenticated GitHub CLI. Replace the repository, PR number and check names with the exact values for your project.
 
-The first sample and each changed snapshot produce an event. Only WAIT keeps polling. A quiet final interval leaves the previous WAIT in force.
+```sh
+python experiments/pr_watch.py --repo OWNER/REPO --pr 42 --require unit --require lint
+```
+
+The command reads GitHub once. Add `--polls 10 --interval 30` to read up to ten times with a 30-second pause between reads. Each query times out after 30 seconds. For an [offline example](../docs/delivery.md#observe-a-pr), replace `--repo OWNER/REPO --pr 42` with `--snapshot PATH` and omit polling options.
+
+The observer prints one JSON line for the first sample and another whenever the evidence changes. Only `WAIT` keeps polling. If nothing changes before polling ends, the last `WAIT` still applies.
 
 | Signal | Meaning |
 | --- | --- |
 | WAIT | Pending, absent or inconclusive evidence. The budget may expire in this state. |
-| UPDATE, REVIEW, FIX | Recheck base drift, review feedback or a failed check respectively. |
+| UPDATE | The branch is behind or has conflicts. |
+| REVIEW | A thread is unresolved or a reviewer requested changes. |
+| FIX | A check or the overall build failed. |
 | READY | Open, current, clean, out of draft, successful rollup and named checks, approved review decision, a current-head approval and no open threads. |
 | MERGED, CLOSED | The PR has already reached that state. |
 | UNKNOWN | Failed read, incomplete page, ambiguous name or malformed evidence. Investigate before continuing. |
