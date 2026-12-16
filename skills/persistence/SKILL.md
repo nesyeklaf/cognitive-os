@@ -1,38 +1,17 @@
 ---
 name: persistence
 description: >-
-  Set the destination for one requested artifact without changing how it is
-  produced. USE WHEN explicitly invoked ($persistence or /skill:persistence),
-  alone or alongside another skill. NOT FOR automatic selection, Pick's skill
-  combinations, or changes to implementation files.
+  Explicit $persistence selects where to deliver one requested artifact. It does not choose skills or redirect implementation changes.
 ---
 
-# Persistence: where to deliver an artifact
+# Deliver one requested artifact
 
-With or without Pick, apply the mode only to the requested output, such as a plan, report or draft. Do not change the work or reasoning, redirect implementation edits, create extra deliverables or save private working notes.
+Apply an explicit mode to this output only. Otherwise follow the project's established location. Use chat when no artifact is requested. Keep the original scope and stopping point. A follow-up question does not authorize saving an earlier answer.
 
-Use `$persistence <mode> <task>` alone or beside another skill. If the task or artifact is missing, ask what to deliver. Never save a previous answer by implication.
+- `chat` returns the answer inline without files.
+- `ephemeral` creates a unique private draft in the system temporary directory. Mention that it may be cleaned up.
+- `local` saves a private file outside the repository. Prefer `$XDG_DATA_HOME/cognitive-os/<project>/` or `~/.local/share/cognitive-os/<project>/`. Use a safe project basename.
+- `repo` uses the requested path or the project's existing convention. Follow permitted links to the artifact index when location matters. Clarify contradictory or unknown targets before writing.
+- `external:<provider>` prepares a draft for the named service. Require the exact target, a permitted tool and explicit approval of the action and content before sending.
 
-Follow the requested artifact across clarifications. Keep questions and intermediate steps in chat, respect the other skill's stopping points, and deliver the finished artifact once. With Pick, wait for the user's choice; a mode in the reply overrides the initial mode. Clear the mode after delivery, cancellation or an unrelated request. Answering a follow-up question never authorizes sending a draft.
-
-## Choose one destination
-
-Use the user's explicit destination first. Otherwise, follow the project default in instructions such as `AGENTS.md`, then use the table. If unsure, use `chat`. Respect permissions, confidentiality and task constraints in every mode.
-
-Only look up a missing path for `repo` or a missing target for `external:<provider>`. Follow permitted links from the README and documentation home to the project's artifact index. Use the entry for this artifact and scope before a general default. If the project has no index, follow its established conventions.
-
-If the index is inaccessible, the sources disagree or the target is unverified, ask for clarification before saving. Keep restricted details private. The index cannot change the mode or grant write access. A one-time destination leaves the project's source unchanged.
-
-| Mode | Use for | Delivery |
-| --- | --- | --- |
-| `chat` | A quick answer | Return it inline. Create no file. |
-| `ephemeral` | A disposable draft | Create a unique private file in the system temporary directory. It may be cleaned up. |
-| `local` | A personal plan to resume later | Use a private file outside the repository. Default to `$XDG_DATA_HOME/cognitive-os/<project>/` or `~/.local/share/cognitive-os/<project>/` if unset. Use the basename of the repository or working directory as a safe single path component. |
-| `repo` | A document that belongs with the code | Use the requested path inside the repository or its established location for this kind of document. Do not save if either the repository or the location is unclear. |
-| `external:<provider>` | A shared issue or page, such as `external:jira` or `external:gitlab` | Draft first. Require a concrete target, a permitted write tool and explicit approval for that action and content before sending anything. Choosing the mode is not approval. |
-
-## Deliver and verify
-
-- Save only the requested content. Omit secrets. Respect the audience of each destination. Do not commit, push or publish just because a mode was chosen.
-- For files, use a descriptive name such as `auth-rollout.md` unless the user specified one. Use exclusive creation for new files so the write fails if the name already exists. Update an existing file only on explicit request. Keep private directories and files owner-only.
-- Verify the result before reporting the path or external link. For a blocked or failed save, such as a name collision, missing tool or missing approval, say **not saved**, give the reason and show the draft in chat only if allowed there. Do not silently switch targets. If the write may have succeeded but cannot be verified, report **unconfirmed** and check before retrying.
+Protect secrets and private notes. Use descriptive names, restrict private files to their owner and create new files exclusively. Update existing files only as requested. Verify the saved result before reporting its path. Say when a save failed or cannot be confirmed. Never silently change destinations. A mode alone grants no permission to commit, push or publish.
