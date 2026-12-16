@@ -1,0 +1,12 @@
+{
+  "state": "OPEN",
+  "head": "current",
+  "base": "main",
+  "draft": false,
+  "merge": "CLEAN",
+  "threads": 0,
+  "checks": {"unit": "SUCCESS"},
+  "rollup": "SUCCESS",
+  "review": "APPROVED",
+  "approval": false
+}
