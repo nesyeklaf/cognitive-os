@@ -14,7 +14,7 @@ Check actual behavior, the intended outcome, reader understanding and operationa
 
 For each disputed rule choose a concrete action. Keep useful judgment. Shorten wording and duplicated steps. Link to authoritative details when rarely needed. Move deterministic obligations into an appropriate check when it catches a real failure. Remove redundant rules only when their useful behavior survives. For straightforward reversible edits, verify directly. Reserve mandatory independent review for consequential decisions or real policy.
 
-Measure what readers actually load. An 80-line entry can cost less than 60 lines plus an obligatory tool call for the other 20. Compare tokens, additional reads, delay, output quality and missed exceptions. Ignore arbitrary file and word limits unless a consumer requires them.
+Keep instructions needed on every run inline by default. Splitting an 80-line entry into 60 plus a mandatory 20 saves no reading and adds a tool call. Move conditional detail when readers can usually skip it. Compare total tokens, reads, delay, output quality and missed exceptions. Ignore arbitrary length limits unless a consumer requires them.
 
 ## When asked to change or evaluate
 

@@ -10,7 +10,7 @@ Use the task after the command or the current unfinished task. If neither exists
 
 ## Select
 
-- **Default** (`$pick`). Choose the strongest useful approach and do the work immediately. Skip skills for an obvious answer. No menu or routine confirmation.
+- **Default** (`$pick`). Choose the strongest useful approach and do the work immediately. Skip skills for an obvious answer. No menu or routine confirmation. For verification, test the user's observable outcome. A plausible mechanism alone cannot establish success.
 - **Interactive** (`$pick interactive`). Show materially different approaches, strongest first. Explain the outcome, ordered skills or none, trade-off and suggested destination of each. Include only settings that affect the decision. Invite a single reply such as `1`, `1 + 3 + 4, detailed` or `everything`. Wait. Use text unless a supported [decision dialog](references/decisions.md) helps. Cancellation ends the request.
 - **Everything** (`$pick everything`). Combine all compatible approaches for this task and proceed. Use the current menu if available. Otherwise identify complementary approaches yourself. Never load the whole catalog by default. With explicit numbers, use exactly those options. A numbered reply after a menu also selects complete options, including skill-free outcomes.
 
@@ -23,4 +23,4 @@ Resolve numbers against the latest applicable menu, ignoring duplicates. Accept 
 3. Respect actual authority, safety and project contracts. Explicit scope, format, depth and destination override soft defaults. Resolve compatible requests yourself. If selected options disagree about planning versus acting or an irreversible decision, clarify that point before the disputed action. Never turn selection into permission to publish, send, commit or deploy.
 4. Deliver one integrated result organized by the user's decision. Use chat for ordinary answers. Keep authorized implementation edits in their target. For a requested artifact or destination override, use [delivery rules](references/persistence.md) once. A choice of method alone creates no extra files.
 
-For a combined assessment, lead with the decisive evidence. If counts and exposure both changed, show the calculation in time order first. Write out before = events / exposure and after = events / exposure, with units. Verify arithmetic and cost with a tool when available. Then give the verdict, what remains unexplained and a test that could change it. Check the answer against each selected outcome.
+For a combined assessment, lead with the decisive evidence. When comparing counts across unequal workloads, show events per unit before and after, in time order. Verify arithmetic and cost with a tool when available. Then give the verdict, what remains unexplained and a test that could change it. Check the answer against each selected outcome.
