@@ -1,4 +1,24 @@
-# Optional catalog and menu experiment
+# Optional tools
+
+## Watch one pull request
+
+Run `python experiments/pr_watch.py --repo OWNER/REPO --pr 42 --require unit --require lint` with Python 3.10+ and an authenticated GitHub CLI. Supply exact check names for the project. This reads one snapshot. Add `--polls 10 --interval 30` to sample at most ten times, 30 seconds apart. Each query has a 30-second timeout. The command only reads GitHub and prints JSON lines. Pass `--snapshot PATH` instead of the repository and number to inspect one normalized record offline.
+
+The first sample and each changed snapshot produce an event. Only WAIT keeps polling. A quiet final interval leaves the previous WAIT in force.
+
+| Signal | Meaning |
+| --- | --- |
+| WAIT | Pending, absent or inconclusive evidence. The budget may expire in this state. |
+| UPDATE, REVIEW, FIX | Recheck base drift, review feedback or a failed check respectively. |
+| READY | Open, current, clean, out of draft, successful rollup and named checks, approved review decision, a current-head approval and no open threads. |
+| MERGED, CLOSED | The PR has already reached that state. |
+| UNKNOWN | Failed read, incomplete page, ambiguous name or malformed evidence. Investigate before continuing. |
+
+Exit 0 means READY or MERGED. Read the signal to distinguish them. Exit 1 covers other known states. Exit 2 covers invalid arguments and unknown evidence. READY grants no authority. Confirm the exact base and head before any action. The observer cannot verify custom policy, reviewer identity requirements, approval of a particular base revision or external evidence. Repositories without recorded approvals may stay in WAIT. The tool rejects pages over 100 items and duplicate check names. Polling can miss transitions between samples.
+
+Run `python -B experiments/test_pr_watch.py` for offline controls.
+
+## Catalog and menu experiment
 
 This Python 3 script prints a JSON plan. It does not start an agent, load a skill, change a setting or authorize a side effect. Call it only after identifying the applicable task or the current three-option menu.
 
