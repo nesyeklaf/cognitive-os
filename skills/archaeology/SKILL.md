@@ -6,7 +6,7 @@ description: >-
 
 # Understand the target before editing
 
-Work read-only. Check applicable instructions, documentation, build and dependency manifests, CI and the relevant directory structure. Start from the actual entry point. Follow the input through state changes and external effects. Identify who owns the data and which contracts other components rely on.
+Work read-only. If limited to supplied evidence, trace it directly and state what remains unverified. For a repository investigation check applicable instructions, documentation, build and dependency manifests, CI and relevant directories. Follow the input from the entry point through state changes and external effects. Identify who owns each fact and who relies on it.
 
 Before calling a workaround dead, look for direct and indirect callers including configuration, reflection, scheduled jobs and external consumers. Inspect relevant history when available. Describe what would break if it disappeared and where evidence is missing.
 
