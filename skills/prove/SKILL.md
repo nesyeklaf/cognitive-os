@@ -10,7 +10,7 @@ State the behavior, observation boundary and important inputs or interleavings. 
 
 Choose the least expensive independent check that can fail for the right reason.
 
-- For pure logic, derive expected results independently. At a cutoff, check just below, exactly at and just above it. Include zero or empty input when valid.
+- For pure logic, derive expected results from the requirement before inspecting the implementation. At a cutoff, decide whether equality qualifies. Check the boundary and its neighbors. The faulty code must fail and the correct code must pass the same expectations.
 - For stateful work, compare operation sequences with a small independent model. Include retries, failure and recovery where relevant.
 - For external contracts, exercise the actual client or binary against a controlled peer over the real protocol. Couple specification checks to observed responses.
 - For documents and decisions, check only enforceable structure mechanically. Have a reader judge meaning.

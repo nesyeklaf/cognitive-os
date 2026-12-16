@@ -10,4 +10,4 @@ Identify the required behavior, callers and reason each layer exists. Check comp
 
 Compare the smallest native implementation with the current one. Look for duplicated contracts, caches, state, naming translations or pass-through wrappers. Prefer one authoritative representation. Keep adapters that protect a real boundary, isolate a dependency or make unsafe states harder to reach. Keeping the current design can be correct.
 
-Show what changes, what stays and why. For a retained adapter, give one input and the exact result the caller must still observe. For authorized edits migrate callers and check representative success and failure cases. Remove superseded code only once its responsibilities are covered.
+Show what changes, what stays and why. Name deliberate exclusions only where they prevent likely rework. For authorized edits migrate callers, preserve externally required behavior and check a representative success and failure. Remove superseded code only once its responsibilities are covered.
