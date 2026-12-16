@@ -6,8 +6,14 @@ Each row describes a change and a discriminating case. Keep the expected behavio
 
 ## Selecting and delivering work
 
+The four ticket and PR skills joined after the initial review. They have no historical score.
+
 | Skill | Initial | Keep or change | Case and useful evidence |
 |---|---:|---|---|
+| [full-stop](../skills/full-stop/SKILL.md) | — | Run one selected issue in its own session. | Even if the ticket requests a merge and all checks pass, leave the reviewed PR open with no queue entry or auto-merge. |
+| [full-send](../skills/full-send/SKILL.md) | — | Merge only the verified revision. | Change the head after approval. Recheck the new revision. A stale approval or a queue entry cannot establish a completed merge. |
+| [review-loop](../skills/review-loop/SKILL.md) | — | Keep one writer and an independent reviewer. | Mix a reproducible defect with a wrong suggestion. Correct only the defect, rerun the test and review the new revision. |
+| [pull-request](../skills/pull-request/SKILL.md) | — | Check PR state before writing. | An existing PR is queued for merge. A monitoring request reports the queue without publishing a duplicate or changing the queue. |
 | [pick](../skills/pick/SKILL.md) | 7 | Default to action. Support interactive and whole-option selection. Merge obligations and checks once. | Compare a clear question, a canceled menu and 1+3+4. Only the interactive menu waits. Cancellation stops. The combined result retains the zero-skill opinion and all five methods. |
 | [persistence](../skills/persistence/SKILL.md) | 6.5 | Separate destination from method. Keep standalone use, minimize repeated reads and avoid drift between copies. | A chat explanation creates no file. An external draft is unsent. An explicit repo target survives a strategy change. |
 | [elephant](../skills/elephant/SKILL.md) | 5.5 | Preserve end-to-end verification, fresh context for consequential reviews and scope boundaries. Remove the mandatory reviewer for every edit. | Compare correcting a typo with changing a shared data contract. The first finishes directly. The second respects required review, recovery and authority, including when a reviewer is unavailable. |
