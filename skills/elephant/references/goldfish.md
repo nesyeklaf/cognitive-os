@@ -1,18 +1,7 @@
-# Goldfish plan check
+# Independent plan check
 
-Work read-only. Use the [challenge rule](../SKILL.md#challenge), exact plan,
-approved examples, target rules and base. Verify the starting state against
-the code, fixtures or documents.
+Work read-only from the exact plan, base, approved examples and project rules. Verify the starting state against available code, fixtures or documents. Ignore the author's preferred verdict.
 
-Walk through the normal case and a relevant boundary, failure or recovery.
-Check whether two readers could reasonably disagree about what to do, what
-they should observe, what to exclude or which steps must come first.
-Do not design the implementation.
+Trace the normal path and the most consequential failure or recovery. Identify any ambiguity that changes scope, authority, expected observations, ordering or rollback. Distinguish an input with a known answer from a risk that needs investigation. Do not prescribe an implementation.
 
-Report the plan version, base and evidence you inspected. Approve or block
-the plan. If a decision is missing, name the smallest one that would resolve
-the ambiguity and explain how the outcomes differ. Distinguish extra inputs
-with known results from technical risks.
-
-If access, permissions, the environment or rollback prerequisites prevent
-verification, report what is missing instead of approving.
+Identify the plan and base, give evidence and approve or block. For a block, name the smallest missing decision, permission or observation and how it affects the result. Missing access does not justify approval.
