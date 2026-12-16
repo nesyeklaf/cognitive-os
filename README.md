@@ -16,6 +16,8 @@ $pick everything Review this design, check the evidence and give me your own ver
 
 Commands here use `$name`. Use your client's invocation syntax. For a known problem, name skills directly. For example, `$ground $stress-test Errors fell from 10 in 200 requests to 8 in 80. Did reliability improve?` should give one assessment. The observed error rate doubled from 5% to 10%. The counts alone cannot identify the cause.
 
+In Pi use `/skill:pick`, `/skill:pick interactive` or `/skill:pick everything` followed by your task. Call `/skill:agile`, `/skill:persistence` and `/skill:rfd` explicitly. Their metadata keeps them out of Pi's automatic selection list. Use a fresh session after changing installed entries. See the [Pi experiment](evals/pi.md) for what this saved and where a direct answer was sufficient.
+
 ## Choose a method
 
 | Question | Where to start |
