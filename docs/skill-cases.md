@@ -2,7 +2,7 @@
 
 Use this with the [implementation plan](implementation-plan.md). The scores preserve the initial reviewer's judgment out of ten at [c0299b1](https://github.com/nesyeklaf/cognitive-os/tree/c0299b18deb7e12743b76fe2ce94a3f266caf2f6). Use them to discuss priorities. No trial produced these scores. The maintainer particularly values the scale exploration in `be-superintelligent`. Protect that ability explicitly.
 
-Each row describes a change and a discriminating case. Keep the expected behavior out of the prompt shown to an evaluated agent. Check the real outcome where possible. Review judgments with a human or independent blind reader. These trials remain to be run.
+Each row describes a change and a discriminating case. Keep the expected behavior out of the prompt shown to an evaluated agent. Check the real outcome where possible. Review judgments with a human or independent blind reader. See [evaluation results](../evals/results.md) for the subset tested so far.
 
 ## Selecting and delivering work
 

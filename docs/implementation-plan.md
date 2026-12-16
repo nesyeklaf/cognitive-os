@@ -2,7 +2,7 @@
 
 Aim for fewer tokens and interruptions per successful task, clearer language, stronger evidence and less work for the reader. Preserve useful ambition, domain knowledge, recovery paths, permissions and the user's intended outcome. A shorter prompt that loses any of these fails.
 
-This is the plan for the changes after [the review](review.md). The [baseline](evidence.md) records the current behavior. The [skill-by-skill checklist](skill-cases.md) supplies the work queue. The proposed commands below describe target behavior until the corresponding skills ship.
+This plan follows [the original review](review.md) and its [baseline](evidence.md). The [skill-by-skill checklist](skill-cases.md) records the intended behavior. For the implemented design and actual coverage see [architecture](architecture.md) and [results](../evals/results.md).
 
 ## Order of work
 

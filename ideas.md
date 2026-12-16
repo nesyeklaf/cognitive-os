@@ -6,7 +6,7 @@ These proposals came from reviewing local workflows and using Move 37 to look fo
 
 ### 1. Prototype
 
-Kairos, mode 0 of `be-superintelligent`, recommends prototypes. The `elephant` skill builds production code and checks it. Neither requires you to discard an experiment.
+`be-superintelligent` proposes experiments and `elephant` delivers verified changes. Test whether a disposable prototype would reduce the cost of a wrong decision.
 
 Give `prototype` 15 to 60 minutes to answer one risky technical question in a separate scratch directory or branch. Never reuse the prototype code in production.
 
@@ -24,9 +24,9 @@ Give a reviewer a 300-line pull request written by an agent. In under 2 minutes,
 
 The `postmortem` skill covers incidents. The prompt audit in `unhobble` checks for stale text. Neither tests a skill in repeated blind trials or adds an automated check for a recurring mistake.
 
-Use `eval-skills` to score repeated runs against reference cases and explicit criteria. Use `correct` to turn a recurring error into a permanent check.
+Start with [the comparison runner](evals/README.md) and `earn-your-tokens`. Consider a separate skill only for a gap neither covers.
 
-The blind evaluation must catch a real defect, such as conflicting templates or a skill that runs too often. It must show that the fix improves the pass rate across 2 to 3 trials.
+Check whether blinded review catches real defects, including conflicting templates and unwanted activation. Repeat on new tasks before drawing general conclusions.
 
 ### 4. Audit performance
 
@@ -63,5 +63,5 @@ Plant 6 shortcuts across 3 pull requests. The skill must catch at least 5 of the
 ## Rejected Move 37 ideas
 
 - `fence-writer` would have authors add an expiry date when they write a comment explaining unusual code. If needed, add a two-line Chesterton's Fence rule to `review` or `elephant` instead.
-- Persona simulation, such as "simulate a hostile stakeholder", repeats what the Elenchus audit in `stress-test` and the `threat-model` skill already do when considering the strongest opposing argument or a hostile actor.
+- Persona simulation overlaps with the strongest objection in `stress-test` and the boundary checks in `threat-model`.
 - `counterfactual` asks the agent to "prove we were wrong 6 months ago". The question is too vague to test in under a day.
