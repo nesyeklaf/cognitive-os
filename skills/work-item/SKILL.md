@@ -1,48 +1,21 @@
 ---
 name: work-item
 description: >-
-  USE WHEN: classifying, splitting, drafting or assessing the readiness of
-  initiatives, epics, stories, bugs or tasks using behaviour examples.
-  NOT FOR: prioritising outcomes, dispatching agents or reviewing code.
+  Draft, split or assess initiatives, epics, stories, bugs and tasks with testable behavior. No tracker changes without explicit authorization.
 ---
 
-# Prepare one issue
+# Prepare a usable issue
 
-Read [principles](references/principles.md), then only the applicable reference.
-Choose by what the reader will need to prove, not the size of the diff.
+Read the request, permitted sources and [shared principles](references/principles.md). Choose by what the reader must establish.
 
-| Question | Reference |
-| --- | --- |
-| Did the measurable outcome change? | [Initiative](references/initiative.md) |
-| Do several behaviours now form a usable journey? | [Epic](references/epic.md) |
-| Can a user achieve a specific result? | [Story](references/story.md) |
-| Can we demonstrate a mismatch with expected behaviour? | [Bug](references/bug.md) |
-| Does a bounded contribution pass a specific check? | [Task](references/task.md) |
+- [Initiative](references/initiative.md) for a measurable change in outcome.
+- [Epic](references/epic.md) for a usable journey across behaviors.
+- [Story](references/story.md) for a result one user can achieve.
+- [Bug](references/bug.md) for a reproducible mismatch.
+- [Task](references/task.md) for a bounded contribution with a clear check.
 
-1. Read the original, its links and the target repository. Check for an
-   existing owner before creating or moving anything. Investigate missing
-   facts and ask about unresolved decisions.
+Use only the relevant example and required tracker fields. Identify the outcome, exclusions, constraints and behavior when goals compete. Check one plausible wrong result against the acceptance examples. Split only where each part has a useful independent outcome.
 
-   When you need a filing location, check the owning project's artifact index
-   through permitted links in its README and documentation home, if used.
-   Find the repository or tracker, project and any required parent for this
-   type of work. Use the most specific applicable entry. If the project
-   has no index, follow its established conventions.
+For executable work, verify prerequisites, setup, reproduction and regression checks from the linked sources in a clean environment when possible. Mark missing evidence. Draft what is known even without tracker access. Distinguish readiness from plan approval.
 
-   If the index is inaccessible, sources disagree or you cannot verify the
-   location, ask the owner before filing or moving an issue. Keep restricted
-   details private. The index grants no permission to create or move issues.
-2. Use the heading list in the reference. Its example illustrates a fictional
-   product, not a second template. State what must stay true and which
-   outcome wins when goals compete. Try a nearby case not in the examples:
-   can a stranger derive the result without asking the author?
-3. For executable work, start from a clean checkout and the linked sources
-   alone. Locate setup, constraints, known failure reproduction and regression
-   checks in the target repository. Verify access to any private prerequisites.
-   Name a plausible wrong result the evidence detects. Block on a missing
-   decision or dependency; link the fix at its source, not a chat workaround.
-
-Return the issue or proposed edit, its type and relationships, and **ready**
-or **blocked** with the specific reason, owner and next check. Read back an
-authorised edit; drafting grants no tracker permissions. Readiness is not
-plan approval.
+Before filing, check actual ownership, permitted artifact index links, target project, existing issues, parent and blockers. Clarify conflicting locations or consequential decisions. Report ready or blocked with the specific reason and next action. Verify any authorized change by reading it back.

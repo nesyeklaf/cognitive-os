@@ -89,8 +89,9 @@ function validateFile(filePath) {
   const { error, fm, body } = parseFrontmatter(abs);
   if (error) return { file: abs, errors: [error], warnings };
 
-  for (const k of ["id", "title", "status", "date_created"]) {
-    if (!fm[k] || String(fm[k]).trim() === "") errors.push(`Missing required field: ${k}`);
+  const present = (key) => typeof fm[key] === "string" && fm[key].trim().length > 0;
+  for (const k of ["id", "title", "status", "date_created", "reversibility"]) {
+    if (!present(k)) errors.push(`Missing required field: ${k}`);
   }
   if (fm.id && !/^RFD-\d{4}$/.test(String(fm.id))) {
     errors.push(`Invalid id "${fm.id}" (expected RFD-NNNN)`);
@@ -98,8 +99,8 @@ function validateFile(filePath) {
   if (fm.status && !VALID_STATUSES.has(String(fm.status))) {
     errors.push(`Invalid status "${fm.status}" (allowed: ${[...VALID_STATUSES].join(", ")})`);
   }
-  for (const arrKey of ["authors", "affects", "tags"]) {
-    if (!Array.isArray(fm[arrKey]) || fm[arrKey].length === 0) {
+  for (const arrKey of ["authors", "affects", "tags", "deciders"]) {
+    if (!Array.isArray(fm[arrKey]) || !fm[arrKey].some(v => typeof v === "string" && v.trim())) {
       errors.push(`Missing non-empty list field: ${arrKey}`);
     }
   }
@@ -108,17 +109,17 @@ function validateFile(filePath) {
   }
 
   const st = String(fm.status || "");
-  if (st === "published" && !fm.date_decided) {
+  if (st === "published" && !present("date_decided")) {
     errors.push("status=published requires date_decided");
   }
   if (st === "implemented") {
-    if (!fm.date_decided) errors.push("status=implemented requires date_decided");
-    if (!fm.date_implemented) errors.push("status=implemented requires date_implemented");
+    if (!present("date_decided")) errors.push("status=implemented requires date_decided");
+    if (!present("date_implemented")) errors.push("status=implemented requires date_implemented");
     if (!Array.isArray(fm.related_prs) || fm.related_prs.length === 0) {
       warnings.push("status=implemented should link at least one implementation PR/MR in related_prs");
     }
   }
-  if (st === "superseded" && !fm.superseded_by) {
+  if (st === "superseded" && !present("superseded_by")) {
     errors.push("status=superseded requires superseded_by");
   }
 
@@ -136,6 +137,10 @@ function validateFile(filePath) {
     }
   }
 
+  if (fm.reversibility === "one-way-door") {
+    if (!/^##\s+5\./m.test(body)) errors.push("Missing design section 5");
+    if (!/^##\s+6\./m.test(body)) errors.push("Missing recovery section 6");
+  }
   if (fm.reversibility === "two-way-door" && (/^##\s+5\./m.test(body) || /^##\s+6\./m.test(body))) {
     warnings.push("Two-way-door RFD keeps optional Sections 5 or 6; verify they are needed");
   }
