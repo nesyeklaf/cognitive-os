@@ -10,7 +10,7 @@ Start the rewritten prompt with the user's extreme target and the quality constr
 
 ## Check leverage first
 
-Who benefits, by how much and compared with what? Inspect available measurements, files and constraints. State the baseline, units, denominator and addressable fraction. For serial work, eliminating a stage taking fraction `f` of time caps total speedup at `1/(1-f)` when the rest is fixed. Saving one second of a 100-second workflow leaves at least 99 seconds. Check whether parallelism or a different boundary changes the bound.
+Who benefits, by how much and compared with what? Inspect available measurements, files and constraints. State the baseline, units, denominator and addressable fraction. For serial work with other stages fixed, subtract the entire stage time from the total and show the remaining time. Eliminating a fraction `f` caps total speedup at `1/(1-f)`. Distinguish throughput from latency. Reject shortcuts that skip required work or weaken guarantees.
 
 Compare user value with build, compute, verification, adoption, maintenance and opportunity costs. If the local metric barely matters, include the bound in the prompt and ask for a second approach that improves the whole workflow.
 
