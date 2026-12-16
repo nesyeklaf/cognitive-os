@@ -50,7 +50,7 @@ List ongoing operating costs. State whether this is a one-way or two-way door an
 
 ## 5. Design boundaries and failure modes (optional)
 
-Delete sections 5 and 6 for a `two-way-door` decision. Include only the design details reviewers need. For a new system, that can mean the full initial design. For an existing system, describe only what changes and what must stay true. Link to the current project documentation.
+Keep sections 5 and 6 for one-way decisions, new services and breaking migrations. Omit them for other reversible decisions. For an existing system, describe only what changes and what must stay true. Link to current project documentation.
 
 ### 5.1 Boundaries and invariants
 
@@ -64,7 +64,7 @@ State who can do what across each trust boundary. Describe how the system handle
 
 ## 6. Migration and rollback constraints (optional)
 
-Delete this section for a `two-way-door` decision. Link to the tracking epic or tickets, such as a GitLab epic or Jira issue, and to the runbooks. Do not copy task lists, dates or runbook steps.
+Use the same inclusion rule as section 5. Link to the tracking epic or tickets and to the runbooks. Do not copy task lists, dates or runbook steps.
 
 - Rollout constraint: feature flag, canary, or expand-contract migration.
 - Abort trigger and revert path: numeric stop condition and how to roll back safely.

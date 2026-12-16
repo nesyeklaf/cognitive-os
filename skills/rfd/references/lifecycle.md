@@ -35,8 +35,8 @@ stateDiagram-v2
 
 A Request for Discussion explains why the team chose an option at the time. Once the team implements it, keep that record intact.
 
-- For a reversible decision, keep sections 1 to 4 and delete sections 5 and 6.
-- For a decision that is hard to reverse, use sections 5 and 6 only for the design boundaries, failure modes and rollback constraints reviewers need. Section 5 can describe the full initial design of a new system. For an existing system, state only what changes and what must stay true.
+- For a reversible decision about an existing service without a breaking migration, keep sections 1 to 4.
+- For one-way decisions, new services and breaking migrations, include sections 5 and 6 for design boundaries, failure modes and rollback constraints. For an existing system, state only what changes and what must stay true.
 - Link to the project's current sources instead of copying them into the RFD. For example, a team might keep the architecture in `<product>/docs/`, OpenAPI or SQL schemas and service internals in `<product>/<component>/`, tasks and dates in the issue tracker, and runbooks in the operations guide.
 
 ## 4. Repository layout options
