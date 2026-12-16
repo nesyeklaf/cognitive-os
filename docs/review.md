@@ -17,7 +17,7 @@ The unit of value is a mistake avoided or a better decision at an acceptable cos
 | Freedom to adapt | A method when order protects correctness, otherwise an outcome and a stop condition | Fixed sequences, quotas and output templates for judgment calls |
 | Continuity | Actual state, failed approaches and the next decisive action | Reopening an entire catalog or reciting a history that cannot change the next step |
 
-For example, to check that a simulated agent uses only its observations, construct two worlds with different hidden states. Hold visible history, internal state and random seed fixed. Compare decisions, then deliberately let one hidden value influence the decision in a disposable copy. The test should catch it. This is the useful combination of `systems`, `stress-test` and `prove`. The user needs the result and its limits, not three reports.
+For example, to check that a simulated agent uses only its observations, construct two worlds with different hidden states. Hold visible history, internal state and random seed fixed. Compare decisions, then deliberately let one hidden value influence the decision in a disposable copy. The test should catch it. This is the useful combination of `systems`, `stress-test` and `prove`. Give the user one result and its limits.
 
 ## Where the system works against itself
 
@@ -38,7 +38,7 @@ Also watch where cost moves. A shorter prompt can increase tool traffic. Fewer u
 
 ## Preserve ambition without inventing evidence
 
-The initial review rated `be-superintelligent` poorly for ceremony. The maintainer reports that it delivered the greatest practical benefit by revealing intermediate stages all the way to a million-fold change. Both judgments can be true. **Keep the search range and improve the questions.** One person's repeated experience is a reason to preserve the capability and test it, not a population-wide effect estimate.
+The initial review rated `be-superintelligent` poorly for ceremony. The maintainer reports that it delivered the greatest practical benefit by revealing intermediate stages all the way to a million-fold change. Both judgments can be true. **Keep the search range and improve the questions.** This experience motivates a test. It cannot establish how often others will benefit.
 
 - **Depth** (`be-ambitious`). Keep the scope. Ask what an expert would inspect, what original material to use, which method fits and how someone else could tell whether it worked.
 - **Extreme target** (`be-delusional`). Preserve deliberately unreasonable targets, including a trillion-fold provocation. Require a meaningful outcome, baseline, invariant, bottleneck, cost and cheapest disconfirming observation. A useful impossibility result can beat a large local speedup.

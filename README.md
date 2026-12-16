@@ -152,6 +152,10 @@ for s in cognitive-os/skills/*; do
 done
 ```
 
+## Improving the skills
+
+The [review](docs/review.md) explains what to preserve and where instructions conflict. The [evidence](docs/evidence.md) separates local checks from published research. For proposed changes, follow the [implementation plan](docs/implementation-plan.md) and [cases for all 29 skills](docs/skill-cases.md).
+
 ## License
 
 The [MIT License](LICENSE) covers the original skills and documentation. Dan McAteer's [MIT License](THIRD_PARTY_LICENSES.md) covers the skills adapted from [DannyMac180/skills](https://github.com/DannyMac180/skills).
