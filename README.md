@@ -4,6 +4,8 @@ Choose one of 29 standalone skills by name or let [Pick](skills/pick/SKILL.md) c
 
 ## Try it
 
+For ongoing work, see [how to resume, review and stop at the requested point](docs/delivery.md). The optional PR observer checks GitHub without writing to it.
+
 ```text
 $pick Find out why a green build still leaves the Save button broken.
 $pick interactive We may need a second cache. Let me choose how we investigate.
