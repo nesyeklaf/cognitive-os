@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: agile
 description: >-
   On explicit $agile requests, advise how much to plan, commit or start before feedback. Explain Scrum, Kanban or Agile practices. Read-only.

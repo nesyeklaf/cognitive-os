@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: rfd
 description: >-
   Use explicit $rfd to draft, update or validate a numbered Request for Discussion. Follow the target project's format and decision lifecycle.

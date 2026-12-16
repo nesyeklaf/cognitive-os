@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: persistence
 description: >-
   Explicit $persistence selects where to deliver one requested artifact. It does not choose skills or redirect implementation changes.
