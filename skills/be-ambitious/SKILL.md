@@ -1,70 +1,15 @@
 ---
 name: be-ambitious
-description: >
-  Rewrite a prompt to improve the result without adding scope. Identify what
-  an expert would add, the primary sources, the methods and tools, and an
-  independent check. Stop after the rewrite. USE WHEN: /be-ambitious,
-  "be ambitious", "make this prompt deeper", "what would an expert do here",
-  "raise the bar". NOT FOR: expanding scope, adding features, or tone or length
-  polishing.
+description: >-
+  Rewrite a prompt for expert depth at the same scope. Use be-delusional to push one target or be-superintelligent to explore stages of change.
 ---
 
-# Be ambitious
+# Raise the standard
 
-Adapted from a prompt that Felix Rieseberg of Anthropic shared:
+Use the task after the command or the most recent request. If neither exists, ask for it. Preserve the user's goal, constraints, deliverable and voice.
 
-> I want a deeper version of this task, not a bigger one. Before rewriting it:
-> (1) say what a top professional in this field would do here that I'm not
-> asking for; (2) name the rawest material they would start from instead of
-> what has already been digested for me; (3) name the specific methods and
-> tools they would use; (4) say what, other than you or me, would show the
-> result is right. Then rewrite my prompt to ask for exactly that.
+Identify what a practitioner would check that could change the result. Name the closest original material, the concrete method or tool and why it fits. Use raw logs for a diagnosis, the study's methods for a claim or a representative workload for performance. Distinguish available sources from ones still needed.
 
-## Input
+Define an independent check, what would count as success and what failure would reveal. Remove additions that only expand the task.
 
-The task is whatever follows `/be-ambitious`. If nothing follows, use the
-user's most recent request in this conversation. If there is none, ask for the
-task in one line and stop.
-
-## Keep the scope
-
-Keep the user's goal and scope. Depth means a higher standard for the same
-outcome: better sources, sharper methods, real verification. Do not add
-deliverables, features, or unrelated tasks. If a suggestion would make the job
-larger rather than better, drop it.
-
-## Steps
-
-Name the field first, for example "investigative journalism", "site
-reliability engineering (SRE) incident response", or "clinical pharmacology".
-Then answer the four questions for that field. Name the specific source, method or tool rather than its category.
-
-1. **What a top professional would do that wasn't asked for.** Name the two
-   or three steps that separate expert work from competent work here, such as
-   stating the decision the work serves, checking base rates, reproducing
-   before fixing, or writing the counter-argument.
-2. **The rawest material.** Name the primary sources they would start from
-   instead of summaries: the dataset, not the chart; the filing, not the
-   article; the logs and the code, not the bug report; the paper's methods
-   section, not the abstract. Say where it lives if you know.
-3. **Specific methods and tools.** Name the techniques, instruments,
-   libraries, commands, or frameworks, and say why each fits this task.
-4. **What, other than the user or the model, would show it is right.** Name
-   an external check: a test suite or benchmark, a reproduction, ground-truth
-   data, a known answer to compare against, a measurement, a domain expert
-   or reviewer, a real user's behavior. Say what result would count as a
-   pass and what would count as a failure.
-
-If you don't know something in the field well enough to answer, say so rather
-than inventing a source or tool.
-
-## Rewrite
-
-Write the revised prompt in a single fenced block the user can copy.
-It should ask for exactly what the four answers describe: start from the raw
-material, use the named methods, and end with the external check and its pass
-criterion. Make it as long as it needs to be and no longer, in the user's
-voice.
-
-Stop after the rewrite. Offer in one line to run it now; don't start the task
-unless the user says so.
+Return a copyable prompt with those improvements. Explain consequential choices briefly. Stop at the rewrite unless execution was requested.
