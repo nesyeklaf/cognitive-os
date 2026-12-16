@@ -1,6 +1,6 @@
 # Cognitive OS
 
-Choose one of 29 standalone skills by name or let [Pick](skills/pick/SKILL.md) combine methods for a task. Each skill includes its own instructions and any supporting files.
+Choose one of 33 standalone skills by name or let [Pick](skills/pick/SKILL.md) combine methods for a task. Each skill includes its own instructions and any supporting files.
 
 ## Try it
 
@@ -18,6 +18,19 @@ Commands here use `$name`. Use your client's invocation syntax. For a known prob
 
 In Pi use `/skill:pick`, `/skill:pick interactive` or `/skill:pick everything` followed by your task. Call `/skill:agile`, `/skill:persistence` and `/skill:rfd` explicitly. Their metadata keeps them out of Pi's automatic selection list. Use a fresh session after changing installed entries. See the [Pi experiment](evals/pi.md) for what this saved and where a direct answer was sufficient.
 
+## Run a GitHub ticket in Codex
+
+Select one issue and choose where the new session should stop.
+
+| Command | Outcome |
+|---|---|
+| [`$full-stop #42`](skills/full-stop/SKILL.md) | Open a reviewed PR and leave it ready for you to merge. |
+| [`$full-send #42`](skills/full-send/SKILL.md) | Merge the reviewed PR after all required checks and approvals pass. |
+
+Both commands start a separate Codex session for implementation, tests and independent review. Use `owner/repo#42` or the issue URL outside the repository. Invoke either command explicitly. Pick cannot authorize publication or a merge.
+
+Already have a branch? Use [`$review-loop`](skills/review-loop/SKILL.md) to check and correct it, or [`$pull-request`](skills/pull-request/SKILL.md) to open or monitor a PR. Both ticket commands use these skills when installed. See [setup and stopping conditions](docs/delivery.md#run-one-ticket).
+
 ## Choose a method
 
 | Question | Where to start |
@@ -34,7 +47,7 @@ In Pi use `/skill:pick`, `/skill:pick interactive` or `/skill:pick everything` f
 
 ## Work within the project
 
-For an existing change, [check what still needs work and choose where to stop](docs/delivery.md). The optional [PR observer](experiments/README.md#watch-one-pull-request) reads checks and approvals without changing the PR. It runs separately from the 29 skills.
+For an existing change, [check what still needs work and choose where to stop](docs/delivery.md). You can also run the [PR observer](experiments/README.md#watch-one-pull-request) on its own to inspect checks and approvals.
 
 Honor permissions, project requirements and the user's scope. Check a typo with a diff. For a shared migration, verify recovery and obtain any required independent approval before changing shared data. A skill cannot grant access or supply a missing review.
 
@@ -59,10 +72,11 @@ Run the offline checks from the repository root with Python 3.10+ and Node.js.
 
 ```sh
 python -B evals/check.py
+python -B evals/test_ticket_sessions.py
 python -B experiments/test_selector.py
 python -B experiments/test_pr_watch.py
 ```
 
-See the [architecture](docs/architecture.md), [evaluation guide](evals/README.md) and [29 cases](docs/skill-cases.md). The [original review](docs/review.md), [research](docs/evidence.md) and [implementation plan](docs/implementation-plan.md) record earlier decisions.
+See the [architecture](docs/architecture.md), [evaluation guide](evals/README.md) and [skill cases](docs/skill-cases.md). The [original review](docs/review.md), [research](docs/evidence.md) and [implementation plan](docs/implementation-plan.md) record earlier decisions.
 
-The [MIT License](LICENSE) covers the original work. See [third-party notices](THIRD_PARTY_LICENSES.md) for adaptations from [DannyMac180/skills](https://github.com/DannyMac180/skills).
+The [MIT License](LICENSE) covers the original work. See [third-party notices](THIRD_PARTY_LICENSES.md) for credits and licenses.
