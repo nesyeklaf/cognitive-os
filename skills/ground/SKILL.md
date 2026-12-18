@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: false
 name: ground
 description: >-
   Verify a technical fact, source, version or assumption before relying on it. Combine with stress-test when the inference is disputed.

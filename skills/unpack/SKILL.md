@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: unpack
 description: >-
   Explain a change, architecture, error or review to a reader without local context. Use unslop for editing prose and handoff for unfinished work.

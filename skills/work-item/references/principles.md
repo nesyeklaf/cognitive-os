@@ -12,50 +12,21 @@ with direction, what can proceed and what removes the block. The repository
 that owns a fix gets the issue; consumers link it and verify integration. Use
 the target repository's tracker rules for type and status.
 
-## Write for a stranger
+## Write for a fresh reader
 
-Write in English. Use the named headings in order; omit conditional sections
-when irrelevant. Give concrete evidence, not empty headings, boilerplate or
-guesses. Where these headings appear, they mean the following:
+Use the [English plan template](Plan-Template.md) unless the user or project specifies another format. Fill in the six sections in order. Remove prompts and unused examples. Keep enough detail for a new reader to act without chat history.
 
-- **Context** explains why now. **Problem** names who is affected, how often
-  and at what cost. **Scope** sets boundaries; **Non-Goals** excludes likely
-  misunderstandings. **Constraints** are limits the solution cannot violate.
-- **Dependencies** name contributors, conditions and blockers. **References**
-  point to reachable decisions, designs, fixtures and entry points with versions.
-- **Risks & Assumptions** separate observations from unverified assumptions.
-  For executable work identify permitted paths, reversibility, stop conditions
-  and decision owner. For data, trust or public contracts include migration,
-  compatibility, rollback limits and the required human decision. Link shared
-  conditions instead of repeating them in descendants.
-- **Definition of Done** names independent evidence and regression checks.
-  Acceptance describes what happens, not who ran a test or marked a
-  checklist item.
+- **Goal** names the beneficiary, current problem and desired effect.
+- **Standing rules** keep scope, exclusions, invariants, restart checks and decision authority separate from progress. Include compatibility, recovery and stop conditions for risky changes.
+- **Acceptance criteria** are checkboxes for observable results. Cover the main case, a plausible wrong result and protected behavior when relevant. Use as many rows as the behavior needs. Include units and exact boundary values where they change the outcome.
+- **Verification** names the entry point, fixture, action, expected observation and an independent check or negative control. Identify missing tests as work to do. Link reachable parent examples by revision rather than copying them.
+- **Current state** records status, verified evidence, its revision or environment and remaining gaps. Start new drafts open with unchecked criteria unless there is actual evidence. Respect native workflow labels and required reviews.
+- **Next step** gives one action or a blocker with its owner and what can proceed. After verified completion state explicitly that nothing remains.
 
-## Behaviour-driven development
+Use plain Markdown by default. Write Gherkin only when requested or required by the project. In that case put scenarios where the project expects them, reference them from the criteria, and account for each example row in the runner. Distinguish parsing from actual execution. Do not duplicate the plan.
 
-Put examples that define behaviour on the issue or its authorised private
-brief. Cover extra inputs with known results, or link existing tests, and
-probe plausible failures against the actual change. Use Gherkin:
-**Given** a concrete state, **When** one action, **Then** an observable result
-with units and boundaries. Use a Scenario Outline for repeated inputs.
-Consider alternatives, invalid input, failure and recovery, permissions, races,
-accessibility and performance where relevant. Include correct results that
-could conceal wrong behaviour, such as a duplicate write.
+## Keep the record trustworthy
 
-Reference existing examples by feature, scenario and revision. Once
-executable, verify the named example is reachable in the product repository
-before replacing the issue copy with that reference. Keep the intent and
-starting point. Tasks reuse parent examples unless they introduce new
-behaviour. Do not create a separate claims document.
+At a handoff, replace the current state and next step. Preserve standing rules. Update checkboxes only against observations. When a named check disappears or a result goes stale, reopen the affected criterion even if the remaining suite passes. Apply authorized changes across all affected criteria and verification steps. Retain decision history where the project requires it.
 
-Parse and expand examples; account for each row in the target runner. Distinguish
-existing checks, checks to write and unverified cases. Name commands or a
-repeatable walkthrough, fixtures, environment, expected observation and a failure
-that would disprove it. Parsing, a green unrelated suite and prose searches
-prove no behaviour.
-
-**Ready for its next step** means a fresh reader can use the permitted sources
-without chat to decompose a parent or reproduce and judge executable work.
-A missing prerequisite, contradictory example or inaccessible source blocks
-that step. State the unresolved question, its owner and what remains possible.
+An inaccessible source, contradictory example or missing prerequisite blocks only the step that needs it. Say what would resolve it. A draft grants no authority to implement, file or publish.

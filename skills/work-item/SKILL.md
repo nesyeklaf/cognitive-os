@@ -1,12 +1,15 @@
 ---
+disable-model-invocation: false
 name: work-item
 description: >-
-  Draft, split or assess initiatives, epics, stories, bugs and tasks with testable behavior. No tracker changes without explicit authorization.
+  Draft, split or assess initiatives, epics, stories, bugs, tasks and persistent implementation plans. No tracker changes without explicit authorization.
 ---
 
-# Prepare a usable issue
+# Prepare a usable issue or plan
 
-Read the request, permitted sources and [shared principles](references/principles.md). Choose by what the reader must establish.
+Read the request, permitted sources, [shared principles](references/principles.md) and [plan template](references/Plan-Template.md). Use its six sections for a new draft. See the [completed example](references/Plan-Example.md) when useful. Follow the user's format and required project or tracker fields. Map the same information into those fields once. Keep an existing issue as the working record.
+
+Choose the lightest useful type. Read only the matching guide. These guides adapt the content within the template.
 
 - [Initiative](references/initiative.md) for a measurable change in outcome.
 - [Epic](references/epic.md) for a usable journey across behaviors.
@@ -14,7 +17,7 @@ Read the request, permitted sources and [shared principles](references/principle
 - [Bug](references/bug.md) for a reproducible mismatch.
 - [Task](references/task.md) for a bounded contribution with a clear check.
 
-Use only the relevant example and required tracker fields. Identify the outcome, exclusions, constraints and behavior when goals compete. Check one plausible wrong result against the acceptance examples. Split only where each part has a useful independent outcome.
+For a general plan, order independently verifiable outcomes under Acceptance criteria. State important dependencies and the first actionable step. For assessment, identify missing evidence or conflicting requirements without rewriting a sound record just to match the layout.
 
 For executable work, verify prerequisites, setup, reproduction and regression checks from the linked sources in a clean environment when possible. Mark missing evidence. Draft what is known even without tracker access. Distinguish readiness from plan approval.
 

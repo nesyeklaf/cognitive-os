@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: be-superintelligent
 description: >-
   Explore step changes from 1× through 1,000,000× and beyond across capability, cost, effectiveness and time. Challenge a roadmap, design an experiment or revisit IMPOSSIBLE.md.
@@ -10,7 +11,7 @@ Start with the user's problem, the current result and who experiences it. Ask wh
 
 ## Trace the stages
 
-Establish 1× with units, workload, constraints and evidence. Explore meaningful intermediate steps, including 10×, 100×, 1,000×, 10,000×, 100,000×, 1,000,000× and further when useful. Keep smaller transitions that unlock a new approach. For a requested ladder, show the stages through the target, marking speculative or infeasible rungs. Do not assign invented gains to mechanisms. Restart the baseline when the unit or problem changes. When comparing throughput, calculate the target in the original unit. Name one specific defect that would make an output unusable and how to detect it. Count only usable outputs on the same workload.
+Establish 1× with units, workload, constraints and evidence. Explore meaningful intermediate steps, including 10×, 100×, 1,000×, 10,000×, 100,000×, 1,000,000× and further when useful. Keep smaller transitions that unlock a new approach. For a requested ladder, show the stages through the target, marking speculative or infeasible rungs. Do not assign invented gains to mechanisms. Restart the baseline when the unit or problem changes.
 
 At each transition explain what becomes possible, which assumption gives way, what limits the next stage and the cheapest test. Compare the dimensions that matter.
 

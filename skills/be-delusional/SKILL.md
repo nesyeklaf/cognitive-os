@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: be-delusional
 description: >-
   Rewrite a prompt around one deliberately extreme, falsifiable target, even 10¹²×. Keep the outcome fixed. Use be-superintelligent for a progression across dimensions.

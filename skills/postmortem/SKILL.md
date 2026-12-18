@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: postmortem
 description: >-
   Learn from a finished incident, failed rollout or workflow. Use resilience for containment and debug for a current defect.

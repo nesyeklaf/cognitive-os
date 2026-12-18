@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: subtract
 description: >-
   Simplify an existing abstraction, interface, dependency or wrapper. Use convergence for task scope and earn-your-tokens for instructions.

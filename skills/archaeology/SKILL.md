@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: archaeology
 description: >-
   Map unfamiliar code before changing or retiring it. Trace ownership, callers and side effects. Use unpack for a single change.

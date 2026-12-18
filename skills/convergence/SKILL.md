@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: convergence
 description: >-
   Narrow an ambiguous or overbuilt request to the smallest sufficient outcome. Use after exploring alternatives or when scope is growing. Use subtract for an existing abstraction.

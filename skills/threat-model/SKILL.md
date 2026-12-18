@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: threat-model
 description: >-
   Review trust boundaries and defensive controls for an authorized design, permission change, integration or data flow. Use review for general correctness.

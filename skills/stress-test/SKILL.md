@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: stress-test
 description: >-
   Challenge a claim, proxy metric or disputed decision. Pair with ground to verify the evidence. Use review for an actual diff.

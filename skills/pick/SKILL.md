@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: pick
 description: >-
   Choose and combine methods for a task. $pick proceeds automatically, $pick interactive offers a choice, $pick everything combines whole approaches. Use for routing, not to generate design alternatives.

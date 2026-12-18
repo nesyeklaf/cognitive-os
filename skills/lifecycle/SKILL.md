@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: lifecycle
 description: >-
   Use explicit $lifecycle to locate an artifact or identify the next product, change or task decision. Read-only except separately authorized local index setup.

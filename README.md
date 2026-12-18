@@ -1,6 +1,6 @@
 # Cognitive OS
 
-Choose one of 29 standalone skills by name or let [Pick](skills/pick/SKILL.md) combine methods for a task. Each skill includes its own instructions and any supporting files.
+Choose one of 34 standalone skills by name or let [Pick](skills/pick/SKILL.md) combine methods for a task. Each skill includes its own instructions and any supporting files.
 
 ## Try it
 
@@ -34,7 +34,7 @@ In Pi use `/skill:pick`, `/skill:pick interactive` or `/skill:pick everything` f
 
 ## Work within the project
 
-For an existing change, [check what still needs work and choose where to stop](docs/delivery.md). The optional [PR observer](experiments/README.md#watch-one-pull-request) reads checks and approvals without changing the PR. It runs separately from the 29 skills.
+For an existing change, [check what still needs work and choose where to stop](docs/delivery.md). The optional [PR observer](experiments/README.md#watch-one-pull-request) reads checks and approvals without changing the PR. It runs separately from the 34 skills.
 
 Honor permissions, project requirements and the user's scope. Check a typo with a diff. For a shared migration, verify recovery and obtain any required independent approval before changing shared data. A skill cannot grant access or supply a missing review.
 
@@ -65,4 +65,4 @@ python -B experiments/test_pr_watch.py
 
 See the [architecture](docs/architecture.md), [evaluation guide](evals/README.md) and [29 cases](docs/skill-cases.md). The [original review](docs/review.md), [research](docs/evidence.md) and [implementation plan](docs/implementation-plan.md) record earlier decisions.
 
-The [MIT License](LICENSE) covers the original work. See [third-party notices](THIRD_PARTY_LICENSES.md) for adaptations from [DannyMac180/skills](https://github.com/DannyMac180/skills).
+The [MIT License](LICENSE) covers the original work. See [third-party notices](THIRD_PARTY_LICENSES.md) for material from [t3dotgg/tstack](https://github.com/t3dotgg/tstack) and [DannyMac180/skills](https://github.com/DannyMac180/skills).

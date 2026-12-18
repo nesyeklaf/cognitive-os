@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: be-ambitious
 description: >-
   Rewrite a prompt for expert depth at the same scope. Use be-delusional to push one target or be-superintelligent to explore stages of change.

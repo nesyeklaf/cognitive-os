@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: systems
 description: >-
   Trace how a change affects boundaries, feedback, incentives and neighboring systems. Use archaeology to map unknown code first.

@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: false
 name: prove
 description: >-
   Design or run checks that expose real behavioral failures. Use debug for a specific unexplained defect and ground for a source lookup.

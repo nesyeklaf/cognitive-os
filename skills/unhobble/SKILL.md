@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: unhobble
 description: >-
   Read-only review of stale, conflicting or overly prescriptive agent prompts, skills and runtime behavior after model or tool changes. For intervention trials use earn-your-tokens.

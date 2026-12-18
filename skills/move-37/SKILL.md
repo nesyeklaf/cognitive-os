@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: move-37
 description: >-
   Find a surprising solution that beats a strong conventional baseline. Use divergence for a broad comparison of directions.

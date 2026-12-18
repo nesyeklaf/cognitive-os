@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: earn-your-tokens
 description: >-
   Decide which agent instructions or workflow checks earn their cost. Audit rules, reduce documentation or design paired trials. For a read-only scan of stale prompts use unhobble.

@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: divergence
 description: >-
   Explore materially different solutions before committing. Use move-37 for a single unconventional alternative or convergence to narrow scope.

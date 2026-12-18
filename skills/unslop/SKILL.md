@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: false
 name: unslop
 description: >-
   Edit English or German prose for clarity and natural voice. Use unpack when the reader first needs a technical explanation.

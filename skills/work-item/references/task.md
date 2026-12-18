@@ -1,88 +1,11 @@
 # Task
 
-Title: start with a verb. See [shared rules](principles.md).
+Use the [plan template](Plan-Template.md) for one bounded contribution. Start the title with a verb. Link the parent outcome, name the starting path and limit the permitted change. Reuse parent criteria unless this task introduces a new boundary.
 
-## Headings
+For example, check expiry at a deadline of 1,000 milliseconds using a controlled clock. Limit edits to the test file and leave product behavior unchanged.
 
-Use these headings in order. An asterisk marks a conditional section.
+- [ ] At 999 milliseconds the code remains valid.
+- [ ] At 1,000 and 1,001 milliseconds the code has expired.
+- [ ] The check catches an exclusive comparison at exactly 1,000 milliseconds.
 
-| Heading | What to include |
-|---|---|
-| Objective | Contribution to the parent. |
-| Context | Reason for a separate check. |
-| Starting Point | Paths, interfaces, fixtures and existing tests. |
-| Scope | Permitted changes. |
-| Non-Goals | What this task does not change. |
-| Expected Behaviour | Reference a parent example or add a new technical boundary. |
-| Constraints | Invariants and environment. |
-| Dependencies \* | Required input. |
-| Verification | Command and discriminating pass and fail conditions. |
-| Risks & Rollback | Failure modes and safe undo. |
-| Escalation | When to stop and who decides. |
-| Definition of Done | Specific independent proof. |
-
-## Worked example: Check expiry at the pickup deadline
-
-### Objective
-
-Prove when the app should offer replacement to the recipient.
-
-### Context
-
-The simulator clock can test the deadline exactly; manual taps cannot.
-
-### Starting Point
-
-Use `tests/pickup/expiry.test.mjs`, its fixed UTC clock and the existing `isExpired(now, deadline)` helper. The current case covers only yesterday.
-
-### Scope
-
-Add cases to that test file only.
-
-### Non-Goals
-
-Do not change the helper or app.
-
-### Expected Behaviour
-
-```gherkin
-Feature: Expiry boundary
-  Scenario Outline: Compare timestamps in milliseconds
-    Given the pickup deadline is 1000
-    When the clock reads <now>
-    Then expired is <expired>
-
-    Examples:
-      | now  | expired |
-      | 999  | false   |
-      | 1000 | true    |
-      | 1001 | true    |
-```
-
-### Constraints
-
-Use Node 22. Do not wait on the wall clock.
-
-### Dependencies
-
-Use the simulator v2 fixed-clock fixture already in the test suite.
-
-### Verification
-
-Run `node --test tests/pickup/expiry.test.mjs`. All rows and the existing case pass. In a disposable copy, replace the inclusive comparison with a strict one; the equality row alone should fail.
-
-### Risks & Rollback
-
-Clock state can leak into neighbouring tests. Restore it after each case and revert the added cases if needed.
-
-### Escalation
-
-If the existing helper disagrees, show the app lead the failing row. Do not silently change the expected result.
-
-### Definition of Done
-
-A second run in a clean checkout reproduces the boundary and negative control. The product diff is empty.
-
----
-
-**Counterexample.** "Improve test coverage." It names neither the boundary nor a failure the test would catch.
+In Verification name the actual runner, fixture and expected result. In a disposable copy replace the inclusive comparison with a strict one. The equality case alone should fail. If product behavior disagrees with the approved rule, record the discrepancy and the decision owner before widening scope.

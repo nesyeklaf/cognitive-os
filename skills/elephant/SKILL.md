@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: elephant
 description: >-
   Carry an authorized change through implementation and verification. Use for delivery, not a standalone review, handoff or plan-only request.
@@ -6,7 +7,9 @@ description: >-
 
 # Deliver a change
 
-Honor the requested outcome, exclusions, project rules and authority. A plan or skill selection grants no new access, publication, merge or deployment rights. Check the starting state and preserve unrelated work. For tracked work, use its existing issue for ownership and decisions. Otherwise keep progress in the conversation.
+Honor the requested outcome, exclusions, project rules and authority. A plan or skill selection grants no new access, publication, merge or deployment rights. Check the starting state and preserve unrelated work. For tracked work, use its existing issue for ownership and decisions. Otherwise keep progress in the conversation unless a persistent plan was requested or required.
+
+When delivering from a plan, check the current files and the existence of named tests before trusting prior results. For a requested persistent plan, use the [plan template](references/Plan-Template.md) and, if useful, its [completed example](references/Plan-Example.md). Respect the project's format and keep one record. On authorized updates preserve standing rules, replace current state and next step, and reopen any criterion that lost its evidence. If everything is still verified, leave the files unchanged.
 
 ## Match effort to consequences
 

@@ -1,6 +1,6 @@
 # Compare a rule with its alternative
 
-Start with the least expensive check that can distinguish the two versions.
+Use the [Skill Eval Suite](https://github.com/nesyeklaf/agent-workflows/blob/0dba5b7aa1f7ac66225238e844d14c5596e0efc2/evals/skill-eval-suite.md) when available. Start with the least expensive check that answers the question.
 
 1. **Define the decision first.** Pick representative tasks, an expected outcome, a nearby wrong answer and a disqualifying failure. Lock the rubric, resource budget, exclusions, retry policy and comparison rule before collecting outputs. A shorter answer cannot compensate for a broken contract.
 2. **Separate questions.** Check structure and loading locally. For discovery, offer the catalog and test intended, neighboring and unrelated prompts without naming the candidate. For usefulness, hold the user prompt constant and control the actual instructions. For execution, check final files in disposable copies with acceptance tests outside agent control. Confirm the test rejects a deliberate fault.

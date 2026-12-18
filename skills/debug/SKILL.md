@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: debug
 description: >-
   Reproduce and isolate a specific failure, fix its cause and verify regression coverage. Use resilience during a live incident and prove for broader test design.

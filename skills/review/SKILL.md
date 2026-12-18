@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: review
 description: >-
   Check a proposed diff, commit range or document independently against requirements. Report concrete defects without editing. Use stress-test for an open claim.
