@@ -1,7 +1,7 @@
 ---
 disable-model-invocation: true
 name: catch-up
-description: Only on an explicit $catch-up command, check whether to resume an old thread or close out its work.
+description: Only on an explicit $catch-up command, decide whether to resume or close one thread's Git work. Not for T3 session overviews.
 ---
 
 # Catch Up
@@ -10,7 +10,9 @@ Get the user back into flow on an old thread with minimal cognitive load, or
 clear it out if the work is no longer needed.
 
 Run only when the user explicitly invokes this skill. A request for a status
-update or a mention of the skill does not count.
+update, "catch me up" or a mention of the skill does not count. For a T3
+session overview, use `session-gardening` if available. Do not change Git
+or GitHub state for an overview.
 
 The `$catch-up` command authorizes closing this thread's own PRs/issues, posting
 the teammate handoff comment, rebasing with `--force-with-lease`, cleaning up

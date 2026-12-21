@@ -1,6 +1,6 @@
 # Cognitive OS
 
-Choose one of 34 standalone skills by name or let [Pick](skills/pick/SKILL.md) combine methods for a task. Each skill includes its own instructions and any supporting files.
+Choose one of 41 standalone skills by name or let [Pick](skills/pick/SKILL.md) combine methods for a task. Each skill includes its own instructions and any supporting files.
 
 ## Try it
 
@@ -22,6 +22,9 @@ In Pi use `/skill:pick`, `/skill:pick interactive` or `/skill:pick everything` f
 
 | Question | Where to start |
 |---|---|
+| Where should we spend our time? | [navigator](skills/navigator/SKILL.md) sets priorities and names what can wait. [simplifier](skills/simplifier/SKILL.md) removes unnecessary work. [builder](skills/builder/SKILL.md) tests competing designs for a core problem. |
+| What could block delivery? | [challenger](skills/challenger/SKILL.md) finds weak assumptions and proposes fixes. [connector](skills/connector/SKILL.md) makes the decision clear to everyone involved. [finisher](skills/finisher/SKILL.md) clears the remaining blocker and verifies the result. |
+| Which threads still need attention? | [session-gardening](skills/session-gardening/SKILL.md) checks T3 Code sessions across projects without changing them unless asked. For one thread’s Git work, invoke [catch-up](skills/catch-up/SKILL.md) explicitly. It can rebase a branch or close issues and pull requests. |
 | What does the system do? | [archaeology](skills/archaeology/SKILL.md) traces unfamiliar code. [systems](skills/systems/SKILL.md) follows consequences across boundaries. [unpack](skills/unpack/SKILL.md) explains the result for a reader. |
 | Which direction should we take? | [divergence](skills/divergence/SKILL.md) compares alternatives. [move-37](skills/move-37/SKILL.md) challenges the best conventional option. [convergence](skills/convergence/SKILL.md) narrows scope. [subtract](skills/subtract/SKILL.md) simplifies an existing design. |
 | How far can we push this? | [be-ambitious](skills/be-ambitious/SKILL.md) improves a prompt at fixed scope. [be-delusional](skills/be-delusional/SKILL.md) pushes one target to an extreme and tests its value. [be-superintelligent](skills/be-superintelligent/SKILL.md) traces intermediate steps through 1,000,000× and beyond across cost, capability, effectiveness and time. |
@@ -34,7 +37,7 @@ In Pi use `/skill:pick`, `/skill:pick interactive` or `/skill:pick everything` f
 
 ## Work within the project
 
-For an existing change, [check what still needs work and choose where to stop](docs/delivery.md). The optional [PR observer](experiments/README.md#watch-one-pull-request) reads checks and approvals without changing the PR. It runs separately from the 34 skills.
+For an existing change, [check what still needs work and choose where to stop](docs/delivery.md). The optional [PR observer](experiments/README.md#watch-one-pull-request) reads checks and approvals without changing the PR. It runs separately from the skills.
 
 Honor permissions, project requirements and the user's scope. Check a typo with a diff. For a shared migration, verify recovery and obtain any required independent approval before changing shared data. A skill cannot grant access or supply a missing review.
 
