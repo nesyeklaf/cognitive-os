@@ -21,11 +21,12 @@ def check_folders():
                 target = (page.parent / link.split("#")[0]).resolve()
                 if not target.is_relative_to(entry.parent) or not target.exists():
                     raise ValueError(f"{page} needs {link} outside its standalone files")
-    delivery = (SKILLS / "persistence/SKILL.md").read_text(encoding="utf-8").split("---", 2)[2]
-    bundled = (SKILLS / "pick/references/persistence.md").read_text(encoding="utf-8")
-    if delivery.strip() != bundled.strip():
-        raise ValueError("Pick and Persistence disagree on delivery")
-    print(f"{len(entries)} standalone entries, matching delivery rules")
+    for consumer, source in (("pick", "persistence"), ("work-item", "unslop")):
+        original = (SKILLS / source / "SKILL.md").read_text(encoding="utf-8").split("---", 2)[2]
+        bundled = SKILLS / consumer / "references" / f"{source}.md"
+        if original.strip() != bundled.read_text(encoding="utf-8").strip():
+            raise ValueError(f"{bundled} differs from {source}/SKILL.md")
+    print(f"{len(entries)} standalone entries, matching bundled instructions")
 
 
 def check_rfd():

@@ -2,7 +2,7 @@
 disable-model-invocation: false
 name: work-item
 description: >-
-  Draft, split or assess initiatives, epics, stories, tasks and bugs using type-specific outcome templates. No tracker changes without explicit authorization.
+  Draft, split or assess initiatives, epics, stories, tasks and bugs. Apply unslop while writing and again to each finished ticket. No tracker changes without explicit authorization.
 ---
 
 # Describe what must be true
@@ -15,10 +15,17 @@ Read the request, permitted sources and [shared rules](references/principles.md)
 - [Task](references/task.md): an independently useful technical capability or research answer.
 - [Bug](references/bug.md): a deviation from defined behavior.
 
-Use the Markdown inside the template, without the fence, type label or planning horizon. Preserve the fields and section order. Follow explicit user formats and mandatory project fields. Replace prompts with facts, not the sample values. Keep the ticket short enough to read without a separate summary.
+## Write each ticket with unslop
+
+Load the `unslop` skill before drafting or rewriting any ticket. For a standalone installation without that skill, read the [bundled unslop instructions](references/unslop.md). Apply the instructions twice per ticket, even in a batch.
+
+1. While writing, use `unslop` to describe what someone does and what happens. Write "The importer accepts both rows" rather than listing response fields. Keep exact names, values and status codes when they define the contract. Leave other identifiers in the spec. Use plain text or quotes for names and labels. Reserve code formatting for syntax the reader needs to copy.
+2. After drafting, apply `unslop` again to the complete title and body. Read them together. Cut repetition, filler and needless formatting. Compare the result with the source for missing conditions, limits, failure cases and changes in certainty. Return only the finished ticket, not the editing notes.
+
+Use the template fields in order without the fence, type label or planning horizon. Follow explicit user formats and mandatory project fields. Replace prompts with facts, not the sample values.
 
 Leave implementation choices to the team. Keep public interfaces, contractual limits and other binding constraints. Include the short verification requested for stories and the reproduction and sanitized evidence requested for bugs. Do not append a technical plan, file list, progress report or companion document by default.
 
-Before returning the draft, ask: would each requirement still hold if the team chose a different valid implementation? Remove any that would not. For a review, flag material gaps without rewriting a sound ticket just to match the layout.
+When choosing requirements, ask: would each requirement still hold if the team chose a different valid implementation? Remove any that would not. For a review, flag material gaps without rewriting a sound ticket just to match the layout.
 
 Draft from available evidence even without tracker access. Before filing, confirm the target, ownership, required fields, permitted links, existing issues, parent and blockers. Reuse existing records. Ask only about consequential gaps. Drafting does not authorize implementation, filing or publication. Read back any authorized tracker change.
