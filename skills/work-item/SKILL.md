@@ -2,23 +2,23 @@
 disable-model-invocation: false
 name: work-item
 description: >-
-  Draft, split or assess initiatives, epics, stories, bugs, tasks and persistent implementation plans. No tracker changes without explicit authorization.
+  Draft, split or assess initiatives, epics, stories, tasks and bugs using type-specific outcome templates. No tracker changes without explicit authorization.
 ---
 
-# Prepare a usable issue or plan
+# Describe what must be true
 
-Read the request, permitted sources, [shared principles](references/principles.md) and [plan template](references/Plan-Template.md). Use its six sections for a new draft. See the [completed example](references/Plan-Example.md) when useful. Follow the user's format and required project or tracker fields. Map the same information into those fields once. Keep an existing issue as the working record.
+Read the request, permitted sources and [shared rules](references/principles.md). Choose the type by the outcome, then read the matching template for each type requested. Use the [selection guide](references/Plan-Template.md) if the type is unclear.
 
-Choose the lightest useful type. Read only the matching guide. These guides adapt the content within the template.
+- [Initiative](references/initiative.md): strategic business outcome.
+- [Epic](references/epic.md): one shippable end-to-end capability.
+- [Story](references/story.md): one slice of user or system behavior. See the [worked example](references/Plan-Example.md).
+- [Task](references/task.md): an independently useful technical capability or research answer.
+- [Bug](references/bug.md): a deviation from defined behavior.
 
-- [Initiative](references/initiative.md) for a measurable change in outcome.
-- [Epic](references/epic.md) for a usable journey across behaviors.
-- [Story](references/story.md) for a result one user can achieve.
-- [Bug](references/bug.md) for a reproducible mismatch.
-- [Task](references/task.md) for a bounded contribution with a clear check.
+Use the Markdown inside the template, without the fence, type label or planning horizon. Preserve the fields and section order. Follow explicit user formats and mandatory project fields. Replace prompts with facts, not the sample values. Keep the ticket short enough to read without a separate summary.
 
-For a general plan, order independently verifiable outcomes under Acceptance criteria. State important dependencies and the first actionable step. For assessment, identify missing evidence or conflicting requirements without rewriting a sound record just to match the layout.
+Leave implementation choices to the team. Keep public interfaces, contractual limits and other binding constraints. Include the short verification requested for stories and the reproduction and sanitized evidence requested for bugs. Do not append a technical plan, file list, progress report or companion document by default.
 
-For executable work, verify prerequisites, setup, reproduction and regression checks from the linked sources in a clean environment when possible. Mark missing evidence. Draft what is known even without tracker access. Distinguish readiness from plan approval.
+Before returning the draft, ask: would each requirement still hold if the team chose a different valid implementation? Remove any that would not. For a review, flag material gaps without rewriting a sound ticket just to match the layout.
 
-Before filing, check actual ownership, permitted artifact index links, target project, existing issues, parent and blockers. Clarify conflicting locations or consequential decisions. Report ready or blocked with the specific reason and next action. Verify any authorized change by reading it back.
+Draft from available evidence even without tracker access. Before filing, confirm the target, ownership, required fields, permitted links, existing issues, parent and blockers. Reuse existing records. Ask only about consequential gaps. Drafting does not authorize implementation, filing or publication. Read back any authorized tracker change.

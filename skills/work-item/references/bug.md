@@ -1,11 +1,21 @@
 # Bug
 
-Use the [plan template](Plan-Template.md). Name the observed mismatch in the title. Record expected behavior and its source in Goal. In Current state separate the actual result, frequency, impact and environment from suspected causes.
+Horizon: Immediate or Triage · Focus: Deviation from defined behavior
 
-For example, a single replacement request shows two notifications. The service records one success. The design calls for one confirmation per successful request.
+```markdown
+# [Short symptom, e.g., "Header injection returns HTTP 422 instead of 200"]
 
-- [ ] One successful request produces exactly one notification after the queue drains.
-- [ ] Two distinct successes produce two confirmations.
-- [ ] A denied request produces none.
+**Severity:** [P0-Blocker / P1-High / P2-Normal] · **Build/Env:** [Commit SHA / Staging or Prod]
 
-In Verification give the shortest reproducible setup and numbered actions, the failing and corrected revisions when known, and the observation that distinguishes valid repetition. Link evidence. Preserve a safe rollback and escalation point for consequential fixes. Do not assume a duplicate listener caused the problem.
+## Expected vs. Actual
+- **Expected:** [Exact defined behavior]
+- **Actual:** [What actually happened]
+
+## Reproduction
+1. [Minimal step 1]
+2. [Minimal step 2]
+3. [Observed result]
+
+## Evidence
+- [Sanitized log snippet, trace ID, or request/response payload]
+```

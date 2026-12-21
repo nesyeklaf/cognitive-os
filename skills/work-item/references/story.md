@@ -1,11 +1,20 @@
 # Story
 
-Use the [plan template](Plan-Template.md) for one user-visible outcome. State who benefits, the starting situation and why it matters in Goal. Put the actor, action and expected effect directly in the checkboxes.
+Horizon: 1–3 days · Focus: Vertical slice of user or system behavior
 
-For example, a recipient wants a replacement code at the locker so they can finish pickup without support.
+```markdown
+# [Action-oriented Title, e.g., "Authenticate HTTPS mail submission via SMTP credentials"]
 
-- [ ] With an expired code for Mia's parcel P, Mia requests a replacement. The app shows a fresh code and the service issues exactly one.
-- [ ] Sam requests a replacement for P. Access is denied and the service issues no code.
-- [ ] A valid code remains visible without triggering a replacement.
+**Epic:** [Link] · **Spec:** [Link to relevant RFD section]
 
-In Verification identify the fixture, accounts, entry point and issuance log. A button or a success screen alone cannot prove correct issuance. Add tasks only for independently useful work.
+## Context
+[1–2 sentences: Who needs this and why. Skip formal "As a..." boilerplate if it adds no clarity.]
+
+## Acceptance criteria
+- [ ] [Happy path: Concrete input -> exact observable output]
+- [ ] [Edge case / Error path: Exact failure condition -> expected status/behavior]
+- [ ] [Security / Constraint: e.g., "No credentials or bodies logged"]
+
+## Verification
+- [1–2 lines: How to prove it works, e.g., "Integration test with 2 accounts + invalid password"]
+```

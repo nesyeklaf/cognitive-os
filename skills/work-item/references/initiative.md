@@ -1,11 +1,23 @@
 # Initiative
 
-Use the [plan template](Plan-Template.md) for a measurable outcome. In Goal give the population, baseline and intended change. In Standing rules set the time window, scope, decision owner and conditions for stopping. Link supporting epics and dependencies where they affect the next decision.
+Horizon: 1–4 quarters · Focus: Strategic business outcome
 
-For example, 80 of 1,000 recipients at ten pilot lockers needed a second trip in May. The initiative aims to reduce failed first visits by June 30.
+```markdown
+# [Initiative Title]
 
-- [ ] At most 3% of first visits fail in the first full week after launch across the same ten sites.
-- [ ] Count one first visit per parcel, including unsuccessful attempts. A week without visits provides no evidence.
-- [ ] Any unauthorized pickup stops the pilot.
+**DRI:** @name · **Target:** Q[X] YYYY
 
-In Verification specify who reruns the baseline query, the denominator and the source of incident evidence. Shipping a reminder alone does not establish an improvement.
+## Why now
+[1–2 sentences: The business problem, customer demand, or risk we are addressing.]
+
+## Success metrics
+- [Measurable outcome, e.g., "Reduce onboarding time from 2 weeks to 1 day"]
+- [Measurable outcome, e.g., "Migrate 100% of Tier-1 customers to HTTPS API"]
+
+## Scope
+- **In:** [Core capabilities / Epics included]
+- **Out:** [Explicitly deferred work to prevent scope creep]
+
+## Key risks & dependencies
+- [External team, vendor, compliance, or architectural bottleneck]
+```

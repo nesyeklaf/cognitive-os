@@ -1,11 +1,23 @@
 # Epic
 
-Use the [plan template](Plan-Template.md) for a complete user journey. In Goal describe the journey from starting condition to useful result. Link the smallest independently useful stories and identify any true blockers. Keep shared rules at the parent.
+Horizon: 2–8 weeks · Focus: One shippable, end-to-end capability
 
-For example, a recipient whose code expired can collect a parcel without calling support.
+```markdown
+# [Epic Title]
 
-- [ ] Mia obtains a replacement for parcel P and opens its assigned compartment 7 exactly once.
-- [ ] Every other compartment stays closed. Neither code can reopen compartment 7.
-- [ ] Recovery preserves the storage deadline and the existing identity checks.
+**DRI:** @name · **Target:** Week [X] / [Date] · **Spec:** [Link to RFD / OpenAPI / Repo]
 
-In Verification replay the full journey against the pilot controller and its event log. Include offline replay and an ordinary unexpired pickup. Record any release approval and rollback limits in Standing rules. A successful API response alone cannot establish collection.
+## Goal
+[1–2 sentences: What works in production when this Epic is closed.]
+
+## Definition of Done
+- [ ] [Core functional milestone, e.g., "Feature live behind flag / deployed to prod"]
+- [ ] [Non-functional requirement, e.g., "Parity verified against legacy system"]
+- [ ] [Observability / Rollback readiness, e.g., "Alerts active, rollback tested"]
+
+## Out of scope
+- [Explicitly excluded items that belong to future Epics]
+
+## Open decisions (Blockers)
+- [ ] [Decision needed + @owner, e.g., "Confirm retry semantics with customer (@name)"]
+```
