@@ -1,11 +1,30 @@
 # Shared work item rules
 
-Reuse the existing issue for the outcome. Follow the tracker's native types and parent relationships. Split by independently useful results, not technical layers. Keep shared completion criteria on the epic. Do not turn implementation steps into tasks or subtasks.
+## Structure
 
-The repository responsible for a fix owns the issue. Consumers can link to it. A parent relationship does not imply execution order. List only confirmed dependencies under Unblocks. In an epic, list decisions that prevent delivery with the responsible person when known.
+- Reuse the existing issue for an outcome; use native tracker types and parent links.
+- Split by independently useful results, never by technical layers or implementation steps.
+- Keep shared completion criteria on the epic.
+- The repository owning the fix owns the issue; consumers link to it.
+- A parent link does not imply execution order. Record confirmed blocking relationships ("blocks", "unblocks") only as native issue links, never as prose or a list of IDs in the description.
+- An initiative can list external risks and dependencies. An epic can list unresolved decisions that block delivery together with the decision owner when known.
 
-Use the directly responsible individual (DRI), targets, links, metrics, severity and evidence only when supported by the sources. In drafts, use TBD for unknown values and None for confirmed empty lists. Never fabricate a link, assign a person or present a proposal as an agreement. Ask before filing if required information is missing.
+## Tracker fields and facts
 
-Describe observable results, including exact units, relevant failures and protected behavior. Story context need not use “As a …” if plain language is clearer. Limit story verification to one or two lines of proof, not a test plan. For bugs, separate expected and observed behavior, give the shortest reproduction and redact sensitive evidence. Do not guess the cause.
+- Put ownership (Assignee / DRI), target dates (Due Date), Priority/Severity, Environment/Build (when available), parent links and issue links in the issue tracker's native fields. Do not repeat them in the ticket description.
+- When drafting without tracker access, list confirmed tracker field values (such as a known Due Date or blocking link) outside the ticket body rather than pasting them into the prose.
+- Use only supported facts, metrics and evidence. Omit unknown or empty sections and placeholders.
+- Never invent links, assign people, set deadlines or present proposals as agreements. Ask before filing if required information is missing.
 
-Start new checkboxes unchecked. Mark results complete only on observed evidence and reopen them if the evidence no longer holds. Respect required approvals and reviews. Report tracker access problems outside the ticket body.
+## Content
+
+- Cover all relevant criteria categories from the template (for example, happy path, edge/error path and security/constraints on stories; functional, non-functional and observability/rollback on epics).
+- Describe observable results: exact units, relevant failures and protected behavior.
+- Stories: start with plain context without a heading. Keep verification to one or two sentences, not a test plan.
+- Bugs: separate expected and actual behavior, give the shortest reproduction, include sanitized evidence and do not guess the cause.
+- Always place **Spec:** last when a relevant specification exists.
+
+## Status
+
+- Record completion in the tracker only on observed evidence. Reopen when the evidence no longer holds.
+- Respect required approvals and reviews. Report tracker access problems outside the ticket body.

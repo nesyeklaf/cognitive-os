@@ -19,9 +19,10 @@ def check_folders():
                 if link.startswith(("https://", "http://", "#")):
                     continue
                 target = (page.parent / link.split("#")[0]).resolve()
-                if not target.is_relative_to(entry.parent) or not target.exists():
+                allowed_sibling = target.is_relative_to(SKILLS) and target.name == "SKILL.md"
+                if (not target.is_relative_to(entry.parent) and not allowed_sibling) or not target.exists():
                     raise ValueError(f"{page} needs {link} outside its standalone files")
-    for consumer, source in (("pick", "persistence"), ("work-item", "unslop")):
+    for consumer, source in (("pick", "persistence"),):
         original = (SKILLS / source / "SKILL.md").read_text(encoding="utf-8").split("---", 2)[2]
         bundled = SKILLS / consumer / "references" / f"{source}.md"
         if original.strip() != bundled.read_text(encoding="utf-8").strip():

@@ -23,7 +23,7 @@ Measure input and output tokens, reference reads, user turns and elapsed time pe
 
 ## Reproduce a screen
 
-Run the following from the repository root with Git, Python 3.10+ and Node.js. The first command checks standalone references, verifies that bundled copies of `persistence` and `unslop` match their sources, and runs five RFD cases. The second requires a model already loaded on a local Chat Completions server at `127.0.0.1:1234`. Substitute its identifier. Use a fresh output directory for each run.
+Run the following from the repository root with Git, Python 3.10+ and Node.js. The first command checks skill references (including sibling `SKILL.md` links), verifies that the bundled `persistence` copy matches its source, and runs five RFD cases. The second requires a model already loaded on a local Chat Completions server at `127.0.0.1:1234`. Substitute its identifier. Use a fresh output directory for each run.
 
 ```sh
 python evals/check.py
