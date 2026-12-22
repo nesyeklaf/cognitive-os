@@ -19,7 +19,10 @@
 ## Content
 
 - Cover all relevant criteria categories from the template (for example, happy path, edge/error path and security/constraints on stories; functional, non-functional and observability/rollback on epics).
+- Trace each requirement to a request, contract, observed behavior or agreed decision. Be ready to explain what goes wrong without it, but keep that explanation out of the ticket unless asked.
+- Use template categories to look for gaps, not to fill space. If no source supports a criterion such as an alert or rollback test, leave it out and mention the gap outside the ticket.
 - Include exact units, relevant failures and behavior the change must preserve.
+- Shortening a ticket must not drop a condition, limit or failure case. Compare it with the previous version.
 - Stories: explain who needs the change and why. Include one or two verification sentences, not a test plan.
 - Bugs: separate expected and actual behavior, give the shortest reproduction, include sanitized evidence and do not guess the cause.
 - When a relevant specification exists, put **Spec:** and its link on the last line, after Verification, Evidence or Done when.
