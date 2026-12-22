@@ -1,12 +1,12 @@
-# Cognitive OS review · 16 December 2026
+# Review of the original 29 skills on 16 December 2026
 
-**Keep the library. Make each instruction earn its cost on a real task.** The most valuable skills change what an agent observes or tests. The weakest rules make the agent perform a ritual even when it cannot change the decision.
+Keep the library. Test whether each instruction justifies its cost on a real task. The most useful skills change what an agent observes or tests. The least useful rules require steps that cannot affect the decision.
 
 This is a review of [c0299b1](https://github.com/nesyeklaf/cognitive-os/tree/c0299b18deb7e12743b76fe2ce94a3f266caf2f6). It separates observations, judgments and the maintainer's decisions. The [research notes](evidence.md) give the measurements and their limits. These documents are for maintainers. Agents do not need to load them to use a skill.
 
 ## What should survive a rewrite
 
-The unit of value is a mistake avoided or a better decision at an acceptable cost. A skill can change the odds that an agent uses an ability it already has. It cannot grant permissions, create isolation, guarantee independence or enforce a rule through prose alone. The client supplies the model, tools, context and execution boundaries.
+Judge a skill by whether it prevents a mistake or improves a decision at an acceptable cost. It can change how likely an agent is to use an ability it already has. Written instructions alone cannot grant permissions, isolate work, guarantee independence or enforce a rule. The client supplies the model, tools, context and execution boundaries.
 
 | What an agent needs | What to keep | What to remove |
 |---|---|---|
@@ -17,7 +17,7 @@ The unit of value is a mistake avoided or a better decision at an acceptable cos
 | Freedom to adapt | A method when order protects correctness, otherwise an outcome and a stop condition | Fixed sequences, quotas and output templates for judgment calls |
 | Continuity | Actual state, failed approaches and the next decisive action | Reopening an entire catalog or reciting a history that cannot change the next step |
 
-For example, to check that a simulated agent uses only its observations, construct two worlds with different hidden states. Hold visible history, internal state and random seed fixed. Compare decisions, then deliberately let one hidden value influence the decision in a disposable copy. The test should catch it. This is the useful combination of `systems`, `stress-test` and `prove`. Give the user one result and its limits.
+For example, to check that a simulated agent uses only its observations, construct two worlds with different hidden states. Hold visible history, internal state and random seed fixed. Compare decisions, then deliberately let one hidden value influence the decision in a disposable copy. The test should catch it. This is the useful combination of systems, stress-test and prove. Give the user one result and its limits.
 
 ## Where the system works against itself
 
@@ -38,12 +38,12 @@ Also watch where cost moves. A shorter prompt can increase tool traffic. Fewer u
 
 ## Preserve ambition without inventing evidence
 
-The initial review rated `be-superintelligent` poorly for ceremony. The maintainer reports that it delivered the greatest practical benefit by revealing intermediate stages all the way to a million-fold change. Both judgments can be true. **Keep the search range and improve the questions.** This experience motivates a test. It cannot establish how often others will benefit.
+The initial reviewer gave be-superintelligent a low score for requiring too many formal steps. The maintainer found it the most useful skill because it exposed intermediate stages up to a million-fold change. Both judgments can be true. Keep that range and improve the questions. This experience justifies a test, but it does not show how often others will benefit.
 
-- **Depth** (`be-ambitious`). Keep the scope. Ask what an expert would inspect, what original material to use, which method fits and how someone else could tell whether it worked.
-- **Extreme target** (`be-delusional`). Preserve deliberately unreasonable targets, including a trillion-fold provocation. Require a meaningful outcome, baseline, invariant, bottleneck, cost and cheapest disconfirming observation. A useful impossibility result can beat a large local speedup.
-- **Evolution** (`be-superintelligent`). Explore how the problem itself changes across orders of magnitude. Replace mandatory division by 30 with dependency analysis. Examine efficiency, effectiveness, scale, quality, human effort, adoption, risk and operating cost where relevant. Include a way to abandon a bad bet.
-- **Reframing** (`move-37`). Preserve the strongest conventional solution. Show where an unusual move wins and how it fails. Allow no novel survivor. A metaphor from game search does not supply an independent value function.
+- For depth, use be-ambitious. Keep the scope. Ask what an expert would inspect, which original material to use, which method fits and how someone else could tell whether it worked.
+- For an extreme target, use be-delusional. Keep deliberately unreasonable challenges, even a trillion-fold improvement. Specify the outcome that matters, the baseline, what must stay true, the bottleneck, the cost and the cheapest observation that could disprove the idea. Showing why a target is impossible can be more useful than a large local speedup.
+- Use be-superintelligent to explore how the problem itself changes across orders of magnitude. Analyze dependencies instead of always dividing by 30. Examine efficiency, effectiveness, scale, quality, human effort, adoption, risk and operating cost where relevant. Include a way to abandon a poor approach.
+- Use move-37 to reframe the problem. Keep the strongest conventional solution. Show where an unusual approach wins and how it fails. Accept that none of the new ideas may work. A metaphor from game search does not supply an independent value function.
 
 If a sequential 90-day project spends 40 days on coding, eliminating coding alone leaves 50 days. The ceiling is 1.8× under those assumptions. Ask which other dependencies can disappear, overlap, be automated or be simplified. If a local stage takes 1% of runtime, even infinite local speedup yields at most 1/0.99 ≈ 1.01× overall. A better question may be whether the user needs that work at all.
 

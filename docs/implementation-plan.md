@@ -1,8 +1,8 @@
-# Implementation plan for all 29 skills
+# Original implementation plan for all 29 skills
 
 Aim for fewer tokens and interruptions per successful task, clearer language, stronger evidence and less work for the reader. Preserve useful ambition, domain knowledge, recovery paths, permissions and the user's intended outcome. A shorter prompt that loses any of these fails.
 
-This plan follows [the original review](review.md) and its [baseline](evidence.md). The [skill-by-skill checklist](skill-cases.md) records the intended behavior. For the implemented design and actual coverage see [architecture](architecture.md) and [results](../evals/results.md).
+This plan covers the 29 skills in [the original review](review.md) and its [baseline](evidence.md) at [c0299b1](https://github.com/nesyeklaf/cognitive-os/tree/c0299b18deb7e12743b76fe2ce94a3f266caf2f6). The [checklist](skill-cases.md) describes the intended behavior of each skill. See the [architecture](architecture.md) for the implemented design and the [results](../evals/results.md) for what the tests covered.
 
 ## Order of work
 
@@ -11,25 +11,25 @@ Work in small, independently reversible commits. Keep each changed entry, affect
 | Order | Change | Ready to move on when |
 |---|---|---|
 | 1 | Freeze the baseline. Select the failure, neutral prompt, nearest neighbor and hard check for each slice before editing. Include the old path and a no-skill or short-instruction control. | The original commit and effective inputs can be reproduced. A maintainer can explain what loss would block the change. |
-| 2 | Change the risky defaults in `elephant`, `convergence`, `earn-your-tokens` and their references. Apply the priority and risk rules below. | A typo proceeds without a reviewer. A genuine decision or irreversible action retains its real gate. A missing reviewer cannot be reported as a pass. |
-| 3 | Change `pick`, its two references, `persistence` and the README together. Separate selection from composition and delivery. | All modes, the combined review case, conflict handling and standalone use work in text. Verify a native dialog only in a host that supports it. |
-| 4 | Align `ground`, `stress-test`, `systems`, `subtract`, `unpack` and `unslop`. Replace specialist labels with plain questions. | Single and combined calls preserve uncertainty, mechanisms and user intent in one answer. A requested long review survives a short default. |
-| 5 | Redesign the ambition family and `move-37`. Update companion READMEs and examples, including the scale reference. | The examples below expose a new approach, a ceiling and the first useful experiment. No fixed divisor, compulsory novelty or unsupported speed promise remains. |
-| 6 | Apply the same editing pass to every remaining skill and its supporting material, including the adapted catalogs in `unhobble`. Use the checklist to revisit earlier slices. | All 29 have a disposition. Common instructions work when installed alone. Optional neighbors, external links, names, licenses and invocation policies have been checked. |
+| 2 | Change the risky defaults in elephant, convergence, earn-your-tokens and their references. Apply the priority and risk rules below. | A typo proceeds without a reviewer. A genuine decision or irreversible action retains its real gate. A missing reviewer cannot be reported as a pass. |
+| 3 | Change pick, its two references, persistence and the README together. Separate selection from composition and delivery. | All modes, the combined review case, conflict handling and standalone use work in text. Verify a native dialog only in a host that supports it. |
+| 4 | Align ground, stress-test, systems, subtract, unpack and unslop. Replace specialist labels with plain questions. | Single and combined calls preserve uncertainty, mechanisms and user intent in one answer. A requested long review survives a short default. |
+| 5 | Redesign the ambition family and move-37. Update companion READMEs and examples, including the scale reference. | The examples below expose a new approach, a ceiling and the first useful experiment. No fixed divisor, compulsory novelty or unsupported speed promise remains. |
+| 6 | Apply the same editing pass to every remaining skill and its supporting material, including the adapted catalogs in unhobble. Use the checklist to revisit earlier slices. | All 29 have a disposition. Common instructions work when installed alone. Optional neighbors, external links, names, licenses and invocation policies have been checked. |
 | 7 | Compare the assembled catalog with the frozen baseline. Recheck near neighbors, high-consequence cases and the common reading paths. Update the public usage guide to reflect observed behavior. | Publish only measured claims with versions, failures and limitations. Keep inconclusive results visible. Roll back regressions independently. |
 
-## Rules for every slice
+## Rules for every change
 
-Within host rules and actual authority, resolve conflicts in this order.
+Stay within the host's rules and your authority. Resolve conflicts in this order:
 
 1. Preserve permissions, safety, privacy and irreversible boundaries. Distinguish proposing an action from performing it.
 2. Honor the requested outcome, scope, audience, destination and stopping point. Keep explicit exclusions.
-3. Apply actual project contracts, acceptance criteria and applicable local procedures. A real conflict with the request calls for the smallest decisive clarification.
+3. Follow project contracts, acceptance criteria and applicable local procedures. If they conflict with the request, ask only what you need to resolve the conflict.
 4. Collect enough independent evidence to support the claim. If a check cannot run, report that gap and its consequences.
 5. Choose methods suited to the risk and available tools. Adapt when new evidence changes the plan.
 6. Apply style and format preferences last unless a parser, consumer or explicit request requires a particular form.
 
-Use **must** for an actual obligation and explain what depends on it. Use a **default** when an alternative can produce the same result. Offer an **option** only when it helps a decision. A machine-readable schema can require a particular field. An ordinary review can lead with the main finding. A table helps when readers need to compare. Avoid pasting these principles into 29 files.
+Reserve "must" for obligations and explain what depends on them. Give a default when alternatives can produce the same result. Offer an option only if it helps someone decide. A machine-readable schema can require a particular field. An ordinary review can lead with the main finding. Use a table when readers need to compare. Do not copy these principles into 29 files.
 
 ### Make effort proportional to consequences
 
@@ -45,13 +45,13 @@ Consider the impact of a wrong result, reversibility, uncertainty, data exposure
 
 A second agent should receive the facts, requirement and candidate without the author's preferred verdict. Recheck the affected result after a relevant change. Replace fixed retry quotas with a stop when no new information or authorized path remains, subject to real host limits. Never convert independent review into self-approval.
 
-### Edit for the full reading path
+### Account for everything the agent reads
 
 For each paragraph ask what the agent would miss, when it needs the information and which observable mistake it prevents. Preserve exceptions, disconfirming evidence, external formats and recovery steps. Remove repetition, slogans, ceremonial headers and arbitrary counts. Rewrite dense passages before splitting them. Preserve section anchors when referenced or update every caller.
 
 Keep a short always-used example or exception inline. Extract a substantial branch only when ordinary tasks can skip it. Compare entry tokens, expected reference reads, additional calls, repeated context, output size and human turns. Test a cold standalone installation as well as a complete checkout. Readability and task success outrank a smaller file. Keep legal attribution and historical provenance outside routine instructions.
 
-Apply `unhobble` to its own rules too. Check dated model assumptions, redundant warnings, hidden prerequisites, forced delegation, fixed word and section counts, unnecessary sequences, compulsory confidence and examples that bias the answer. Preserve ordering that protects a migration, permission boundary or measurable contract. Reject changes justified only by a linter score.
+Apply unhobble to its own rules too. Check dated model assumptions, redundant warnings, hidden prerequisites, forced delegation, fixed word and section counts, unnecessary sequences, compulsory confidence and examples that bias the answer. Preserve ordering that protects a migration, permission boundary or measurable contract. Reject changes justified only by a linter score.
 
 ## Pick should combine outcomes
 
@@ -62,17 +62,17 @@ Apply `unhobble` to its own rules too. Check dated model assumptions, redundant 
 | `$pick everything <task>` | Combine every compatible whole approach for the task. Reuse an existing option set when present. Without a menu, form complementary approaches and proceed. Never load the entire installed catalog just because it exists. |
 | `$pick everything 1+3+4` or `1, 3 und 4` after a menu | Use exactly those complete options. Preserve wording, depth, constraints and any outcome with zero skills. Resolve identifiers against the applicable menu only. |
 
-**Composition procedure.** Identify each option's outcome, unique checks, dependencies, exclusions, destination and stop condition. Merge equivalent obligations once. Keep distinct uses of a repeated skill when they cover different artifacts. Verify facts before challenging conclusions. Order by real dependencies. Resolve competing templates into one deliverable. Prefer an explicit user override to a soft default. Ask only about irreconcilable requirements, unknown option IDs or missing decisive inputs. A canceled selection stops that request.
+Identify each option's outcome, unique checks, dependencies, exclusions, destination and stop condition. Merge equivalent obligations once. Keep distinct uses of a repeated skill when they cover different artifacts. Verify facts before challenging conclusions. Order by real dependencies. Resolve competing templates into one deliverable. Prefer an explicit user override to a soft default. Ask only about irreconcilable requirements, unknown option IDs or missing decisive inputs. A canceled selection stops that request.
 
 Allow any number of relevant skills. Read shared material once. When the task exceeds available context, stage related work and carry forward only evidence, unmet obligations and limits. Never silently drop a selected outcome or treat a staged check as completed. If the necessary capability is missing, complete the feasible parts and identify what remains. A skill name, a selection or an external destination is never approval to send or publish.
 
 Keep ordinary text selection self-contained. Load dialog details only when needed. A single-choice host must still support combinations in text. Keep the destination rules for explicit artifacts and preserve the existing default to chat for ordinary answers. Remove the mandatory full persistence read for a plain question. Check that the standalone and bundled destination rules agree where both apply.
 
-**Acceptance example.** Option 1 combines systems, stress-test and earn-your-tokens. Option 3 combines ground, stress-test and prove. Option 4 supplies an independent opinion without a skill. Selecting 1+3+4 yields five distinct methods, one supported opinion and one answer. Do not add option 2. Selecting both a plan-only request and actual execution without a clear override must protect the stopping point and clarify the conflict before edits.
+In this acceptance example, option 1 combines systems, stress-test and earn-your-tokens. Option 3 combines ground, stress-test and prove. Option 4 supplies an independent opinion without a skill. Selecting 1+3+4 yields five distinct methods, one supported opinion and one answer. Do not add option 2. Selecting both a plan-only request and actual execution without a clear override must protect the stopping point and clarify the conflict before edits.
 
 ## Raise ambition without faking a result
 
-Keep three distinct decisions. `be-ambitious` raises the standard at fixed scope. `be-delusional` pushes a chosen target far enough to force a different search. `be-superintelligent` traces how both the problem and the solution could evolve. Preserve prompt-only modes. A stretch target never authorizes extra work.
+Keep the three decisions separate. Use be-ambitious to raise the standard without changing scope. Use be-delusional to push a chosen target far enough to force a different search. Use be-superintelligent to trace how both the problem and the solution could evolve. Preserve prompt-only modes. A stretch target never authorizes extra work.
 
 ### Test whether an extreme target matters
 
@@ -97,7 +97,7 @@ For each meaningful transition, name the new capability, mechanism, limiting res
 
 For example, consider processing a million unchanged records. Faster loops, batching, parallel workers, incremental updates, checking a trusted change index and avoiding the scan altogether are different stages. Measure full runs and changed records separately. A fast no-change case cannot stand in for a full rebuild. An invalid index must trigger a safe recovery. No stage earns a multiplier without data.
 
-**When progress stalls**, distinguish a false premise, missing decision, wrong metric, bad baseline, poor method, unsuitable tool, broken dependency, absent access, data quality, missing check, infrastructure failure, coordination delay, physical or algorithmic bound, uneconomic return and model limitation. Allow multiple causes and unknowns. Name the observation that separates them, what to try next, what to stop and what would justify a retry. Preserve useful failure history without forcing a new file or recording sensitive prompts.
+When progress stalls, distinguish a false premise, missing decision, wrong metric, bad baseline, poor method, unsuitable tool, broken dependency, absent access, data quality, missing check, infrastructure failure, coordination delay, physical or algorithmic bound, uneconomic return and model limitation. Allow multiple causes and unknowns. Name the observation that separates them, what to try next, what to stop and what would justify a retry. Preserve useful failure history without forcing a new file or recording sensitive prompts.
 
 ## Evaluation and learning
 
@@ -108,12 +108,12 @@ Use the [evaluation guide](../evals/README.md) to choose tasks and checks for ea
 3. **L2, usefulness.** Compare fresh sessions on identical neutral prompts. Hold input, tools, budget and settings constant. Vary order. Check actual context for leakage. Blind the grading, require evidence, count ties and invalidate broken runs separately. Compare the old skill, candidate and no-skill control where useful. Exclude an unchanged common dependency from any claim about the candidate's effect.
 4. **L3, execution.** For edits only, use a disposable starting tree with independent behavior checks. Inject a relevant fault to verify the check when the risk warrants it. Skip tests of preferred phrasing, philosophical labels and the exact number of bullets.
 
-**Scale with the decision.** Screen a promising change on three independent paired tasks. Predeclare failure conditions and scoring before collecting outputs. A required safety, user-intent or correctness failure cannot be offset by a better style score. Expand mixed or consequential results across another task family. For decisions about enforced workflows, compare the skill alone, the workflow alone, both together and neither. For a single rule, vary that rule. A full-versus-minimal comparison answers a different question.
+Match the scope of the evaluation to the decision. Screen a promising change on three independent paired tasks. Predeclare failure conditions and scoring before collecting outputs. A required safety, user-intent or correctness failure cannot be offset by a better style score. Expand mixed or consequential results across another task family. For decisions about enforced workflows, compare the skill alone, the workflow alone, both together and neither. For a single rule, vary that rule. A full-versus-minimal comparison answers a different question.
 
 The earlier large-study proposal would use five tasks each for debugging, refactoring, architecture, performance, review and implementation. Comparing no skill, short guidance, a directed skill and Pick with three repetitions gives 360 runs per configuration. Reserve that design for a catalog-wide decision that merits the cost. A three-per-group binary comparison can score 3/3 versus 0/3 and still yield a two-sided Fisher exact p-value of 0.10 for independent groups. Choose a paired analysis for paired tasks. Report uncertainty, individual regressions and heterogeneous effects.
 
-**Track verified outcomes.** Record task and fixture revisions, client and model identifiers as exposed, reasoning setting, tools, permissions, effective skill versions, run order, outcome, independent checks, false positives, regressions, unintended edits, user turns, time, total tokens and cost including reviewers. Compare cost per accepted result, counting failed attempts too. Report zero successes as such. Avoid averaging away a critical failure.
+Record task and fixture revisions, client and model identifiers as exposed, reasoning setting, tools, permissions, effective skill versions, run order, outcome, independent checks, false positives, regressions, unintended edits, user turns, time, total tokens and cost including reviewers. Compare cost per accepted result, counting failed attempts too. Report zero successes as such. Avoid averaging away a critical failure.
 
-**Model adaptation.** Start with one shared skill. Distinguish a missing capability from an observed behavior gap. An absent review tool is a host fact. A model omitting a check is a hypothesis until matched trials reproduce it. Compare each configuration against its own control. Retain the smallest conditional instruction only when the benefit repeats on held-out tasks and exceeds its costs. Retest on model, runner or policy changes. Unknown or changing model IDs get the shared default. Never guess ability from a brand, parameter count or marketing tier.
+Start with one shared skill. Distinguish a missing capability from an observed behavior gap. An absent review tool is a host fact. A model omitting a check is a hypothesis until matched trials reproduce it. Compare each configuration against its own control. Retain the smallest conditional instruction only when the benefit repeats on held-out tasks and exceeds its costs. Retest on model, runner or policy changes. Unknown or changing model IDs get the shared default. Never guess ability from a brand, parameter count or marketing tier.
 
 Use accumulated evidence to suggest better defaults by task and risk. Test those suggestions on held-out cases against the simpler policy, including doing nothing. Avoid a new router, daemon, automatic deletion or persistent profiling until the evidence justifies one.

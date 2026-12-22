@@ -1,8 +1,8 @@
-# Change and verification queue
+# Verification cases for the original 29 skills
 
-Use this with the [implementation plan](implementation-plan.md). The scores preserve the initial reviewer's judgment out of ten at [c0299b1](https://github.com/nesyeklaf/cognitive-os/tree/c0299b18deb7e12743b76fe2ce94a3f266caf2f6). Use them to discuss priorities. No trial produced these scores. The maintainer particularly values the scale exploration in `be-superintelligent`. Protect that ability explicitly.
+Read these cases with the [implementation plan](implementation-plan.md). The scores out of ten reflect the original reviewer's judgment at [c0299b1](https://github.com/nesyeklaf/cognitive-os/tree/c0299b18deb7e12743b76fe2ce94a3f266caf2f6). Use them to discuss priorities, not as trial results. The maintainer particularly values how be-superintelligent explores changes in scale. Explicitly protect that ability.
 
-Each row describes a change and a discriminating case. Keep the expected behavior out of the prompt shown to an evaluated agent. Check the real outcome where possible. Review judgments with a human or independent blind reader. See [evaluation results](../evals/results.md) for the subset tested so far.
+Each row pairs a proposed change with a case that can reveal a failure. Leave the expected behavior out of the prompt you give the agent. Check the actual outcome where possible. Have a human or an independent reader who cannot see the candidate labels review the judgments. The [evaluation results](../evals/results.md) cover only the cases tested so far.
 
 ## Selecting and delivering work
 
