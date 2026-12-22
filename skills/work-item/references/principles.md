@@ -11,18 +11,18 @@
 
 ## Tracker fields and facts
 
-- Put ownership (Assignee / DRI), target dates (Due Date), Priority/Severity, Environment/Build (when available), parent links and issue links in the issue tracker's native fields. Do not repeat them in the ticket description.
-- When drafting without tracker access, list confirmed tracker field values (such as a known Due Date or blocking link) outside the ticket body rather than pasting them into the prose.
-- Use only supported facts, metrics and evidence. Omit unknown or empty sections and placeholders.
+- Use native tracker fields and links for ownership (Assignee, Owner or DRI), target dates (Due Date), Priority/Severity, Environment/Build when available, parent Epic or Initiative and issue relationships. Never repeat tracker fields or write "Unblocks:" in the description.
+- Without tracker access, list confirmed fields such as due dates or blocking links outside the ticket body only if needed.
+- Use only supported facts, metrics and evidence. Omit sections with unknown information.
 - Never invent links, assign people, set deadlines or present proposals as agreements. Ask before filing if required information is missing.
 
 ## Content
 
 - Cover all relevant criteria categories from the template (for example, happy path, edge/error path and security/constraints on stories; functional, non-functional and observability/rollback on epics).
-- Describe observable results: exact units, relevant failures and protected behavior.
-- Stories: start with plain context without a heading. Keep verification to one or two sentences, not a test plan.
+- Include exact units, relevant failures and behavior the change must preserve.
+- Stories: explain who needs the change and why. Include one or two verification sentences, not a test plan.
 - Bugs: separate expected and actual behavior, give the shortest reproduction, include sanitized evidence and do not guess the cause.
-- Always place **Spec:** last when a relevant specification exists.
+- When a relevant specification exists, put **Spec:** and its link on the last line, after Verification, Evidence or Done when.
 
 ## Status
 
