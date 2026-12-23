@@ -49,7 +49,7 @@ Check for existing skills with the same names. Copy or link the folders you want
 
 Install [Work Item](skills/work-item/SKILL.md) and [Unslop](skills/unslop/SKILL.md) side by side as `work-item/` and `unslop/`. Work Item reads `../unslop/SKILL.md` before drafting or rewriting a ticket. Pick includes its own [delivery guide](skills/pick/references/persistence.md), so it works without a separate installation of Persistence.
 
-You can also install from `nesyeklaf/cognitive-os` with a skills CLI.
+You can also install from `nesyeklaf/cognitive-os` with a skills CLI. The [Elephant guide](elephant-code.md) shows the commands and explains how to manage these skills and the [saved prompts](prompts/) in Elephant.
 
 After either installation method, reload the catalog or open a fresh session.
 
